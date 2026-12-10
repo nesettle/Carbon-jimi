@@ -1,0 +1,755 @@
+===== PAGE 1 =====
+                pubs.acs.org/acscatalysis                                                                                                 Research Article
+
+      Carbon-Supported High-Entropy Electrocatalyst Design via Large
+      Language Models
+          Yiran Jiao, Yutong Qu, Wei Emma Zhang,* Yan Jiao,* and Shi-Zhang Qiao
+
+
+                     Cite This: ACS Catal. 2026, 16, 11062−11074                   Read Online
+
+       ACCESS                Metrics & More                       Article Recommendations                Supporting Information
+
+         ABSTRACT: Carbon-supported high-entropy alloy (HEA) electrocatalysts(UTC).        articles.        are promising for electrochemical reactions, but rational design is hindered
+           by an enormous composition and structure search space. Reusing prior16:04:56         knowledge can accelerate rational design because it provides constraints andatpublished        trends that shrink the eﬀective search space. It helps prioritize compositions
+2026share       andrepeatedstructurestestingwithof knownhigher likelihoodfailure modes.of activityIn practice,and stability,this stillandposesit reducesa chal-
+28,             lenge as the knowledge is fragmented across a large and time-spanning liter-
+June            ature. Large language models (LLMs) can read relevant literature at scale, but turning unstructured text into design guidance for
+on           electrocatalysts is still a key gap. Here, we develop CarbonCat-LLMs, a framework that uses LLM-based extraction from a publication’s          legitimately
+  to         abstract and cosine-similarity analysis of learned embeddings. It prioritizes compatible multi-element HEA compositions and carbon
+             supports for hydrogen evolution reaction (HER) across a search space of millions of candidates. As a proof of concept, CarbonCat-CHINAhow         LLMs achieves state-of-the-art performance on benchmark carbon-supported HER electrocatalyst design tasks. In time-split tests, it
+  on        identiﬁes high-performing catalyst conﬁgurations years before they appear in later experimental reports. By leveraging decades of pub-
+              lished literature with LLM-based extraction and analysis, this work provides a scalable, knowledge-driven route to accelerate electro-TECHLGYoptions         catalyst discovery and design.
+&for     KEYWORDS:  carbon-supported high-entropy alloys, hydrogen evolution reaction, text mining, large-language models, electrocatalyst
+SCI
+
+
+        ■INTRODUCTION                               common approach involves referencing the periodic table to
+                                                                                        select elements by combining neighbouring elements thatELECTRONIC           Electrocatalytic process plays a vital role in enabling sustain-                                                                              share similar physicochemical properties.16 For example, ele-
+             able energy conversion and advancing the transition toward
+UNIV          a  net-zero-emission  future.1,2  Achieving  high-performance     ments such as Fe/Co/Ni which possess comparable atomic                                                                                          sizes and electronic conﬁgurations, are frequently grouped
+              electrocatalysis requires the development of highly active, sta-via                                                                           together for the formation of single-phase HEA nanocrys-               ble, and economical electrocatalysts.3−6 Among the emerging                                                                                                     tals.17,18 Another common approach is the use of density func-
+             candidates, carbon-supported high-entropy  alloys (HEAs),                                https://pubs.acs.org/sharingguidelines                                                                                 tional theory (DFT) calculations to screen candidates based
+              typically composed of near-equiatomic proportions of multi-
+   See                                                           on DFT-calculated energies.19 While these approaches haveDownloaded           ple elements forming single-phase solid solutions and dis-                                                                          provided valuable  insights, they face signiﬁcant limitations
+            persed or anchored on conductive carbon supports, have
+                                                             when applied to HEAs due to the immense compositional
+              attracted growing attention. The complex interactions among
+                                                                               complexity. The equiatomic combinations of ﬁve elements
+              their elements oﬀer unique properties including lattice distor-
+                                                                        can yield millions of possible conﬁgurations, while the limited             tion and strong synergistic eﬀect,7−10 while the support can
+                                                                                exploration capacity of these approaches restricts investiga-
+              further help prevent particle agglomeration, modulate elec-                                                                                   tions  to  only  a  small  fraction  of  these  possibilities.20,21
+             tronic  structures, and  facilitate eﬃcient mass and charge
+                                                                       Moreover, these strategies often neglect the dynamic interac-             transport.11−13 To fully realize these advantages, careful selec-
+                                                                                   tions between metal centers and non-metal supports, which
+             tion of their components, including the alloying elements and
+            support materials is essential. Rational composition design not
+            only enables ﬁne-tuning of catalytic activity but also promotes                                                                                  Received:   January 26, 2026
+             the formation of stable solid solutions, which  is critical for                                                                                   Revised:   May 11, 2026
+            maintaining structural durability under electrochemical oper-                                                                                Accepted:  May 12, 2026
+              ating conditions.                                                                                  Published:  June 4, 2026
+             However, current design of carbon-supported HEA electro-
+              catalysts  still largely relies on empirical and intuition-driven
+               strategies.14,15 With  regard  to  the HEAs  design  part,  a
+
+
+
+                                             © 2026 American Chemical Society                                                                    https://doi.org/10.1021/acscatal.6c00635
+                                                                          11062                                                ACS Catal. 2026, 16, 11062−11074
+===== PAGE 2 =====
+ACS Catalysis                                           pubs.acs.org/acscatalysis                                         Research Article
+
+
+
+
+
+Figure 1. Schematic of the CarbonCat-LLMs framework. (a) Illustration of CarbonCat-LLMs. (b) Comparison of accuracy and F1-score achieved by
+GPT-4o models with and without trained with a few-shot setup using human-labelled examples.
+
+
+can strongly inﬂuence surface energetics and long-term stabil-       specialized LLM-based framework dedicated to electrocatalyst
+ity, hindering progress towards predictive catalyst design. A      design, particularly for multi-component systems like HEAs, is
+more  systematic  understanding  of  interfacial  chemistry         still lacking.
+between multiple components to guide their compositional        In this work, we introduce CarbonCat-LLMs, a novel data-
+selection and interfacial integration is lacking.                     driven LLMs-based framework that integrates LLMs with
+  To overcome these limitations, literature-based data mining      innovative  text-mining  techniques  to  guide  the  rational
+has emerged as a promising solution. Decades of experimental      discovery of electrocatalysts (Figure 1a). As a proof of appli-
+and theoretical investigations have produced an extensive and      cation,  we  apply  CarbonCat-LLMs  to  design  carbon-
+diverse body of electrocatalysis literature, encompassing rich     supported HEA  electrocatalysts  for  hydrogen  evolution
+information on elemental combinations, structural motifs, and      reaction (HER). The framework autonomously collects, ﬁl-
+performance trends. This collective knowledge,  if eﬃciently       ters, and extracts catalytic information from relevant litera-
+extracted and organized, can serve as a valuable foundation for       ture,  identifying key  patterns such  as  elemental  trends,
+rational catalyst design. Recent advancements in large language      correlations among components, and their relationships with
+models (LLMs) such as GPT-based frameworks or BERT-QA    HER performance. Leveraging this knowledge, the frame-
+(question-and-answer) module have emerged  as promising     work can tackle several primary tasks during designing elec-
+tools to eﬃciently process and extract knowledge from large       trocatalysts, including selecting promising metal and non-
+volumes of unstructured text, oﬀering new opportunities for      metal  compositions,  identifying  suitable  carbon  support
+automated    knowledge    discovery    and    hypothesis      structures, and preliminarily evaluating their HER perfor-
+generation.22−26 However, how  to  eﬀectively  translate  this     mance. By leveraging the accumulated knowledge embedded
+extracted knowledge into actionable insights that can narrow      in the literature, our framework oﬀers data-driven guidance
+the vast compositional landscape and reveal meaningful correla-      to  accelerate  the  discovery  and  development  of  high-
+tions among  components  remains  an  open  question. A     performance electrocatalysts.
+
+
+                                                              11063                                                     https://doi.org/10.1021/acscatal.6c00635
+                                                                                                                                    ACS Catal. 2026, 16, 11062−11074
+===== PAGE 3 =====
+ACS Catalysis                                           pubs.acs.org/acscatalysis                                         Research Article
+
+■RESULTS AND DISCUSSION                                the most commonly used metal elements, while Co and Ni
+                                                         emerged as dominant choices in subsequent years. A similar
+Knowledge Extraction
+                                                                 trend is observed for non-metal elements in Figure 2c, where
+The architecture of CarbonCat-LLMs is depicted in Figure 1a.     S was initially very popular, but nitrogen N gradually became
+We began with a knowledge extraction stage, systematically col-      the preferred choice in carbon materials as HER electrocata-
+lecting key catalytic properties from the scientiﬁc literature. A        lysts. These trends align with established chemical knowledge:
+comprehensive search was conducted on carbon materials and     carbon/MoS2 composites were widely used in early HER stud-
+the hydrogen evolution reaction (HER) from 1993 to 2023.        ies,29,30 whereas Co- and Ni-based N-doped carbon materials
+Publications were collected from the Web of Science using a      have gained popularity in recent years due to their enhanced
+keyword-directed search. The selected keywords contain com-       catalytic performance and stability.31,32
+monly reported terms associated with carbon materials and      A comprehensive overview of the elements used in carbon
+HER, as listed in Table S1. Only original research articles were      materials  as HER  catalysts  is presented  in Figure 2d. We
+included in the search; review papers were excluded. This initial      observe an intriguing trend: alongside the commonly used tran-
+search yielded 7337 publications.                                        sition metals, several non-transition elements-such as Al, In, and
+  To ensure the collected publications were highly relevant to      Sn-are gaining increasing attention. Notably, lanthanide ele-
+our research focus, we introduced an additional ﬁltering layer      ments, particularly La and Ce, have also begun to appear more
+using OpenAI’s GPT-4o, a powerful natural language process-       frequently, reﬂecting a growing research interest.33,34 These pat-
+ing tool. This approach enabled iterative, context-aware data      terns demonstrate that our model not only aligns well with
+reﬁnement. We ﬁrst trained the model with a few-shot setup27      widely  recognized knowledge  but  also  eﬀectively  captures
+using human-labeled examples, enhancing its understanding of     emerging trends in the ﬁeld, highlighting  its ability to track
+relevant  literature. The  trained model  then  evaluated  the      evolving research directions.
+abstract of each publication to determine its relevance, exclud-        Another notable trend is the increasing complexity of electro-
+ing studies that lack substantial focus on HER catalysts or car-       catalysts, with more elements integrated into carbon materials.
+bon   materials.  Our   results  demonstrated  a  signiﬁcant     As shown in Figure S1, the average number of elements per cat-
+improvement in both accuracy and F1-score (see Method sec-       alyst has steadily increased over time. This is further supported
+tion and Supplementary Note 1 for details) compared to the     by Figure 2e, which illustrates the growing prevalence of cata-
+baseline GPT-4o model, as shown in Figure 1b. Notably, the       lysts incorporating more than four elements, especially in the
+model  achieved  strong  classiﬁcation  performance  without      year 2021 and 2022. The shift toward multi-element systems,
+requiring  full-text  retrieval (see Supplementary Note 2  for      including quaternary, quinary or high-entropy alloys reﬂects a
+details) or additional human intervention, making  it feasible      promising strategy for enhancing catalytic performance, where
+to eﬃciently batch-process large volumes of literature. From      such complex compositions oﬀer synergistic eﬀects, contribut-
+the initial pool of 7337 publications, 5379 were identiﬁed as      ing to improved HER activity and durability.
+highly relevant to our research topic.
+                                                          Elemental Compatibility Analysis of HER Catalysts
+  These selected studies were further analysed to extract key
+catalytic properties, including composition (metal and non-      Building on this observation, we now focus on uncovering new
+metal elements),  structural  characteristics, and performance      multi-element electrocatalyst systems. One of the key chal-
+metrics such as overpotential and electrolyte. This extraction      lenges in designing such systems is identifying elements with
+process was conducted by ﬁne-tuning a pretrained BERT-QA       similar properties to form alloys with high mutual solubility
+model28 −an interactive question-and-answer (Q&A) module     and stability.8 A straightforward approach is to refer to the peri-
+powered by advanced BERT-based architecture. The pretrained      odic table, where elements with comparable properties are typ-
+BERT-QA models were ﬁne-tuned using a domain-speciﬁc sub        ically grouped together, such as Co, Ni, and Fe with similar
+dataset of manually curated examples. The ﬁne-tuning process       electronic    conﬁgurations    and     catalytic    properties.
+involved  iterative training  cycles, where model performance      Nevertheless, the design of practical electrocatalysts often devi-
+was evaluated and reﬁned using human-annotated ground truth       ates from such straightforward periodic trends. Some widely
+data. More details about the model are included in the Method      adopted element pairs, such as Ni and Mo,35,36 originate from
+section and Supplementary Note 3. We evaluate the ﬁdelity of       distinct groups on the periodic table, indicating that chemical
+our model in Table S2 and show a strong performance in balan-      compatibility in catalysis cannot always be inferred from the
+cing precision and recall, eﬀectively minimizing both false posi-      periodic table alone.
+tives and missed extractions. The extracted properties form a      To systematically explore elemental compatibility patterns,
+robust dataset for further analysis.                          we developed a new LLM-based cosine similarity calculation
+                                                             approach leveraging our structured dataset obtained from the
+Trend Analysis of HER Catalysts
+                                                         CarbonCat-LLMs, as illustrated in Figure 3a. In this approach,
+With the rapid development of carbon materials and HER      each metal (i or j) is represented by a feature embedding that
+research, evidenced by the fast-growing number of publications      includes contextual information such as co-mentioned metals,
+in Figure 2a, manually reviewing each study to extract useful      associated non-metal elements, and structural characteristics.
+details has become  increasingly tedious and  time-intensive.     Such information  is embedded into vectors  vi or  vj through
+Our structured dataset through knowledge extraction provides      one-hot encoding and  a  pretrained MatsciBERT37 model.
+a valuable resource for collecting and analysing literature data      Detailed embedding information is presented in the Method
+in a more streamlined, eﬃcient, and non-biased manner. For       section. These embeddings  capture the compositional and
+example, Figure 2b presents an analysis of the most frequently       structural contexts in which each metal appears across the liter-
+used metal elements in carbon-material-based HER catalysts       ature. The cosine similarity between their corresponding feature
+from 1995 to 2023. Before 2013, Mo, W, and Pd were among      embeddings, denoted as cos(vi,vj), was calculated to quantify
+
+                                                              11064                                                     https://doi.org/10.1021/acscatal.6c00635
+                                                                                                                                    ACS Catal. 2026, 16, 11062−11074
+===== PAGE 4 =====
+ACS Catalysis                                           pubs.acs.org/acscatalysis                                         Research Article
+
+
+
+
+
+Figure 2. Evolution of element utilization for HER catalysts involving carbon materials generated by CarbonCat-LLMs. (a) Annual publication trend
+of HER catalysts involving carbon materials from 2010 to 2022. (b) Yearly trend of the most-commonly used metal element and (c) non-metal ele-
+ments in published studies from 2010 to 2022. (d) Elemental distribution in HER catalysts involving carbon materials, categorized into commonly
+used metals (green) and non-metals (blue) (>10 publications) and occasionally used metal elements (orange) (>5 publications). (e) Pie chart show-
+ing the proportion of publications involving ﬁve or more elemental compositions over the years.
+
+
+
+the relationship between two metals (i and j). A higher score     Fe-P displays a high similarity score only in the non-metal ele-
+indicates that the two metals i and j are frequently reported in     ment dimension. This shows that these elements are associated
+similar compositional environments and structural conﬁgura-      with  similar non-metal coordination environments  (i.e. Fe-
+tions. In this context, a high similarity suggests greater compat-     doped and P-doped nitride) in HER catalysts.41 Meanwhile,
+ibility and a higher likelihood of successful co-integration in     Fe−Ti show consistently low similarity scores across all three
+future multi-element catalyst designs. Compared to traditional      dimensions, indicating they are commonly reported in diﬀerent
+approaches relying solely on the periodic table or materials      compositional or support environments, implying less overlap
+intuition,  this  approach  allows  a  more  quantitative  and       in compositional and structural preference and reﬂecting their
+literature-based  assessment  of  elemental  relationships.   It     poor compatibility as co-components in HER electrocatalysts.
+enables the identiﬁcation of not only well-established metal      Notably, these compatibility trends emerge without incorporat-
+pairs but also underexplored or unexpected combinations that      ing chemical rules or prior assumptions, yet align closely with
+may hold promise for HER.                                          established chemical understanding, highlighting the reliability
+  We demonstrate  this approach  using  selected  Fe-based     and  interpretive power  of  the  designed  cosine  similarity
+binary combinations: Fe-Co, Fe-Mn, Fe-Ti, and Fe-P as exam-      framework.
+ple pairs in Figure 3b. Each data point in the plot represents        Figure 3c  presents the  pariwise  cosine  similarity  scores
+the normalized cosine similarity score of the given metal pairs,     among all potential co-occurring elements, calculated using lit-
+reﬂecting how frequently these elements appear within similar      erature published up to 2022. In addition to commonly favored
+compositional or structural environments in the literature. Fe-      combinations derived from established knowledge (e.g., Mo-S,
+Co and Fe-Mn show consistently high similarity across all three      Fe-Co,  Fe-Ni and  La-Ce),  the  analysis  highlights  a  less-
+embedding dimensions, indicating Fe and Co or Fe and Mn are      explored yet highly compatible element  pair. For  instance,
+commonly  associated  with  similar accompanying  elements      although Ti-Ta has been only sporadically reported for HER
+(such as Cr, Ni, or N) and similar carbon support structures       prior to 2022,  it exhibits the highest cosine similarity among
+(such as graphene or N-doped carbon). This suggests that these      Ti-based combinations, indicating strong intrinsic compatibility.
+metals share comparable coordination environments and bond-      Notably, recent studies after 2022 have increasingly emphasized
+ing motifs, indicating high compatibility when integrated into      the stabilizing and anti-corrosion beneﬁts of Ta incorporation in
+multi-element  electrocatalyst compositions.38−40 In  contrast,      Ti-based   catalysts   during   electrocatalysis   processes.42,43
+
+
+                                                              11065                                                     https://doi.org/10.1021/acscatal.6c00635
+                                                                                                                                    ACS Catal. 2026, 16, 11062−11074
+===== PAGE 5 =====
+ACS Catalysis                                           pubs.acs.org/acscatalysis                                         Research Article
+
+
+
+
+
+Figure 3. Framework for elements compatibility analysis and its application in designing HEAs using CarbonCat-LLMs. (a) Schematic of the cosine
+similarity calculation method between metal i and j. Three types of embeddings were employed to represent compositional information (metal and
+non-metal elements) and structural information (structure) from each publication in our structured dataset that includes metals i or j. The cosine
+similarity between metals  i and  j is calculated as the average cosine similarity of corresponding compositional and structural embedding pairs
+(cos(vi,vj)). (b) Ternary plot showing the cosine similarities of selected metal element pairs (Fe-Co, Fe-Mn, Fe-Ti, and Fe-P) across three dimensions:
+metal elements, non-metal elements, and structural features. (c) Left: Heatmap showing the pairwise cosine similarity among all considered elements,
+calculated using literature published up to 2022. Each pixel represents the calculated cosine similarity score for a given elemental pair, with darker blue
+indicating higher similarity and lighter yellow indicating lower similarity. Right: Horizontal bar charts summarizing the ranking metrics based on co-
+occurring publication counts and cosine similarity scores between diﬀerent elements and Ti, Co, or Ru. (d) Schematic of the metal element selection
+process using cosine similarity to identify compatible multi-element combinations for HEAs design. (e) Validation of the predictive model using
+
+
+                                                              11066                                                     https://doi.org/10.1021/acscatal.6c00635
+                                                                                                                                    ACS Catal. 2026, 16, 11062−11074
+===== PAGE 6 =====
+ACS Catalysis                                           pubs.acs.org/acscatalysis                                         Research Article
+
+Figure 3. continued
+Pt-based HEA electrocatalysts. The model, trained on literature published up to the end of 2020, successfully identiﬁed four out of the top ten predicted
+Pt-based HEA candidates that were later experimentally conﬁrmed. (f) Prediction and experimental validation of non-noble metal HEAs for HER. By
+training models on literature published before speciﬁc years, the framework successfully identiﬁes HEA compositions prior to their experimental
+discovery.
+
+
+Similarly, while Co-P, Co-Ni, and Co-Fe are widely reported in      the results were compared with Pt-based HER electrocatalysts
+2022 (>150 publications), the model identiﬁes less-mentioned      experimentally  reported from 2021 onward. As shown  in
+Co-Te as the most compatible Co-based pair, a combination      Figure 3e, four of the top 10 predicted Pt-based candidates were
+that has gained growing attention in recent HER research.44       later experimentally reported as high-performance HER electro-
+The similar patterns are also observed for Ru-Ta. Despite being       catalysts,    including    CoFeMnNiPt,51    CoCuFeNiPt,19
+far less explored than conventional Ru-P or Ru-Co combina-      CoFeIrNiPt52 and CoFeNiPtRu.53 This result suggests that,
+tions (>40 reports), Ru-Ta displays a higher cosine similarity      even before these materials were reported, our strategy has suc-
+score than these popular choices. Importantly, the critical role       cessfully captured the underlying patterns in existing literature,
+of Ta in stabilizing Ru-based electrocatalysts has been reported      revealing the potential of these materials and oﬀering retrospec-
+in 2025, demonstrating enhanced  stability in water splitting       tive early guidance.
+reactions, which coincides with our predictions.45 Together,        Although Pt demonstrates exceptional performance in pro-
+these  results demonstrate  that the cosine  similarity metric     moting the HER reaction, its high cost and scarcity present
+moves beyond simply replicating popularity-driven selections      signiﬁcant limitations. To explore more cost-eﬀective alterna-
+and expert-biased preferences, enabling the identiﬁcation of       tives, we shift our focus toward Pt-free HEA compositions
+promising yet underexplored element pairs prior to their wide-     composed of non-noble elements. By selecting both com-
+spread experimental recognition.                             monly and occasionally used non-noble elements identiﬁed
+                                                                        in Figure 2d, we generated 20,349 potential quinary combina-
+HEA Electrocatalysts Design Guided by CarbonCat-LLMs
+                                                                           tions. We ﬁrstly applied a similar methodology, utilizing exclu-
+The established elemental compatibility patterns identiﬁed by       sively the literature data available up to the end of 2017, to
+CarbonCat-LLMs can be further extended to guide the design      rank these candidate compositions based on their calculated
+of new multi-element electrocatalysts, particularly those com-      average elemental similarity scores. The resulting ranked list
+prising four or more elements capable of forming solid solutions      identiﬁed  several  high-scoring  candidates,  as   listed  in
+as high-entropy alloys (HEAs). To demonstrate this, we adopt a      Figure   3f.  Notably,  among  the  top-ranked  candidates,
+design strategy for a multi-element HEAs,46 as illustrated in     CrCoFeMnNi, which ranked 6th among all 20,349 possibili-
+Figure 3d. Firstly,  all possible quaternary, quinary or senary        ties, was subsequently experimentally reported in 2018 as
+combinations were generated from a pool of candidate ele-     one  of  the  pioneering  works  applying HEAs  in HER
+ments.  For  each  combination   (e.g.,  CrFeMoRuPt   in       electrocatalysis.8
+Figure 3d), we calculated the similarity score (cos(vi,vj)) for      To further assess the robustness of predictive power, we
+every elemental pair (i.e., Cr-Fe, Cr-Mo) using the methodol-      repeated  the  analysis  using  an  updated  literature  dataset
+ogy established in Figure 3a. The average similarity score across       restricted to publications up to the end of 2019. As shown in
+all elemental pairs was then used as an indicator of the overall      Figure 3f, the recalculated rankings displayed both consistency
+compatibility of the system. Combinations with average higher     and  reﬁnement compared  to  the  2017-based  predictions.
+similarity scores suggest greater compatibility among the con-     Some  new  combinations,  such   as  CrCoFeMnNi  and
+stituent elements, increasing the likelihood of forming homoge-     AlCrCoFeNi, emerged with elevated rankings, reﬂecting the
+neous, single-phase solid solutions rather than segregating into      progressive accumulation of literature evidence and increased
+multiple phases.47 The solid solutions structure is crucial for      research attention toward these systems. Remarkably, these
+designing HER electrocatalysts, as it enhances stability and mit-     two combinations were subsequently experimentally validated
+igates degradation pathways such as dealloying and leaching of       in studies published in 2020 and beyond.54,55 Further extending
+active components which could ultimately result in catalyst per-      the analysis using data up to the end of 2021 led to the emer-
+formance degradation.                                         gence   of   additional   promising   candidates,   such   as
+  As a starting point, we apply this design strategy to HEAs     CrCoFeNiV, which subsequently achieved experimental valida-
+incorporating platinum (Pt), given its well-established applica-      tion in 2023.56 Finally, when applying the same analysis using
+tion in HER catalysis. Pt  is known for  its near-optimal *H      the most updated literature data available up to the end of
+adsorption energy, which facilitates eﬃcient H2O dissociation.48      2023, an ongoing evolution of the rankings was observed, with
+Alloying Pt with other transition metals allows modulation of       several candidate such as CrCoFeNiZn, rising from 5th in 2021
+the active sites electronic structure for higher catalytic activity.49      to 3rd in 2023, and subsequently validated experimentally in
+Moreover, incorporating additional metals can reduce Pt usage,      2025.57 The consistent alignments between our predictions
+improving both cost-eﬃciency and material sustainability.50 To     and later experimental reports across multiple time checkpoints
+guide the selection, we used the similarity-based strategy built in      not only  highlight  the  retrospective  predictive power and
+Figure 3d. We focus on 19 metals that exhibit strong cosine sim-      robustness of our method, but also demonstrate the its ability
+ilarities with Pt (see Figure S2), generating 3876 potential Pt-      to continuously integrate the latest knowledge to reﬁne its pre-
+based quinary metal combinations. To evaluate the predictive       dictions, making it a powerful and adaptive living tool for proac-
+power of our strategy, we applied  it using only the literature       tively guiding the rational design of HEA catalysts for HER.
+data available up to the end of 2020. Candidate compositions         Additionally, in our latest analysis using literature data up to
+were ranked by their average elemental similarity scores, and      the end of 2023, the  results highlight several high-ranking
+
+
+                                                              11067                                                     https://doi.org/10.1021/acscatal.6c00635
+                                                                                                                                    ACS Catal. 2026, 16, 11062−11074
+===== PAGE 7 =====
+ACS Catalysis                                           pubs.acs.org/acscatalysis                                         Research Article
+
+candidates  predominantly  featuring  lanthanide-based  alloys      elements with the highest similarity scores for each HEA com-
+(e.g., CrCoFeLaNi, CrCoCeFeNi, CoCeFeLaNi). These com-      position are presented in Figure 4a−c. Notably, despite the
+positions, which incorporate lanthanide elements, represent a      diverse elemental compositions of these HEAs, our predictions
+category that has received less attention so far, suggesting prom-      consistently align with experimental selections prior to their
+ising, unexplored  directions  for  future HER  electrocatalyst       actual experimental validation. For FeNiCoRhIr (Figure 4a),
+development.                             N emerged as the top-ranked non-metal dopant, indicating a
+                                                                   strong  historical co-occurrence and functional compatibility.
+Selection of Carbon Supports for HEA Electrocatalysts
+                                                              Remarkably, the prediction was consistent with the experimen-
+During the application of HEAs in HER reactions, the active        tal use of N as a dopant, where the resulting FeNiCoRhIr load-
+HEA components are typically supported on carbon substrates,      ing on N-doped carbon catalyst exhibited excellent HER activity
+forming carbon-supported HEA electrocatalysts. As previously     and durability.60 In the case of FeCoNiMnRu (Figure 4b),
+discussed, a compatible carbon support plays a crucial role in    P was identiﬁed as the most compatible non-metal elements.
+stabilizing HEA components, tuning their electronic properties,      This aligns well with experimental reports utilizing P-doped car-
+and ultimately enhancing HER activity and long-term stabil-     bon nanoﬁbers as the support, which enhanced electron trans-
+ity.58 However, the selection of carbon support, including both      port  and   catalytic  eﬃciency  for  HER.61  Similarly,  for
+non-metal composition and carbon structures, is less discussed    NiCoMoRuW (Figure 4c), P was also ranked as one of the
+and often overlooked in previous studies.59 This highlights a     most compatible non-metal elements, in agreement with exper-
+critical gap in providing systematic guidance for designing such      imental implementation  of phosphate/carbon nanosheet  as
+complex systems. To address this challenge, in this section, we      eﬀective supports for this multimetallic system.62 These results
+extend our developed cosine similarity framework to identify      demonstrate that our compatibility analysis through cosine sim-
+carbon supports that are compatible with given HEA composi-        ilarity approach can  eﬀectively capture underlying  patterns
+tions. Speciﬁcally, we aim to evaluate both (i) non-metallic ele-     between metal and non-metal elements based on historical liter-
+ments incorporated within the carbon matrix (e.g., N, P, S) and       ature, thereby providing a reliable tool for guiding the rational
+(ii) structural morphologies of carbon materials (e.g., graphitic       selection of non-metal elements in carbon support for HEA-
+carbon, porous carbon, layered carbon), using data extracted      based HER catalysts before experimental synthesis.
+by CarbonCat-LLMs.                                               Next, we focus on identifying suitable carbon structures in
+  We ﬁrst focus on identifying suitable non-metal element      the support phase for HEAs. We ﬁrst analyzed the frequency
+incorporated within the carbon support phase using our pro-      of carbon structures keywords extracted by our CarbonCat-
+posed cosine similarity framework. To ensure the predictive    LLMs framework across 5379 published abstracts from 1995
+reliability, we selected several representative HEA materials that      to 2023. As shown in Figure 4d, frequently mentioned struc-
+were recently experimentally reported after 2021 as HER elec-      tures in the literature include graphitic carbon (encompassing
+trocatalyst,  including  FeNiCoRhIr,60  FeCoNiMnRu61  and      graphene and graphite), carbon tube, carbon nitride, porous
+NiCoMoRuW.62 Using our cosine similarity approach, we cal-      carbon and carbon ﬁbre. These frequently occurring terms were
+culate compatibility between each HEA and a range of com-       systematically categorized in Table S3. To determine their rela-
+monly  used  non-metal  elements   listed   in  Figure  2d.      tionship with speciﬁc HEA compositions, we then calculated
+Importantly, the similarity framework was applied using only lit-      the cosine similarities between these carbon structures and ele-
+erature data available prior to the end of 2021, thereby simulat-      mental compositions following the same methodology outlined
+ing  a  true  predictive  scenario. The  top  three  non-metal       in Figure 3a. To assess the predictive performance of  this
+
+
+
+
+
+Figure 4. Systematic carbon supports selection framework for HEA electrocatalysts using similarity analysis of generated data. (a−c) Predicted top
+three non-metal elements in carbon supports with the highest cosine similarity to recently discovered HEAs (FeNiCoRuIr (a), FeCoNiMnRu (b),
+and NiCoMoRuW (c)). (d) Frequency analysis of keywords for carbon supports in published HER electrocatalyst studies from 1995 to 2023.
+(e−g) Predicted top three carbon support structures ranked by cosine similarity. for recently discovered HEAs (FeNiCoRuIr (e), CoCuFeMnNi
+(f), and CuNiFeCoCrTi (g)).
+
+
+                                                              11068                                                     https://doi.org/10.1021/acscatal.6c00635
+                                                                                                                                    ACS Catal. 2026, 16, 11062−11074
+===== PAGE 8 =====
+ACS Catalysis                                           pubs.acs.org/acscatalysis                                         Research Article
+
+framework, we applied it to three representative HEAs reported     and S5). The developed models achieved mean absolute error
+after   2022:  FeNiCoRhIr,60  and  CoCuFeMnNi63  and    (MAE) at 45.7 and 48.6 mV in 0.5 M H2SO4 and 1.0 M
+CuNiFeCoCrTi,64  using  only  literature  published  prior  to    KOH,  respectively. To  interpret  the  predictive  outcomes,
+2022 as training data, ensuring literature after 2022 was unseen      Shapley additive explanations (SHAP)69 analysis was employed
+during prediction. For FeNiCoRuIr (Figure 4e), the framework      to quantify feature contributions, as presented in Figure S4. The
+recommends porous carbon as the most suitable carbon struc-    SHAP analysis identiﬁed the top ten features inﬂuencing HER
+ture. This prediction aligns well with experimental reports dem-      overpotential in both electrolyte environments. These features
+onstrating   excellent   catalytic   stability   under   seawater      can be categorized into three groups: (i) features related to car-
+electrolysis, attributed to the preserved hierarchical porosity of     bon structures, (e.g., S2, S6), (ii) features related to metal com-
+the  carbon  framework.60  In  the  case  of CoCuFeMnNi       positions, including Pauling electronegativity (χP) and atomic
+(Figure 4f), the carbon ﬁber was predicted as the most compat-      radius (ratom), and (iii) features related to non-metal composi-
+ible supports structure, indicating  its close relation with the       tions, including electron aﬃnity (EA’). The results not only
+given HEA composition in historical reports and potential com-     reaﬃrm the importance of metal composition of HEAs in deter-
+patibility, consistent with its subsequent experimental use.63 In     mining HER activity, but also highlight the role of non-metal
+Figure 4g, CuNiFeCoCrTi exhibits a strong similarity with lay-      compositions and the characteristics of structures of carbon
+ered carbon structures, ranking in the top two of the three      support in inﬂuencing HER reactions, which are often over-
+highest-scoring structures, corresponding well with the experi-      looked in previous reports.
+mentally employed layered carbon supports.64 Together, these        While data-driven electrocatalyst design based on a large-
+results demonstrate the eﬀectiveness of developed cosine simi-      language model is  still in its early stages, our results indicate
+larity  calculation approach based on the CarbonCat-LLMs      promising future advancement. The predicted HER perfor-
+framework in identifying historically compatible carbon support     mance, despite showing only moderate alignment with experi-
+structures prior to their experiments.                             mental data, highlights the potential of developing an eﬃcient
+                                                                          electrocatalyst protocol leveraging contextual information from
+Activity Evaluation of Carbon-Supported HEA
+                                                                        scientiﬁc literature. However, further progress requires over-
+Electrocatalysts
+                                                         coming key challenges related to the inaccurate and incomplete
+Following the design of HEA compositions and compatible      extraction of critical experimental details. Ambiguous terminol-
+support structures, we next focused on predicting their catalytic     ogy limited contextual clarity, or the parallel presentation of
+performance in HER reactions. While our design framework      multiple samples within a  single publication can introduce
+ensures the formation of stable HEA solid solutions against per-       errors in value extraction, ultimately biasing machine learning
+formance degradation during electrocatalysis, it is also impor-      performance. Moreover, the inconsistencies  in experimental
+tant to evaluate how the structural and compositional features      protocols across publications can lead to heterogenous data dis-
+of these systems inﬂuence their intrinsic HER performance.       tributions that degrade model generalizability and predictive
+Several  recent  studies  have  employed  machine  learning      accuracy. With the adoption of more structured and standard-
+approaches to predict the HER performance of HEAs, either      ized experimental protocols and reporting practices, the eﬀec-
+through the establishment of ﬁrst-principles descriptors65 or       tiveness  of LLMs  in  evaluating  catalysis performance  will
+graph-based representations of the active sites environment.66      continue to improve, paving the way for more reliable and eﬃ-
+However, most of these ML methods are trained on DFT-       cient electrocatalyst discovery.
+calculated datasets, which heavily rely on the exact atomic posi-
+                                                            Representative Study of Multi-Component Electrocatalyst
+tions of HEA-adsorbates systems. Such conﬁgurations are often
+                                                        Design
+diﬃcult to replicate experimentally,67 leading to the deviation
+between prediction results and practical experiments results.        In the previous sections, we demonstrated the capabilities of
+  To address this challenge, we directly link the structural and     CarbonCat-LLMs  for  catalyst  design  along  three  separate
+compositional features of HEAs to their catalytic performance      dimensions:  (i)  identifying  compatible  metallic  elements,
+in HER using literature-derived experimental data extracted        (ii) selecting suitable and eﬀective carbon support structures
+from CarbonCat-LLMs. We ﬁrstly collected the performance      with non-metal dopants, and (iii) evaluating their correspond-
+metrics, including overpotential and testing electrolyte condi-      ing HER performance. However, practical electrocatalyst design
+tions. To ensure a consistent comparison across studies, we cat-       typically requires the simultaneous optimization of  all three
+egorized  the  collected  publications based on  their  testing     components to construct eﬃcient HEA electrocatalysts for the
+electrolyte (see Supplementary Note 4 for  details). Among     HER. Therefore, we integrate these dimensions into a uniﬁed
+the collected reports, 637 studies were conducted in 0.5 M     and data-driven framework to simulate the full electrocatalyst
+H2SO4, while 817 were tested in 1.0 M KOH. The distribution      discovery process using CarbonCat-LLMs.
+of overpotential in diﬀerent testing electrolyte was presented in      To illustrate this integrated approach, we use Ru as a repre-
+Figure S3.                                                             sentative case study. Similar to Pt, Ru exhibits near-optimal
+  This curated dataset enables a preliminary analysis of the     hydrogen adsorption energy, making it a promising candidate
+relationship  between  structural/compositional  features  and       for HER electrocatalysis.70 Alloying Ru with additional metal
+HER overpotentials. To explore this relationship, we employ      elements enables  electronic modulation71 and  lattice  strain
+the eXtreme Gradient Boosting (XGBoost)68 to identify corre-       eﬀects,61 both of which in turn can further enhance catalytic
+lations between catalyst features and experimental HER perfor-       activity and structural stability, making Ru-based HEA systems
+mance. Two independent models were trained for acidic (0.5 M      a major  focus  as HER  catalysts.72 Leveraging CarbonCat-
+H2SO4) and alkaline (1.0 M KOH) conditions using an 80:20     LLMs, we simultaneously explored  metallic elements, non-
+training/test  split. Hyperparameters were optimized via grid      metal dopants and carbon support structures of Ru-based elec-
+search combined with  ﬁve-fold  cross-validation (Tables S4       trocatalysts. Notably, the CarbonCat-LLMs were only trained
+
+
+                                                              11069                                                     https://doi.org/10.1021/acscatal.6c00635
+                                                                                                                                    ACS Catal. 2026, 16, 11062−11074
+===== PAGE 9 =====
+ACS Catalysis                                           pubs.acs.org/acscatalysis                                         Research Article
+
+with literature data published before the end of 2021, without       extract compositional and structural information from thou-
+any external chemical knowledge input. The literature data after      sands of relevant publications. The resulting dataset enables
+2021 were entirely unseen by CarbonCat-LLMs as an indepen-      comprehensive text mining that uncovers not only evolving
+dent dataset for validation. In the ﬁrst step, starting from Ru as      trends in compositional usage but also correlations among com-
+the core metallic component, a total of 122,034 quaternary,      ponents in emerging multi-component systems. By leveraging a
+quinary, and senary alloy combinations containing Ru were      novel  cosine  similarity-based  approach,  CarbonCat-LLMs
+yielded. CarbonCat-LLMs identiﬁed CoFeNiRu as the top-       exhibits strong retrospective predictive accuracy and adaptive
+ranked combination involving Ru (Figure S5a), suggesting its       capabilities,  successfully  identifying  representative  Pt-based
+high potential for forming a stable solid solution. Expanding     and non-noble metal compositions of HEA  electrocatalysts
+to the support dimension, the framework consistently high-      even before their experimental synthesis without requiring prior
+lighted P and N as the most compatible non-metal dopants      chemical knowledge or assumptions. Furthermore, the frame-
+for CoFeNiRu among all commonly employed non-metal ele-     work can be extended to optimize non-metal incorporation
+ments (Figure S5b). Porous and layered carbon were identiﬁed     and carbon-support structures during carbon-supported HEAs
+as optimal structures for both CoFeNiRu/P (Figure S5c) and      design with strong retrospective accuracy before experimental
+CoFeNiRu/N (Figure S5d) systems. The integrated conﬁgura-       realization. Moreover, catalytic performance of the designed
+tions (CoFeNiRu/P/porous-layered carbon and CoFeNiRu/      candidates can be quantitatively evaluated through a machine
+N/porous-layered carbon) were subsequently evaluated using      learning model informed by literature-derived features, enabling
+our developed XGBoost model. Among them, CoFeNiRu/N/      the direct linkage between structural/compositional features
+porous-layered carbon displays the best predicted HER perfor-     and HER activity without requiring detailed atomic coordinates.
+mance with an overpotential of 83.99 mV in 1.0 M KOH.     Our work underscores the  feasibility and power  of  large-
+Collectively, these results point to CoFeNiRu supported on      language models for knowledge-driven electrocatalyst design,
+N-doped porous/layered carbon as a highly promising HER      transforming the wealth of published literature into actionable
+electrocatalyst identiﬁed by CarbonCat-LLMs.                        insights and providing a scalable, automated pathway to acceler-
+  Remarkably, the top-predicted conﬁgurations, CoFeNiRu       ate the discovery of electrocatalysts.
+supported on N-doped porous/layered carbon skeleton, was
+experimentally realized in a recent report at 2023 by Huang   ■METHOD
+et  al.,73 demonstrating excellent HER activity and durability.
+                                                       GPT-4o-Based Evaluation of Literature RelevanceImportantly, CarbonCat-LLMs generated this prediction using
+only pre-2022  literature  data, when no such experimental     To evaluate academic papers using the GPT-4o model, we employed a
+reports were available. In the reports, CoFeNiRu supported       few-shot prompting approach. Speciﬁcally, the prompt included three
+on N-doped porous/layered carbon exhibited an overpotential      example papers with assigned relevance scores of 0, 5, and 10. These
+of approximately 85 mV across synthesized samples, closely       scores were based on each paper’s relevance to our target topic: carbon
+matching our model prediction. This alignment not only con-       materials involved in catalysts for the hydrogen evolution reaction
+ﬁrms the predictive accuracy of our framework in determining      (HER). A score of 10 indicates strong relevance (i.e., the paper focuses
+                                                           on both carbon materials and an HER catalyst), a score of 5 suggestsoptimal elemental compositions, but also validates its eﬀective-
+                                                                                       partial relevance (related to carbon materials or HER catalyst), and a
+ness  in  identifying corresponding support  architectures  for
+                                                                           score of 0 indicates no relevance to either aspect. These examples were
+complex, multi-component  electrocatalysts such  as carbon-                                                                       designed to help the model understand the evaluation criteria and the
+supported HEAs ahead of experimental realization.                   expected scoring format. Leveraging its in-context learning capabilities,
+  We further extended our framework to explore less-studied     GPT-4o was then able to generate consistent and meaningful relevance
+HEA compositions,  i.e., the emerging lanthanide-based HEAs.       scores  for new  papers  without  requiring  additional  ﬁne-tuning.
+Applying the same integrated workﬂow, we ﬁrst examined all       Publications receiving a GPT-4o-predicted relevance score above 5
+possible  La-containing  metal  combinations. Among  them,      were considered highly relevant. The complete prompt used in this
+CoCeFeLa emerged as the most promising candidate based       few-shot setup is provided in the Supplementary Note 5. To assess per-
+on similarity scores (see Figure S6a). Subsequent analysis iden-      formance, the few-shot prompting strategy was evaluated on a manu-
+tiﬁed P and Se as the most compatible non-metal dopants for        ally  annotated   dataset  comprising  150   publications.  Model
+                                                                             predictions were compared against human-labeled ground truth to cal-
+this combination (Figure S6b). Carbon-structure analysis fur-
+                                                                                culate classiﬁcation accuracy and F1-score.
+ther suggested P-doped porous carbon and Se-doped carbon
+ﬁber as optimal support architectures for CoCeFeLa systems     BERT-QA-Driven Information Extraction Framework
+(Figure S6c,d). The proposed CoCeFeLa/P-doped porous car-
+                                             We design the data labelling process as a question answering task. The
+bon and CoCeFeLa/Se-doped carbon ﬁber exhibit 84.03 and                                                                              baseline BERT model was imported from HuggingFace and already
+90.80 mV  predicted  overpotential,  respectively,  in  0.5 M                                                                     ﬁne-tuned on SQuAD dataset. The baseline BERT model was then
+H2SO4, indicating strong potential for HER  activity. These      ﬁne-tuned using our labelled data collected from two experts with
+results indicate strong potential HER activity and suggest prom-      domain knowledge using online survey WordPress. The survey link
+ising directions for future experimental validation.                              is: https://carbonher.wordpress.com/. 120 labelled papers were used
+                                                                                  for training, 30 papers for validation, and 50 papers for testing. The loss
+                                                                           function follows the default used in pretrained models, computed as
+■CONCLUSIONS                                                   the average of the cross-entropy losses for the start and end positions:
+In summary, we demonstrate the tremendous  potential  of
+CarbonCat-LLMs, a data-driven LLMs-based model for guiding
+the rational design of electrocatalysts. Our model integrates             loss = −1 ½logðsoftmaxðWstartG⊤ÞðystartÞÞ + logðsoftmaxðWendG⊤ÞðyendÞÞ
+                                                                                  2
+keyword-directed search, GPT-4o-based ﬁltering, and a ﬁne-                  1
+                                                       =  ½Cross Entropyðpstart; ystartÞ + Cross Entropyðpend; yendÞ
+tuned BERT-QA model to automatically  collect,  ﬁlter, and                  2
+
+
+                                                              11070                                                     https://doi.org/10.1021/acscatal.6c00635
+                                                                                                                                    ACS Catal. 2026, 16, 11062−11074
+===== PAGE 10 =====
+ACS Catalysis                                           pubs.acs.org/acscatalysis                                         Research Article
+
+  G ∈RN × H is the ﬁnal layer hidden states output by the baseline           Council Centre of Excellence for Carbon Science and
+BERT, as we denote the hidden state size of the baseline BERT as H,           Innovation, Sydney, NSW 2052, Australia
+the maximum length of input sequence (including query and passage        Yutong Qu – School of Computer Science and Information
+tokens as well as [CLS] and [SEP]) as N. pstart, pend are the predicted           Technology, Adelaide University, Adelaide, SA 5005, Australia
+probability distributions for the start and end positions. ystart, yend are        Shi-Zhang Qiao – School of Chemical Engineering, Adelaide
+the ground-truth start and end positions. Detailed description of the
+                                                                                  University, Adelaide, SA 5005, Australia; Australian Research
+method can be found in Supplementary Note 3.
+                                                                        Council Centre of Excellence for Carbon Science and
+Information Embeddings                                                 Innovation, Sydney, NSW 2052, Australia;    orcid.org/
+                                                                0000-0002-4568-8422
+Two embedding methods were employed in this work. For composi-
+tional information, including both metal and non-metal elements, we     Complete contact information is available at:
+used one-hot encoding with 86 dimensions. For structural information,      https://pubs.acs.org/doi/10.1021/acscatal.6c00635
+we utilized a pretrained MatsciBERT37 model, pretrained on over one
+million materials science  articles using masked language modeling     Author Contributions
+(with 15% dynamic whole word masking). This model yields a maxi-     Yan J. and W.E.Z. supervised the overall project, reviewed and
+mum input token size of 512, with 768 hidden dimensions. Notably,                                                                   corrected the manuscript. Yiran J., Yan J. and W.E.Z. conceived
+during the HEAs design of non-noble high-entropy alloy, several candi-
+                                                                  the idea. Yiran  J. designed/performed the experiments. Y.Q.
+dates with well-documented toxicity concerns, including As, Cd, Pb
+                                                            conducted LLMs framework and  data  processing.  S.-Z.Q.and Hg, were systematically excluded from all electrocatalyst design
+tasks to minimize potential occupational and environmental exposure      reviewed and corrected the manuscript. All authors discussed
+risks  and  associated  adverse  health  eﬀects  linked  to  these      ﬁndings and agreed on the manuscript.
+elements.74−77
+                                                        Notes
+XGBoost Machine Learning                              The authors declare no competing ﬁnancial interest.
+The XGBoost method68 was employed to predict HER performance
+based on compositional and structural features. The primary composi-   ■ACKNOWLEDGMENTS
+tional features include 12 average elemental features corresponding to     The  authors  expressed  their  gratitude  to  the  Australian
+metal and non-metal elements, obtained from the Mendeleev78 data-                                                              Research  Council  for  its  ﬁnancial  support  via  Centre  of
+base and  listed in Table S4. The structural features were  initially
+                                                                   Excellence    of   Carbon    Science    and    Innovationderived from MatsciBERT37 and subsequently reduced to a lower-
+                                                         (CE230100032). Computations were supported by computa-dimensional  representation  using  Principal Component  Analysis
+(PCA), selecting the top 25 principal components that captured over       tional  resources  provided  by  the  Australian Government
+80% of the data variance. In total, 37 primary features were constructed      through National Computing Infrastructure (NCI) under the
+by   combining    compositional   and    structural    descriptors.      National Computational Merit Allocation Scheme.
+Hyperparameters were optimized via grid search combined with ﬁve-
+fold cross-validation (Table S5).                        ■REFERENCES
+
+                                                                       (1) Davis, S.  J.; Lewis, N. S.; Shaner, M.; Aggarwal, S.; Arent, D.;
+■ASSOCIATED CONTENT                                                                     Azevedo, I. L.; Benson, S. M.; Bradley, T.; Brouwer, J.; Chiang, Y. M.;
+   Supporting Information                                            Clack, C. T. M.; Cohen, A.; Doig, S.; Edmonds, J.; Fennell, P.; Field,
+The Supporting Information  is  available  free  of charge  at      C. B.; Hannegan, B.; Hodge, B. M.; Hoﬀert, M.  I.; Ingersoll,  E.;
+https://pubs.acs.org/doi/10.1021/acscatal.6c00635.                     Jaramillo, P.; Lackner, K. S.; Mach, K. J.; Mastrandrea, M.; Ogden, J.;
+                                                                           Peterson, P. F.; Sanchez, D. L.; Sperling, D.; Stagner, J.; Trancik, J. E.;
+      Details about the evaluation process and performance      Yang, C.-J.; Caldeira, K. Net-zero emissions energy systems. Science
+      comparison; details about instructions for data mining      2018, 360 (6396), No. eaas9793.
+     prompt engineering; details about cosine similarities cal-        (2) Li, S.; Zhou, Y.; Fu, X.; Pedersen, J. B.; Saccoccio, M.; Andersen, S.
+      culations results; and machine learning training details        Z.; Enemark-Rasmussen, K.; Kempen, P. J.; Damsgaard, C. D.; Xu, A.
+     (PDF)                                                            N.; Sazinas,  R.; Mygind,  J. B.  V.;  Deissler, N. H.; Kibsgaard,  J.;
+                                                                       Vesborg, P. C. K.; Norskov, J. K.; Chorkendorﬀ, I. Long-term continu-
+                                                                   ous ammonia electrosynthesis. Nature 2024, 629 (8010), 92–97.
+■AUTHOR INFORMATION                                       (3) Lin, G.; Guo, T.; Lin, W.; Fan, H.; Guo, L.; Zhang, Z.; Li, B.;
+                                                             Wang, J.; Ji, H.; Song, W.; Fu, J. Machine learning accelerated screeningCorresponding Authors
+                                                                   advanced single-atom anchored MXenes electrocatalyst for nitrogen ﬁx-
+  Wei Emma Zhang – School of Computer Science and                  ation. ACS Catal. 2025, 15 (15), 13534–13548.
+     Information Technology, Adelaide University, Adelaide, SA          (4) Wang, J.; Cao, L. Machine learning-driven mapping of the surface
+    5005, Australia;    orcid.org/0000-0002-0406-5974;              sructure and activity landscape in Cu-Zn catalysts for CO2 electroreduc-
+    Email: wei.e.zhang@adelaide.edu.au                                    tion. ACS Catal. 2025, 15 (19), 16591–16599.
+  Yan Jiao – School of Chemical Engineering, Adelaide University,        (5) Xia, Z.; Jin, H.; Zheng, Y.; Jiao, Y.; Qiao, S.-Z. Carbon catalysts for
+     Adelaide, SA 5005, Australia; Australian Research Council      CO2 conversion: From carbon emissions to zero-carbon solutions. Sci.
+     Centre of Excellence for Carbon Science and Innovation,            Adv. 2025, 11 (47), No. eady9164.
+                                                                       (6) Seh, Z. W.; Kibsgaard,  J.; Dickens, C. F.; Chorkendorﬀ,  I. B.;     Sydney, NSW 2052, Australia;    orcid.org/0000-0003-
+                                                                    Norskov, J. K.; Jaramillo, T. F. Combining theory and experiment in
+    1329-4290; Email: yan.jiao@adelaide.edu.au
+                                                                                     electrocatalysis:   Insights   into   materials   design.   Science  2017,
+                                                               355 (6321), No. eaad4998.
+Authors                                                                       (7) Song, H.; Tian, F.; Hu, Q.-M.; Vitos, L.; Wang, Y.; Shen, J.; Chen,
+   Yiran Jiao – School of Chemical Engineering, Adelaide             N. Local lattice distortion in high-entropy alloys. Phys. Rev. Mater. 2017,
+     University, Adelaide, SA 5005, Australia; Australian Research      1 (2), No. 023404.
+
+
+                                                              11071                                                     https://doi.org/10.1021/acscatal.6c00635
+                                                                                                                                    ACS Catal. 2026, 16, 11062−11074
+===== PAGE 11 =====
+ACS Catalysis                                           pubs.acs.org/acscatalysis                                         Research Article
+
+ (8) Ren, J.-T.; Chen, L.; Wang, H.-Y.; Yuan, Z.-Y. High-entropy alloys       (27) Brown, T. B.; Mann, B.; Ryder, N.; Subbiah, M.; Kaplan,  J.;
+in electrocatalysis: from fundamentals to applications. Chem. Soc. Rev.       Dhariwal,  P.; Neelakantan,  A.; Shyam,  P.;  Sastry,  G.;  Askell,  A.;
+2023, 52 (23), 8319–8373.                                               Agarwal, S.; Herbert-Voss, A.; Krueger, G.; Henighan, T.; Child, R.;
+ (9) Li, M.; Lin, F.; Zhang, S.; Zhao, R.; Tao, L.; Li, L.; Li, J.; Zeng, L.;      Ramesh, A.; Ziegler, D. M.; Wu, J.; Winter, C.; Hesse, C.; Chen, M.;
+Luo, M.; Guo, S. High-entropy alloy electrocatalysts go to (sub-)nano-        Sigler,  E.; Litwin, M.; Gray,  S.; Chess,  B.; Clark,  J.; Berner, C.;
+scale. Sci. Adv. 2024, 10 (23), No. eadn2877.                            McCandlish,  S.; Radford, A.; Sutskever,  I.; Amodei, D., Language
+ (10) Chen, W.; Hilhorst, A.; Bokas, G.; Gorsse, S.; Jacques, P.  J.;      models are few-shot  learners. Proceedings  of the 34th International
+Hautier, G. A map of single-phase high-entropy alloys. Nat. Commun.       Conference on Neural Information Processing Systems (NeurIPS 2020);
+2023, 14 (1), 2856.                                                 Curran Associates Inc; Vancouver, BC, Canada, 2020, 1877−1901.
+ (11) Zheng, Y.; Jiao, Y.; Zhu, Y.; Li, L. H.; Han, Y.; Chen, Y.; Du, A.;       (28) Devlin,  J.; Chang, M.-W.; Lee, K.; Toutanova, K., BERT: Pre-
+Jaroniec, M.; Qiao, S.-Z. Hydrogen evolution by a metal-free electroca-        training of deep bidirectional transformers for language understanding.
+talyst. Nat. Commun. 2014, 5 (1), 3783.                               2019 Conference of the North American Chapter of the Association for
+ (12) Jiao, Y.; Zheng, Y.; Davey, K.; Qiao, S.-Z. Activity origin and cat-       Computational  Linguistics: Human Language Technologies (Naacl Hlt
+alyst design  principles  for  electrocatalytic hydrogen  evolution on       2019), Vol. 1; Association for Computational Linguistics; Minneapolis,
+heteroatom-doped graphene. Nat. Energy 2016, 1 (1), 16130.               Minnesota, USA, 2019, 4171−4186.
+ (13) Jia, M.; Jiang, J.; Tian, J.; Wang, X.; Yang, L.; Wu, Q.; Hu, Z.       (29) Liao, L.; Zhu, J.; Bian, X.; Zhu, L.; Scanlon, M. D.; Girault, H. H.;
+Ultrasmall high-entropy alloy nanoparticles on hierarchical N-doped       Liu, B. MoS2 formed on mesoporous graphene as a highly active catalyst
+carbon nanocages for tremendous electrocatalytic hydrogen evolution.       for hydrogen evolution. Adv. Funct. Mater. 2013, 23 (42), 5326–5333.
+Nano Res. 2024, 17 (11), 9518–9524.                                    (30) Kibsgaard,  J.; Chen, Z. B.; Reinecke, B. N.; Jaramillo, T. F.
+ (14) Han, L.; Zhu, S.; Rao, Z.; Scheu, C.; Ponge, D.; Ludwig, A.;      Engineering the surface structure of MoS2 to preferentially expose
+Zhang, H.; Gutﬂeisch, O.; Hahn, H.; Li, Z.; Raabe, D. Multifunctional       active edge  sites  for  electrocatalysis. Nat. Mater. 2012, 11  (11),
+high-entropy materials. Nat. Rev. Mater. 2024, 9 (1), 846–865.             963–969.
+ (15) Moon, J.; Beker, W.; Siek, M.; Kim, J.; Lee, H. S.; Hyeon, T.;       (31) Yang, C. C.; Zai, S. F.; Zhou, Y. T.; Du, L.; Jiang, Q. Fe3C-Co
+Grzybowski, B. A. Active learning guides discovery of a champion       nanoparticles encapsulated in a hierarchical structure of N-doped car-
+four-metal perovskite oxide for oxygen evolution electrocatalysis. Nat.     bon as a multifunctional electrocatalyst for ORR, OER, and HER.
+Mater. 2024, 23 (1), 108–115.                                            Adv. Funct. Mater. 2019, 29 (27), No. 1901949.
+ (16) Löﬄer, T.; Ludwig, A.; Rossmeisl,  J.; Schuhmann, W. What       (32) Lai, J.; Huang, B.; Chao, Y.; Chen, X.; Guo, S. Strongly coupled
+makes high-entropy alloys exceptional electrocatalysts?. Angew. Chem.,       nickel-cobalt nitrides/carbon hybrid nanocages with Pt-Like activity for
+Int. Edit. 2021, 60 (52), 26894–26903.                                 hydrogen evolution catalysis. Adv. Mater. 2019, 31 (2), No. 1805541.
+ (17) Ding, Q.; Zhang, Y.; Chen, X.; Fu, X.; Chen, D.; Chen, S.; Gu, L.;       (33) Shen, F.; Zhang, Z.; Wang, Z.; Ren, H.; Liang, X.; Cai, Z.; Yang,
+Wei, F.; Bei, H.; Gao, Y.; Wen, M.; Li, J.; Zhang, Z.; Zhu, T.; Ritchie, R.         S.; Sun, G.; Cao, Y. N.; Yang, X.; Hu, M.; Hao, Z.; Zhou, K. Oxophilic
+O.; Yu, Q. Tuning element distribution, structure and properties by     Ce single atoms-triggered active  sites reverse for superior alkaline
+composition in high-entropy alloys. Nature 2019, 574 (7777), 223–227.      hydrogen evolution. Nat. Commun. 2024, 15 (1), 448.
+ (18) Wu, C.-Y.; Hsiao, Y.-C.; Chen, Y.; Lin, K.-H.; Lee, T.-J.; Chi, C.-       (34) Zhou, C.-A.; Ma, K.; Zhuang, Z.; Ran, M.; Shu, G.; Wang, C.;
+C.; Lin, J.-T.; Hsu, L. -C.; Tsai, H.-J.; Gao, J.-Q.; Chang, C.-W.; Kao, I.-      Song, L.; Zheng, L.; Yue, H.; Wang, D. Tuning the local environment
+T.; Wu, C.-Y.; Lu, Y.-R.; Pao, C.-W.; Hung, S.-F.; Lu, M.-Y.; Zhou, S.;       of Pt species at CNT@MO2–x (M = Sn and Ce) heterointerfaces for
+Yang, T.-H. A catalyst family of high-entropy alloy atomic layers with      boosted  alkaline  hydrogen  evolution.   J. Am.  Chem.  Soc.  2024,
+square atomic arrangements comprising  iron- and platinum-group      146 (31), 21453–21465.
+metals. Sci. Adv. 2024, 10 (30), No. eadl3693.                             (35) Nee, C. C.; Kim, W.; Weil, R. Pulsed electrodeposition of Ni-Mo
+ (19) Chen, Z. W.; Li, J.; Ou, P.; Huang, J. E.; Wen, Z.; Chen, L.; Yao,        alloys. J. Electrochem. Soc. 1988, 135 (5), 1100–1103.
+X.; Cai, G.; Yang, C.-C.; Singh, C. V.; Jiang, Q. Unusual Sabatier princi-       (36) Schulz, R.; Huot, J. Y.; Trudeau, M. L.; Dignardbailey, L.; Yan, Z.
+ple on high entropy alloy catalysts for hydrogen evolution reactions.       H.; Jin, S.; Lamarre, A.; Ghali, E.; Vanneste, A. Nanocrystalline Ni-Mo
+Nat. Commun. 2024, 15 (1), 359.                                                alloys and their application in electrocatalysis.  J. Mater. Res. 1994,
+ (20) Wang, Q.; Velasco, L.; Breitung, B.; Presser, V. High-entropy      9 (11), 2998–3008.
+energy materials in the age of big data: A  critical guide to next-       (37) Gupta, T.; Zaki, M.; Krishnan, N. M. A.; Mausam MatSciBERT:
+generation  synthesis and  applications.  Adv.  Energy  Mater.  2021,    A materials domain language model for text mining and information
+11 (47), No. 2102355.                                                          extraction. npj Comput. Mater. 2022, 8 (1), 102.
+ (21) Liu, Y.-H.; Hsieh, C.-J.; Hsu, L.-C.; Lin, K.-H.; Hsiao, Y.-C.; Chi,       (38) Han, L.; Dong, S.; Wang, E. Transition-metal (Co, Ni, and Fe)-
+C.-C.; Lin, J.-T.; Chang, C.-W.; Lin, S.-C.; Wu, C.-Y.; Gao, J.-Q.; Pao,      based electrocatalysts for the water oxidation reaction. Adv. Mater.
+C.-W.; Chang, Y.-M.; Lu, M.-Y.; Zhou, S.; Yang, T.-H. Toward control-      2016, 28 (42), 9266–9291.
+lable and predictable synthesis of high-entropy alloy nanocrystals. Sci.       (39) Zhang, T.; Jiang, J.; Sun, W.; Gong, S.; Liu, X.; Tian, Y.; Wang, D.
+Adv. 2023, 9 (19), No. eadf9931.                                               Spatial conﬁguration of Fe-Co dual- sites boosting catalytic intermedi-
+ (22) Kang, Y.; Lee, W.; Bae, T.; Han, S.; Jang, H.; Kim, J. Harnessing       ates coupling toward oxygen evolution reaction. Proc. Natl. Acad. Sci.
+large language models to collect and analyze metal-organic framework      U. S. A. 2024, 121 (6), No. e2317247121.
+property data set. J. Am. Chem. Soc. 2025, 147 (5), 3943–3958.              (40) Wang, D.-Y.; Gong, M.; Chou, H.-L.; Pan, C.-J.; Chen, H.-A.;
+ (23) Lu, J.; Song, Z.; Zhao, Q.; Du, Y.; Cao, Y.; Jia, H.; Duan, C.     Wu, Y.; Lin, M.-C.; Guan, M.; Yang,  J.; Chen, C.-W.; Wang, Y.-L.;
+Generative design of functional metal complexes utilizing the internal      Hwang, B.-J.; Chen, C.-C.; Dai, H. Highly active and stable hybrid cat-
+knowledge and reasoning capability of large language models.  J. Am.        alyst of cobalt-doped FeS2 nanosheets-carbon nanotubes for hydrogen
+Chem. Soc. 2025, 147 (36), 32377–32388.                                  evolution reaction. J. Am. Chem. Soc. 2015, 137 (4), 1587–1592.
+ (24) Zheng, Z.; Zhang, O.; Borgs, C.; Chayes,  J. T.; Yaghi, O. M.       (41) Jiang, P.; Liu, Q.; Liang, Y.; Tian, J.; Asiri, A. M.; Sun, X. A cost-
+ChatGPT chemistry assistant for text mining and the prediction of       eﬀective 3D hydrogen evolution cathode with high catalytic activity:
+MOF synthesis. J. Am. Chem. Soc. 2023, 145 (32), 18048–18062.          FeP nanowire array as the active phase. Angew. Chem., Int. Ed. 2014,
+ (25) Ock, J.; Guntuboina, C.; Farimani, A. B. Catalyst energy predic-      53 (47), 12855–12859.
+tion with CatBERTa: unveiling feature exploration strategies through       (42) Favelukis, B.; Chakrabartty, S.; Kumar, V.; Kim, S. H.; El-Zoka,
+large language models. ACS Catal. 2023, 13 (24), 16032–16044.              A.; Krämer, M.; Raabe, D.; Gault, B.; Eliaz, N.; Natan, A.; Sokol, M.;
+ (26) Walls, B. W.; Linic, S. Use of large language models for extracting      Rosen, B. A. Improved durability of Ti3C2Tz at potentials above the
+and analyzing data from heterogeneous catalysis literature. ACS Catal.       reversible hydrogen electrode by tantalum substitution. Adv. Funct.
+2025, 15 (17), 14751–14763.                                              Mater. 2024, 34 (10), No. 202309749.
+
+
+                                                              11072                                                     https://doi.org/10.1021/acscatal.6c00635
+                                                                                                                                    ACS Catal. 2026, 16, 11062−11074
+===== PAGE 12 =====
+ACS Catalysis                                           pubs.acs.org/acscatalysis                                         Research Article
+
+ (43) Guo, S.; Liu, R.; Xin, L.; Xu, K.; Xue, L.; Duan, G.; Zhao, R.;       (60) Zhang, Q.; Wang, W.; Wang, H.; Wei, C.; Zhuo, C.; Liu, F.;
+Xuan,  J.; Li, L. Performance enhancement of Ti/IrO2-Ta2O5 anode       Shakir, I.; Hu, Z.; Liu, J. Nano-hollow carbon-supported high-entropy
+through introduction of tantalum-titanium interlayer via double-glow        alloy catalysts for energy-saving seawater electrolysis. Nano Res. Energy
+plasma surface alloying technology. Nanomaterials 2024, 14 (14),      2025, 4 (4), 2790–8119.
+No. 1219.                                                             (61) Wang, P.; Zheng, J.; Li, X.-H.; Cui, W.-B.; Liu, J.-H.; Wan, Y.;
+ (44) Yuan, H.; Li, J.; Chen, R.; Yu, J.; Gao, L.; Zuo, C.; Liu, P.; An, X.      Zhang,  J.; Yamauchi, Y.; Wang, Z.-L.; Niu, M.; Long, Y.-Z. Carbon
+G.; Hu, Z. Recent advances and prospectives in tellurium-based electro-      nanoﬁber  catalysts containing high-entropy metal phosphides with
+catalysts for water splitting. ACS Appl. Energy Mater. 2025, 8 (12),       low-content Ru for highly eﬃcient hydrogen evolution reaction. Rare
+7805–7837.                                                              Met. 2025, 44 (1), 324–335.
+ (45) Zhang, H.; Fu, B.; Kwon, S.; Chen, F.; Liu, Z.; Yang, J.; Sun, R.;       (62) Wang, Z.; Zhang, X.; Wu, X.; Pan, Y.; Li, H.; Han, Y.; Xu, G.; Chi,
+Wang, C.; Uchiyama, T.; Uchimoto, Y.; Li, F.; Li, Y.; Fan, L.; Chen, G.;           J.; Lai, J.; Wang, L. High-entropy phosphate/C hybrid nanosheets for eﬃ-
+Xia, J.; Wu, S.; Li, B.; Yue, Q.; Qiao, L.; Su, D.; Zhou, H.; Goddard, W.;       cient acidic hydrogen evolution reaction. Chem. Eng. J. 2022, 437 (1),
+Kang, J. Tantalum-stabilized ruthenium oxide electrocatalysts for indus-      No. 135375.
+trial water electrolysis. Science 2025, 387 (6729), 48–55.                    (63) Zhu, H.; Sun, S.; Hao, J.; Zhuang, Z.; Zhang, S.; Wang, T.; Kang,
+ (46) Pei, Z.; Yin,  J.; Liaw, P. K.; Raabe, D. Toward the design of       Q.; Lu, S.; Wang, X.; Lai, F.; Liu, T.; Gao, G.; Du, M.; Wang, D. A high-
+ultrahigh-entropy alloys via mining six million texts. Nat. Commun.      entropy atomic environment converts inactive to active sites for electro-
+2023, 14 (1), 54.                                                                      catalysis. Energy Environ. Sci. 2023, 16 (2), 619–628.
+ (47) Zhang, Y.; Zhou, Y. J.; Lin, J. P.; Chen, G. L.; Liaw, P. K. Solid-       (64) Gao, S.; Wang, S.; Gao, W.; Yin, H. NiFeCo-based high entropy
+solution phase formation rules for multi-component alloys. Adv. Eng.        alloys nanoparticles coated with N-doped graphene layers as hydrogen
+Mater. 2008, 10 (6), 534–538.                                             evolution catalyst in alkaline solution. Chem. Eng.  J. 2024, 489 (1),
+ (48) Yan, Q.-Q.; Wu, D.-X.; Chu, S.-Q.; Chen, Z.-Q.; Lin, Y.; Chen,      No. 151370.
+M.-X.; Zhang, J.; Wu, X.-J.; Liang, H.-W. Reversing the charge transfer       (65) Guo, J.; Haghshenas, Y.; Jiao, Y.; Kumar, P.; Yakobson, B. I.; Roy,
+between platinum and sulfur-doped carbon support for electrocatalytic        A.; Jiao, Y.; Regenauer-Lieb, K.; Nguyen, D.; Xia, Z. Rational design of
+hydrogen evolution. Nat. Commun. 2019, 10 (1), 4977.                     earth-abundant  catalysts  toward  sustainability.  Adv.  Mater.  2024,
+ (49) Greeley,  J.; Jaramillo, T. F.; Bonde,  J.; Chorkendorﬀ,  I. B.;      36 (42), No. 2407102.
+Norskov, J. K. Computational high-throughput screening of electrocat-       (66) Ding, R.; Chen,  J.; Chen, Y.; Liu,  J.; Bando, Y.; Wang, X.
+alytic materials for hydrogen evolution. Nat. Mater. 2006, 5 (11),      Unlocking the potential: machine learning applications in electrocata-
+909–913.                                                                                lyst  design  for  electrochemical  hydrogen  energy  transformation.
+ (50) Chandran, M. A.; Dutta, P.; Singh, P.; Singh, A. K.; Prasad, B. L.      Chem. Soc. Rev. 2024, 53 (23), 11390–11461.
+V. Design and synthesis of PtPdNiCoMn high-entropy alloy electroca-       (67) Ock, J.; Badrinarayanan, S.; Magar, R.; Antony, A.; Farimani, A.
+talyst for enhanced alkaline hydrogen evolution reaction: A theoretically       B. Multimodal language and graph learning of adsorption conﬁguration
+supported predictive design approach. Adv. Funct. Mater. 2024, 35 (17),       in catalysis. Nat. Mach. Intell. 2024, 6 (12), 1501–1511.
+No. 2418644.                                                         (68) Chen, T. ; Guestrin, C. . XGBoost: A scalable tree boosting sys-
+ (51) Huang, Z.; Peng, Y.; Xing, L.; Xu, M.; Fang, M.; Xie, H.; Li, J.;      tem. Proceedings of the 22nd ACM SIGKDD International Conference on
+Zhou, Y.; Wu, P.; Wang, N.; Tang, C.; Wu, M.; Wang, L.; Ye, S.; Du,      Knowledge  Discovery  and  Data  Mining; ACM:  San  Francisco,
+L. Microenvironment regulation to synthesize sub-3 nm Pt-based        California, USA, 2016; 785−794 .
+high-entropy alloy nanoparticles enabling compressed lattice to boost       (69) Lundberg, S. M.; Erion, G.; Chen, H.; DeGrave, A.; Prutkin, J.
+electrocatalysis. Appl. Catal. B-Environ. 2025, 363 (1), No. 124775.         M.; Nair, B.; Katz, R.; Himmelfarb, J.; Bansal, N.; Lee, S.-I. From local
+ (52) Cha, J.-H.; Cho, S.-H.; Kim, D.-H.; Jeon, D.; Park, S.; Jung, J.-W.;       explanations to global understanding with explainable AI for trees.
+Kim, I.; Choi, S.-Y. Flash-thermal shock synthesis of high-entropy alloys       Nat. Mach. Intell. 2020, 2 (1), 56–67.
+toward high-performance water splitting. Adv. Mater. 2023, 16 (46),       (70) Mahmood, J.; Li, F.; Jung, S. M.; Okyay, M. S.; Ahmad, I.; Kim, S.
+No. 2305222.                                                                                              J.; Park, N.; Jeong, H. Y.; Baek,  J. B. An eﬃcient and pH-universal
+ (53) Jin, Y.; Fan, X.; Li, Q.; Guo, M.; Bai, J.; Lin, H.; Pi, Y.; Cao, S.;      ruthenium-based catalyst for the hydrogen evolution reaction. Nat.
+Hou, C.-C.; Bai, S. Self-reconstruction of high entropy alloys for eﬃ-       Nanotechnol. 2017, 12 (5), 441–446.
+cient alkaline hydrogen evolution. Small 2025, 21 (8), No. 2408165.         (71) Cai, C.; Liu, K.; Zhu, Y.; Li, P.; Wang, Q.; Liu, B.; Chen, S.; Li, H.;
+ (54) Lai, D.; Kang, Q.; Gao, F.; Lu, Q. High-entropy eﬀect of a metal       Fu, J.; Chen, Y.; Pensa, E.; Hu, J.; Lu, Y.-R.; Chan, T.-S.; Cortés, E.; Liu,
+phosphide on enhanced overall water splitting performance. J. Mater.     M. Optimizing hydrogen binding on Ru sites with RuCo alloy nano-
+Chem. A 2021, 9 (33), 17913–17922.                                        sheets for eﬃcient alkaline hydrogen evolution. Angew. Chem., Int. Ed.
+ (55) Ma, P.; Zhao, M.; Zhang, L.; Wang, H.; Gu, J.; Sun, Y.; Ji, W.; Fu,      2022, 61 (4), No. e202113664.
+Z. Self-supported high-entropy alloy electrocatalyst for highly eﬃcient       (72) Su, J.; Yang, Y.; Xia, G.; Chen, J.; Jiang, P.; Chen, Q. Ruthenium-
+H2 evolution in acid condition. J. Materiom. 2020, 6 (4), 736–742.           cobalt nanoalloys encapsulated in nitrogen-doped graphene as active
+ (56) Khanna, R. G.; Krishnan, S.; Singh, M. K.; Rai, D. K.; Samal, S. A        electrocatalysts  for  producing  hydrogen  in  alkaline  media.  Nat.
+detailed investigation regarding the corrosion and electrocatalytic per-     Commun. 2017, 8 (1), No. 14969.
+formance  of Fe-Co-Ni-Cr-V high entropy  alloy.  Electrochim. Acta       (73) Huang, K.; Xia, J.; Lu, Y.; Zhang, B.; Shi, W.; Cao, X.; Zhang, X.;
+2023, 460 (1), No. 142582.                                         Woods, L. M.; Han, C.; Chen, C.; Wang, T.; Wu, J.; Huang, Y. Self-recon-
+ (57) Buravets, V.; Miliutina, E.; Burtsev, V.; Severa, K.; Shilenko, V.;       structed spinel surface structure enabling the long-term stable hydrogen
+Rosenkranzova, J.; Hönicke, P.; Hrbek, T.; Svorcik, V.; Lyutakov, O.       evolution reaction/oxygen evolution reaction eﬃciency of FeCoNiRu
+High entropy 2D metals sulﬁdes: Fast synthesis, exfoliation and electro-       high-entropy alloyed electrocatalyst. Adv. Sci. 2023, 10 (14), No. 2300094.
+chemical activity in overall water splitting at alkaline pH. Appl. Surf. Sci.       (74) Exposure to Arsenic: a major public health concern; World Health
+2025, 681 (1), No. 161600.                                                Organization, Department of Public Health, Environmental and Social
+ (58) Zhao, S.; Li, Z.-X.; Guo, H.-T.; Li, J.; Liu, Z.-L.; Wang, P.-F.;      Determinants of Health , 2019. https://iris.who.int/server/api/core/
+Wang, L.-L.; Yi, T.-F. Critical role of carbon substrates in optimizing      bitstreams/8faa31ae-de62-426c-bd2e-15c271b76bba/content.
+Ru-based HER catalysts: from dimensional insights to metal-support       (75) Exposure to cadmium: a major public health concern; World Health
+interactions engineering. Adv. Funct. Mater. 2026, 36 (10), No. e09799.       Organization, Department of Public Health, Environmental and Social
+ (59) Zhang, C.; Li, H.; Su, M.; Li, S.; Gao, F.; Lu, Q. A high entropy      Determinants of Health , 2019. https://iris.who.int/server/api/core/
+metallic-high entropy nonmetallic community as a high performance       bitstreams/f190f2f1-f74d-48a3-823b-25f5d3af702b/content.
+electrocatalyst for the oxygen evolution reaction and oxygen reduction       (76) Exposure to lead: a major public health concern; World Health
+reaction. Chem. Sci. 2024, 15 (46), 19359–19368.                           Organization, Department of Public Health, Environmental and Social
+
+
+                                                              11073                                                     https://doi.org/10.1021/acscatal.6c00635
+                                                                                                                                    ACS Catal. 2026, 16, 11062−11074
+===== PAGE 13 =====
+ACS Catalysis                                           pubs.acs.org/acscatalysis                                         Research Article
+
+Determinants of Health , 2021. https://iris.who.int/server/api/core/
+bitstreams/48b6e05d-1d82-4ccd-adc6-a0bbea71b456/content.
+ (77) Exposure to mercury: a major public health concern; World Health
+Organization, Department of Public Health, Environmental and Social
+Determinants of Health , 2021. https://iris.who.int/server/api/core/
+bitstreams/27f15822-f3d5-4088-94f7-80dbe2dc6e08/content.
+ (78) Mendeleev. A Python resource for properties of chemical elements,
+ions and isotopes. https://github.com/lmmentel/mendeleev (accessed
+2026-03-01)
+
+
+
+
+
+                                                              11074                                                     https://doi.org/10.1021/acscatal.6c00635
+                                                                                                                                    ACS Catal. 2026, 16, 11062−11074

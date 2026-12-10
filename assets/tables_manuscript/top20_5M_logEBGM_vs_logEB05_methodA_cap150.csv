@@ -1,0 +1,21 @@
+﻿EBGM名次,EBGM榜,EBGM分,贵金属数(G),最弱边(G),该组合在EB05榜名次,EB05名次,EB05榜,EB05分,贵金属数(E),最弱边(E),该组合在EBGM榜名次
+1,Pt-Pd-Rh-Au-Ag,0.547,5,Rh-Ag (-0.039),3,1,Ni-Co-Fe-Mn-Cr,0.181,0,Mn-Cr (-0.235),6
+2,Pt-Pd-Au-Ag-Ir,0.509,5,Au-Ir (-0.172),9,2,Pt-Cu-Pd-Au-Ag,0.108,4,Cu-Au (-0.644),4
+3,Pt-Ti-Pd-Au-Ag,0.506,4,Ti-Ag (-0.116),4,3,Pt-Pd-Rh-Au-Ag,0.091,5,Rh-Ag (-0.766),1
+4,Pt-Cu-Pd-Au-Ag,0.495,4,Cu-Au (-0.119),2,4,Pt-Ti-Pd-Au-Ag,0.091,4,Ti-Ag (-0.739),3
+5,Pt-Pd-Rh-Au-Ir,0.462,5,Au-Ir (-0.172),18,5,Ni-Co-Fe-Cu-Cr,0.09,0,Cu-Cr (-0.679),38
+6,Ni-Co-Fe-Mn-Cr,0.428,0,Co-Cr (0.164),1,6,Ni-Co-Fe-Cu-Mn,0.057,0,Cu-Mn (-0.388),83
+7,Pt-Pd-Rh-Ag-Ir,0.412,5,Rh-Ag (-0.039),58,7,Ni-Co-Fe-V-Cr,0.051,0,Fe-V (-0.594),34
+8,Pt-Pd-Au-Ce-Ag,0.411,4,Au-Ce (-0.417),74,8,Ni-Mo-Co-Fe-Cr,0.033,0,Mo-Fe (-0.84),123
+9,Pt-Ti-Pd-Au-Ir,0.408,4,Au-Ir (-0.172),27,9,Pt-Pd-Au-Ag-Ir,0.027,5,Au-Ir (-0.975),2
+10,Pt-Pd-Au-Ag-Sn,0.398,4,Au-Sn (-0.191),90,10,Ni-Co-Fe-Ti-Cr,0.025,0,Ti-Cr (-0.623),65
+11,Pt-Ti-Pd-Rh-Au,0.393,4,Ti-Rh (-0.516),29,11,Ni-Fe-Cu-Mn-Cr,0.024,0,Cu-Cr (-0.679),21
+12,Pt-Cu-Ti-Pd-Au,0.355,3,Cu-Au (-0.119),15,12,Ni-Co-Fe-Zn-Cr,0.022,0,Zn-Cr (-0.978),36
+13,Pt-Ti-Pd-Ag-Ir,0.355,4,Ti-Ag (-0.116),85,13,Ni-Co-Fe-Mn-Zn,0.003,0,Mn-Zn (-0.546),73
+14,Ru-Pt-Pd-Au-Ag,0.352,5,Ru-Ag (-0.475),47,14,Ni-Co-Fe-Cu-Zn,-0.003,0,Fe-Zn (-0.436),153
+15,Pd-Rh-Au-Ag-Ir,0.352,5,Au-Ir (-0.172),380,15,Pt-Cu-Ti-Pd-Au,-0.006,3,Cu-Au (-0.644),12
+16,Pt-Cu-Pd-Ag-Ir,0.348,4,Cu-Ir (-0.023),62,16,Ni-Co-Fe-Mn-V,-0.008,0,Fe-V (-0.594),100
+17,Ru-Pt-Ti-Pd-Au,0.34,4,Ru-Au (-0.422),21,17,Ni-Fe-Mn-V-Cr,-0.021,0,Fe-V (-0.594),18
+18,Ni-Fe-Mn-V-Cr,0.34,0,Fe-V (-0.188),17,18,Pt-Pd-Rh-Au-Ir,-0.024,5,Au-Ir (-0.975),5
+19,Fe-Pt-Pd-Au-Ag,0.335,4,Fe-Au (-0.329),40,19,Ni-Co-Fe-Ti-Mn,-0.027,0,Ti-Mn (-0.521),192
+20,Pt-Pd-Rh-Au-Ce,0.335,4,Au-Ce (-0.417),229,20,Ni-Co-Fe-Pt-Cr,-0.028,1,Pt-Cr (-0.843),159

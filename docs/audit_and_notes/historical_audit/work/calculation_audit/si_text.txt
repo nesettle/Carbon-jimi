@@ -1,0 +1,490 @@
+
+===== PDF PAGE 1 =====
+Supporting Information for
+
+Carbon-based High-entropy Electrocatalyst Design via Large Language
+
+Models
+
+
+Yiran Jiao1,3, Yutong Qu2, Wei Emma Zhang2*, Yan Jiao1,3*, Shi-Zhang Qiao1,3
+
+1School of Chemical Engineering, Adelaide University, Adelaide, SA5005, Australia.
+
+2School of Computer Science and Information Technology, Adelaide University, Adelaide, SA
+
+5005, Australia.
+
+3Australian Research Council Centre of Excellence for Carbon Science and Innovation, Sydney,
+
+NSW 2052, Australia
+
+
+
+
+Corresponding authors’ emails: wei.e.zhang@adelaide.edu.au; yan.jiao@adelaide.edu.au
+
+
+
+Table of Contents
+
+    1.  Supplementary Notes 1-5
+
+    2.  Supplementary Figures S1-S7
+
+    3.  Supplementary Tables S1-S4
+===== PDF PAGE 2 =====
+Supplementary Notes
+
+Supplementary Note 1.
+
+This study used accuracy, precision, recall, F1-score and exact match accuracy metric (EM) as
+
+performance metrics quantitatively assess the predictive performance. Accuracy is defined as
+
+the ratio of correctly predicted instances (both true positives and true negatives) to the total
+
+number of predictions:
+
+                                   TP+TN
+                              Accuracy =                                             (1)
+                                 TP+TN+FP+FN
+
+Precision is given as the fraction of correctly predicted positive instances among all predicted
+
+positives:
+
+                                     TP
+                                    Precision =                                           (2)
+                                     TP+FP
+
+Recall is given as the fraction of correctly predicted positive instances among all actual
+
+positives:
+
+                                   TP
+                                    Recall =                                              (3)
+                                 TP+FN
+
+F1-score is a metric that balances precision and recall, showing how well a model performs by
+
+considering both the correctness of its predictions and its ability to capture all relevant answers,
+
+given as:
+
+                                    2 × Precision × Recall
+                             F1-score =                                                  (4)
+                                              Precision + Recall
+
+Where TP, TN, FP, and FN denote the number of true positives, true negatives, false positives,
+
+and false negatives, respectively.
+
+The TP, TN, FP, and FN is graded in the following manner:
+     True Positive (TP): A publication is predicted to be related to carbon-based HER
+
+        electrocatalysts and is indeed confirmed to be relevant.
+     True Negative (TN): A publication  is predicted to be unrelated and  is correctly
+
+       confirmed to be irrelevant.
+     False Positive (FP): A publication is predicted to be related but is actually not relevant.
+     False Negative (FN): A publication is predicted to be unrelated, but is actually related.
+
+Exact Match accuracy metric (EM), is given as the percentage of predictions that exactly match
+
+the ground truth answers.
+===== PDF PAGE 3 =====
+Supplementary Note 2.
+
+To assess whether abstract-based screening is sufficient for literature relevance determination,
+
+we conducted an additional evaluation using a full-text-based filtering configuration. This
+
+experiment aimed to examine whether incorporating complete manuscript content would
+
+significantly improve classification performance compared to the abstract-based strategy.
+
+For the full-text workflow, the model was trained using the same few-shot setup with manually
+
+labelled relevance-score examples as described in the main text. Full-text PDF files were
+
+downloaded and converted into machine-readable text using automated parsing tools. The
+
+processed full texts were then uploaded to OpenAI’s GPT-4o model, and let the model to
+
+generate relevance score for uploaded full texts from each publication based on its relevance
+
+to “hydrogen evolution reaction with carbon materials,” using the previously learned examples.
+
+The classification performance is summarized in Figure S7. The baseline GPT-4o model
+
+(without few-shot training) achieved an accuracy of 90.0% and an F1-score of 91.4%. After
+
+few-shot training, the full-text-based model achieved an accuracy of 85.7% and an F1-score of
+
+89.8%. Notably, when compared with the abstract-based strategy after few-shot training, the
+
+performance difference remained within a small margin (Δaccuracy < 2%, ΔF1 < 2%). This
+
+result indicates that incorporating full-text information provides limited additional benefit for
+
+this specific relevance classification task.
+
+Importantly, the abstract-based workflow enables efficient large-scale screening without
+
+requiring  full-text  retrieval, PDF  parsing,  uploading,  or segmented  processing.  This
+
+substantially reduces computational cost and processing time, while avoiding potential access
+
+and formatting constraints associated with full-text documents. Therefore, considering the
+
+comparable predictive performance and significantly improved scalability, we adopted the
+
+abstract-based strategy as the primary workflow for large-scale literature filtering in this study.
+===== PDF PAGE 4 =====
+Supplementary Note 3.
+
+The questions used in our BERT-QA model are as follows:
+
+    1. What material is reported with carbon for hydrogen evolution?
+
+    2. What is the main carbon structure?
+
+    3. How is [Material identified in question 1] used for hydrogen evolution?
+
+    4. How many overpotentials are reported?
+
+    5.  In what medium or reaction environment is the experiment conducted?
+
+    6. What is the duration of stability during the testing period?
+
+Using our fine-tuned question answering model, we extract key information from the text,
+
+including the material, structure, synthesis method, overpotentials, reaction medium, and
+
+stability.  Subsequently,  rule-based methods  are  applied  to  extract  relevant  chemical
+
+expressions and classify them into metal and non-metal elements.
+
+A total of 150 samples were manually annotated and labelled as HER-related (n=95) or non-
+
+HER-related (n=55) prior to the calculation of model accuracy and precision, which was based
+
+on the determination of true positives (TP), true negatives (TN), false positives (FP), and false
+
+negatives (FN).
+
+For samples annotated as HER-related: a true positive was defined when all output results of
+
+BERT for the sample matched the corresponding ground truth (i.e., the model predicted the
+
+sample as HER-related); otherwise, the prediction was classified as a false positive.
+
+For samples annotated as non-HER-related: a false negative was assigned when all BERT
+
+output results for the sample matched the corresponding ground truth  (i.e., the model
+
+incorrectly predicted the sample as HER-related); in  all other cases, the prediction was
+
+designated as a true negative.
+
+A text matching algorithm was independently applied to validate the extracted results, where
+
+each extracted field was judged as correct or incorrect by comparison with the ground truth.
+
+The labels generated from this validation were subsequently reviewed by a human annotator to
+
+establish the final reference standard.
+
+All 150 samples were included in the validation process to ensure the objectivity and
+
+representativeness of the results.
+===== PDF PAGE 5 =====
+Tolerance was permitted for synonym normalization and minor formatting discrepancies (e.g.,
+
+spacing, punctuation, letter case); no unit conversion or compositional representation was
+
+allowed in the validation.
+
+A public GitHub repository has been established, which contains the annotation guidelines,
+
+evaluation    code,   and     full    data    processing    pipeline    for    this    study:
+
+https://anonymous.4open.science/r/HER_Text-Mining-2A05/
+===== PDF PAGE 6 =====
+Supplementary Note 4.
+
+To ensure consistent comparison across different studies, we categorized the collected
+
+publications according to their testing electrolyte conditions. Electrolyte information was
+
+extracted from the overpotential and electrolyte descriptions identified by a pre-trained BERT-
+
+QA model. The extracted information was then standardized and grouped based on detailed
+
+electrolyte composition and concentration.
+
+For example, when the extracted text contained both “0.5” and “h2so4” or “sulfuric acid” the
+
+corresponding overpotential data were categorized into the “0.5 M H2SO4” subset. In cases
+
+where only general descriptors such as “acidic environment” or “alkaline environment” were
+
+provided in the abstract, manual verification was conducted to retrieve the specific electrolyte
+
+composition and concentration from the full text.
+
+Among all identified electrolyte categories, “0.5 M H2SO4” and “0.1 M KOH” were the most
+
+frequently used testing environments in the collected literature, encompassing 637 and 817
+
+publications, respectively.
+===== PDF PAGE 7 =====
+Supplementary Note 5
+
+The prompt with few-shot prompting approach used for GPT-4o model is given as follows:
+
+        “I want to act as a chemical expert in hydrogen evolution reactions, analysing and
+
+examining carbon catalysts in the hydrogen evolution reaction. I will give you a paragraph on
+
+the hydrogen evolution reaction. You will read the paragraph and reply with your judgements
+
+and analysis of this paragraph regarding its relevance to hydrogen evolution reaction with
+
+carbon catalysts. I want you to only rely upon the relevance score (0 to 10) and reasons for
+
+hydrogen evolution reaction with carbon catalysts. Suppose the lowest score is 0, i.e., the
+
+relevance is lowest, the paper should not be related to the hydrogen evolution reaction; suppose
+
+the highest score is 10, e.g., the relevance is highest, the paper should be highly related to both
+
+hydrogen evolution reaction and carbon catalysts; if the paper is related to hydrogen evolution
+
+reaction but not carbon catalysts or the paper is related to either hydrogen, oxygen, or oxidation
+
+reaction, production, or reduction with carbon catalysts, the score should be around 5; if the
+
+paper is only associated with carbon catalysts but not hydrogen evolution reaction, it should be
+
+rated as 0. Rate the paragraph by thinking about and analysing it step by step as a real chemical
+
+expert in the hydrogen evolution reaction field. Output the result in the format: {"paper_id":
+
+"INPUT PAPER ID", "eval": "RELEVANCE SCORE"}.
+
+An example:
+
+[Provided example rated 0]
+
+Another example:
+
+[Provided example rated 5]
+
+Another example:
+
+[Provided example rated 10]
+
+Below is the required task input:
+
+[Paragraph]”
+===== PDF PAGE 8 =====
+Supplementary Figures
+
+
+
+
+
+          Figure S1. Distribution of average number of elements over the years
+
+
+
+
+
+Figure S2. Distribution of elements with cosine similarity to Pt. The top 19 elements with the
+
+highest cosine similarity to Pt were selected for the design of Pt-based HEAs.
+===== PDF PAGE 9 =====
+Figure  S3.  Distribution  of  reported  overpotential  values  at 10 mA  cm-2  for HER
+
+electrocatalysts tested in 1.0 M KOH (a) and 0.5 M H2SO4 (b)
+
+
+
+
+
+Figure S4. Summary plot of features of importance according to their SHAP values of
+
+CatBoost regression model: 0.5 M H2SO4 (a) and 1.0 M KOH (b) (only the top 10 features are
+
+displayed).
+===== PDF PAGE 10 =====
+Figure S5. Predicted top five candidates based on cosine similarity for (a) metal combinations,
+
+(b) non-metal compositions, and carbon structures in carbon supports compatible with Ru-
+
+based HEAs: (c) CoFeNiRu/P and (d) CoFeNiRu/N.
+
+
+
+
+
+Figure S6. Predicted top three candidates based on cosine similarity for metal combinations
+
+(b), non-metal compositions (c) and carbon structures (d) in carbon supports compatible with
+
+La-based HEAs.
+===== PDF PAGE 11 =====
+Figure S7. Comparison of accuracy and F1-score achieved by GPT-4o models with full-text-
+
+based filtering configuration setup
+===== PDF PAGE 12 =====
+Supplementary Tables
+
+Table S1. Keyword used for search literature related to carbon-based electrocatalysts and HER
+
+ Keywords for carbon   Operator               Keywords for HER
+
+                                                        ‘hydrogen’ and
+
+       ‘graphene’                           ‘evolution’/‘production’/‘generation’/‘evolution
+
+                                                                  reaction’
+
+                                           ‘h’ and ‘evolution’/‘production’/‘generation’/‘evolution
+        ‘graphitic’
+                                                                  reaction’
+
+                                                               ‘h2’ and
+
+        ‘graphite’                           ‘evolution’/‘production’/‘generation’/‘evolution
+
+                                                                  reaction’
+
+                                                                 ‘h-2’ and
+
+         ‘g3n4’                             ‘evolution’/‘production’/‘generation’/‘evolution
+
+                                                                  reaction’
+
+         ‘carbide’                             HER                          and
+        ‘mxene’
+
+       ‘graphyne’
+
+      ‘graphdiyne’
+
+            ‘cnt’
+
+           ‘n-c’
+
+        ‘fullerene’
+
+   ‘carbon’ (excluding
+
+    ‘carbon paper’ or
+
+   ‘carbon dioxide’ or
+
+  ‘carbon monoxide’ or
+
+   ‘carbon reduction’)
+===== PDF PAGE 13 =====
+Table S2. Performance of baseline and fine-tuned BERT-QA model (see Methods for details)
+
+in extracting properties information from publications
+
+                               Precision    Recall     F1-score   EM
+
+             Baseline model       0.26        0.54        0.35        0.27
+
+           Fine-tuned model      0.71        0.92        0.81        0.74
+
+
+
+
+
+Table S3. Categorization of carbon-related structural keywords extracted from the literature
+
+(1995–2023) with a frequency greater than 50.
+
+     Keywords                              Notes
+
+        graphitic                  Includes graphene, graphite and graphitic
+
+         tube                                                            /
+
+          nitride                          Include nitride and g-C3N4
+
+        porous                                                           /
+
+          fiber                             Include fiber and fibre
+
+         sheet                                                            /
+
+       mxene                                                           /
+
+        sphere                                                           /
+
+          layer                                                            /
+
+          dot                                                             /
+
+       multiwall                                                         /
+
+        hollow                                                           /
+
+        carbide                                                          /
+
+          shell                                                            /
+===== PDF PAGE 14 =====
+         Table S4. Initial features in features sets for descriptor construction.
+
+Category  Primary features                      Description
+
+Structure        𝑺𝟏-𝑺𝟐𝟓                            Structure features
+              𝝌𝑷           Average Pauling electronegativity of metal element
+               𝑴𝒗𝒂𝒍          Average valence electrons number of metal element
+              𝒏𝒏𝒖𝒎              Average atomic number of metal element
+  Metal
+                𝒓𝒂𝒕𝒐𝒎               Average atomic radius of metal element
+elements
+                               Average highest possible oxidation state of metal
+               𝑵𝒐𝒙
+                                                    element
+
+            𝑬𝑨             Average electron affinity of the metal element
+              𝝌𝑷ᇱ          Average Pauling electronegativity of non-metal element
+  Non-        𝒏𝒏𝒖𝒎ᇱ               Average atomic number of non-metal element
+  metal          𝒓𝒂𝒕𝒐𝒎ᇱ                Average atomic radius of non-metal element
+elements        𝑴𝒗𝒂𝒍ᇱ          Average valence electrons number of non-metal element
+                𝒏𝒈𝒓𝒐𝒖𝒑ᇱ                Average group number of non-metal element
+
+               𝑬𝑨ᇱ           Average electron affinity of the non-metal element
+===== PDF PAGE 15 =====
+Table S5. Optimized Hyperparameters for Machine Learning Models (If not specified, the
+
+default parameters are used)
+
+        Models                          Hyperparameter
+
+                                              subsample = 0.8
+
+                                             min_child_weight = 5
+  XGBoost regression for
+                                            max_depth = 4
+      acidic conditions
+                                                   learning_rate = 0.03
+
+                                              colsample_bytree = 0.7
+
+                                              subsample = 0.8
+
+                                             min_child_weight = 5
+  XGBoost regression for
+                                            max_depth = 4
+     alkaline conditions
+                                                   learning_rate = 0.03
+
+                                              colsample_bytree = 0.7

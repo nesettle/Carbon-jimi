@@ -1,0 +1,18 @@
+rolling <=2016 -> 2017-2018 {'n_train': 463, 'n_eval': 924, 'n_pairs_train_eligible': 351, 'n_pairs_common': 351, 'n_5M_candidates_scored': 15504, 'absent_in_train': 0, 'absent_in_eval': 0, 'window': '<=2016 -> 2017-2018', 'status': 'ok'} (4s)
+rolling <=2018 -> 2019-2020 {'n_train': 1387, 'n_eval': 1413, 'n_pairs_train_eligible': 351, 'n_pairs_common': 351, 'n_5M_candidates_scored': 15504, 'absent_in_train': 0, 'absent_in_eval': 0, 'window': '<=2018 -> 2019-2020', 'status': 'ok'} (5s)
+rolling <=2020 -> 2021-2022 {'n_train': 2800, 'n_eval': 1637, 'n_pairs_train_eligible': 351, 'n_pairs_common': 351, 'n_5M_candidates_scored': 15504, 'absent_in_train': 0, 'absent_in_eval': 0, 'window': '<=2020 -> 2021-2022', 'status': 'ok'} (7s)
+rolling <=2022 -> 2023-2024 {'n_train': 4437, 'n_eval': 1798, 'n_pairs_train_eligible': 351, 'n_pairs_common': 351, 'n_5M_candidates_scored': 15504, 'absent_in_train': 0, 'absent_in_eval': 0, 'window': '<=2022 -> 2023-2024', 'status': 'ok'} (8s)
+rolling <=2024 -> 2025-later {'n_train': 6235, 'n_eval': 1655, 'n_pairs_train_eligible': 351, 'n_pairs_common': 351, 'n_5M_candidates_scored': 15504, 'absent_in_train': 0, 'absent_in_eval': 0, 'window': '<=2024 -> 2025-later', 'status': 'ok'} (10s)
+reproduction of the main 5M T2 at cut 2024: max abs diff 4.94e-13 over 44 rows
+random reps done 10 (29s)
+random reps done 20 (48s)
+random reps done 30 (66s)
+random reps done 40 (84s)
+random reps done 50 (102s)
+random reps done 60 (121s)
+random reps done 70 (139s)
+random reps done 80 (157s)
+random reps done 90 (179s)
+random reps done 100 (200s)
+done in 200s
+exit=0

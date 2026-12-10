@@ -1,0 +1,120 @@
+# HER integration experiment (7,890 records): fixed configuration
+# Research choices are fixed by the 2026-11-12 execution spec; never tune them on 2025+ results.
+experiment_id: her_integration_7890_20261112
+project_root: .
+input:
+  path: data/raw/原始数据_元素分析数据表.xlsx
+  sheet: Sheet1
+  expected_rows: 7890
+  expected_sha256_prefix: 2aa47afc0d6ecb02
+  forbidden_path_substrings: [records_dedup_8815, .npz]
+  row_unit: extracted_element_set
+  doi_union: false
+  additional_deduplication: false
+split:
+  year_column: 年份
+  train_year_max: 2024
+  future_year_min: 2025
+  expected_train_rows: 6235
+  expected_future_rows: 1655
+  expected_future_year_counts: {2025: 910, 2026: 724, 2027: 21}
+  include_year_2027: true
+  excluded_future_years: []
+elements:
+  column_prefix: 元素_
+  metals: [Ni, Mo, Co, Fe, Ru, Pt, Cu, W, Ti, Pd, Mn, V, Zn, Rh, Au, Ce, Ag, Cr, Ir, Sn]
+  nonmetals: [S, N, P, Se, B, Te, F]
+metadata_columns: [筛后记录ID, 文献编号, 年份, 数据分组, DOI, 期刊, 建模元素合集, 完整抽取元素_含词表外, 词表外元素_不入X, 文献标题]
+background:
+  within_block_pair_correction: true
+  cross_block_correction: false
+  bicm_max_iter: 20000
+  bicm_tol: 1.0e-13
+  row_degree_residual_max: 1.0e-6
+  col_degree_residual_max: 1.0e-6
+  pair_total_residual_max: 1.0e-6
+prediction:
+  methods: [A_BiCM_SG, B_BiCM_MGPS, C_Simple_SG, D_Simple_MGPS]
+  prior_fit_pool: all_eligible_MM_MN_NN_pairs
+  shape_min: 0.05
+  shape_caps: [50, 150, 500]
+  reference_shape_cap: 150
+  rate_min: 0.001
+  rate_max: 1000
+  mixture_weight_min: 0.01
+  mixture_weight_max: 0.99
+  multistart_count_min: 4
+  optimizer: {method: L-BFGS-B, maxiter: 5000, base_seed: 20261112}
+  component_order: ascending_prior_mean
+  scores: [log_EBGM, log_EB05]
+  eb05_quantile: 0.05
+  eb05_method: numerical_cdf_root
+  eb05_root_variable: log_q
+  eb05_cdf_residual_max: 1.0e-8
+candidates:
+  tasks: [5M, 4M1X]
+  expected_5M_count: 15504
+  expected_4M1X_count: 33915
+  edge_count: 10
+  aggregation: arithmetic_mean_of_ten_log_pair_scores
+  weakest_edge_hard_filter: false
+future_targets:
+  primary: T2_BiCM_EB
+  mandatory_cross: T2_Simple_EB
+  supplementary: [T2_BiCM_c05, T2_Simple_c05]
+  targets: [T2_BiCM_EB, T2_Simple_EB, T2_BiCM_c05, T2_Simple_c05]
+  eb_prior: single_gamma
+  fixed_shape_cap: 150
+  shape_min: 0.05
+  rate_min: 0.001
+  rate_max: 1000
+  smoothing_c: 0.5
+  reuse_same_target_across_predictions: true
+evaluation:
+  metrics: [T2_spearman, partner_affinity, training_popularity_correlation]
+  affinity_categories: [MM, MN]
+  affinity_min_partners: 4
+  affinity_support_strata: false
+  additional_support_threshold: null
+  shared_evaluation_ids: true
+  top_k_overlap: 20
+  tie_rule: average_rank
+  resampling_rank_stability: false
+  bootstrap: false
+  rolling_windows: false
+  additional_prediction_baselines: []
+# Added 2026-11-20 at the user's request, after the main run. Not part of the main comparison set above;
+# outputs go to results/baselines and nothing is selected with them.
+supplementary_baselines:
+  added: 2026-11-20
+  methods: [BL_PaperCosine, BL_BinaryCosine, BL_Popularity]
+  candidate_aggregation: arithmetic_mean_of_ten_raw_edge_scores
+  output_dir: results/baselines
+sources:
+  D1:
+    path: C:/Users/lbwnb/Desktop/审核/pkg2/项目文件/工作整理_完整步骤_公式_指标_20261110.md
+    sha256_prefix: 4b02d4a7409dfb30
+  D2:
+    path: C:/Users/lbwnb/Downloads/opus_pkg/分析成果/元素相容性与MGPS计算流程说明.md
+    sha256_prefix: b6cd9eee1a4db0f0
+  C1:
+    path: C:/Users/lbwnb/Desktop/审核/pkg2/项目文件/实验_零模型与时间窗稳健性_20261109/run_robustness.py
+    sha256_prefix: 9fd06a56581f1a31
+  C2:
+    path: C:/Users/lbwnb/Desktop/审核/pkg2/项目文件/实验_零模型与时间窗稳健性_20261109/run_mgps.py
+    sha256_prefix: 6e22c787a1dc6f7c
+  C3:
+    path: C:/Users/lbwnb/Desktop/审核/pkg2/项目文件/falsification_test/falsification_test.py
+    sha256_prefix: e5daa52fc74a38c5
+  C4:
+    path: C:/Users/lbwnb/Downloads/opus_pkg/分析成果/rolling_validation.py
+    sha256_prefix: abe5ba81af214dc9
+  C5:
+    path: C:/Users/lbwnb/Downloads/opus_pkg/分析成果/rolling_validation2.py
+    sha256_prefix: ccdcccb67ed7ba66
+  C6:
+    path: C:/Users/lbwnb/Downloads/opus_pkg/分析成果/mgps_prior_fix.py
+    sha256_prefix: a079da191924bff5
+  C7:
+    path: C:/Users/lbwnb/Downloads/opus_pkg/分析成果/robustness_checks.py
+    sha256_prefix: ceaefc80ae27697e

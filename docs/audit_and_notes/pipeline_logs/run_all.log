@@ -1,0 +1,63 @@
+eligible 351/351 long rows 4212 quantile rows 4212 max cdf resid 4.14e-15 all converged True
+bicm single 50 nll 1177.3083 nested_ok True edge [] {'a': 4.2726, 'b': 4.5344}
+bicm single 150 nll 1177.3083 nested_ok True edge [] {'a': 4.2726, 'b': 4.5344}
+bicm single 500 nll 1177.3083 nested_ok True edge [] {'a': 4.2726, 'b': 4.5344}
+bicm double 50 nll 1170.2764 nested_ok True edge ['a2_at_hi'] {'a1': 5.2422, 'b1': 5.829, 'a2': 50.0, 'b2': 12.8493, 'w': 0.9775}
+bicm double 150 nll 1170.0532 nested_ok True edge ['a2_at_hi'] {'a1': 5.2377, 'b1': 5.8217, 'a2': 150.0, 'b2': 38.3765, 'w': 0.9779}
+bicm double 500 nll 1169.9655 nested_ok True edge ['a2_at_hi'] {'a1': 5.2367, 'b1': 5.82, 'a2': 500.0, 'b2': 127.9295, 'w': 0.978}
+simple single 50 nll 1183.2393 nested_ok True edge [] {'a': 4.0343, 'b': 5.2415}
+simple single 150 nll 1183.2393 nested_ok True edge [] {'a': 4.0343, 'b': 5.2415}
+simple single 500 nll 1183.2393 nested_ok True edge [] {'a': 4.0343, 'b': 5.2415}
+simple double 50 nll 1174.5471 nested_ok True edge ['a2_at_hi'] {'a1': 5.0653, 'b1': 6.9622, 'a2': 50.0, 'b2': 15.2702, 'w': 0.9742}
+simple double 150 nll 1174.3481 nested_ok True edge ['a2_at_hi'] {'a1': 5.0573, 'b1': 6.947, 'a2': 150.0, 'b2': 45.6445, 'w': 0.9747}
+simple double 500 nll 1174.2737 nested_ok True edge ['a2_at_hi'] {'a1': 5.0546, 'b1': 6.9419, 'a2': 500.0, 'b2': 152.1486, 'w': 0.9749}
+ranking files 48 {'4M1X': 24, '5M': 24} rows {'4M1X': 33915, '5M': 15504} min valid 15504 max weight check 4.44e-16
+future rows 1655 year2027 21 eligible 351 / 351 C=0 pairs 63
+bicm a 9.9663 b 11.0351 nll 823.9640 edge []
+simple a 10.6826 b 14.0870 nll 821.7286 edge []
+valid pairs per target {'T2_BiCM_EB': 351, 'T2_Simple_EB': 351, 'T2_BiCM_c05': 351, 'T2_Simple_c05': 351}
+valid candidates {'5M/T2_BiCM_EB': 15504, '5M/T2_Simple_EB': 15504, '5M/T2_BiCM_c05': 15504, '5M/T2_Simple_c05': 15504, '4M1X/T2_BiCM_EB': 33915, '4M1X/T2_Simple_EB': 33915, '4M1X/T2_BiCM_c05': 33915, '4M1X/T2_Simple_c05': 33915}
+train outputs unchanged by the future stage: True
+{"window": "future_2025plus_incl2027", "prediction_files_verified": {"train_files": 4, "ranking_files": 48, "future_files": 3}, "t2_rows": 384, "t2_rows_not_ok": 0, "popularity_rows": 96, "popularity_rows_not_ok": 0, "affinity_seed_rows": 3840, "affinity_seed_rows_invalid": 0, "affinity_summary_rows": 192, "sensitivity_rows": 930}
+common pairs {'n': 351, 'sha256': '24e23a8e8a199de11bd01d5c8b78345f5da5b947efb665450bfd6dc39452a67a', 'MM': 190, 'MN': 140, 'NN': 21} candidates {'5M': {'n_total': 15504, 'n_common': 15504, 'sha256': '3e8a5b112add1d767941a22a63e2a3fdd3736e4f808f587418fa9110a6d557ad', 'n_train_scoreable': 15504}, '4M1X': {'n_total': 33915, 'n_common': 33915, 'sha256': '2a15f167c2e342d7b8b64247ff2f5cd60fc9243267df3678425f5ddcad7b8245', 'n_train_scoreable': 33915}} short seed lists {}
+--- T2 Spearman, cap 150, the two EB targets
+score_type                 log_EB05                      log_EBGM                     
+category                       4M1X     5M     MM     MN     4M1X     5M     MM     MN
+target_id    method_id                                                                
+T2_BiCM_EB   A_BiCM_SG        0.420  0.441  0.396  0.530    0.470  0.523  0.470  0.516
+             B_BiCM_MGPS      0.445  0.470  0.400  0.534    0.469  0.520  0.472  0.523
+             C_Simple_SG      0.389  0.412  0.393  0.526    0.401  0.425  0.442  0.535
+             D_Simple_MGPS    0.413  0.439  0.398  0.531    0.399  0.423  0.447  0.535
+T2_Simple_EB A_BiCM_SG        0.395  0.360  0.374  0.553    0.472  0.545  0.479  0.514
+             B_BiCM_MGPS      0.421  0.394  0.378  0.558    0.473  0.548  0.481  0.522
+             C_Simple_SG      0.377  0.369  0.385  0.553    0.426  0.508  0.472  0.539
+             D_Simple_MGPS    0.404  0.405  0.390  0.558    0.426  0.508  0.477  0.540
+--- partner affinity (macro average), cap 150
+score_type                 log_EB05        log_EBGM       
+category                         MM     MN       MM     MN
+target_id    method_id                                    
+T2_BiCM_EB   A_BiCM_SG        0.396  0.436    0.453  0.425
+             B_BiCM_MGPS      0.399  0.452    0.454  0.429
+             C_Simple_SG      0.397  0.423    0.441  0.432
+             D_Simple_MGPS    0.396  0.429    0.442  0.436
+T2_Simple_EB A_BiCM_SG        0.385  0.443    0.458  0.420
+             B_BiCM_MGPS      0.387  0.459    0.460  0.423
+             C_Simple_SG      0.393  0.432    0.457  0.427
+             D_Simple_MGPS    0.391  0.438    0.459  0.430
+common seed lists {('T2_BiCM_EB', 'MM'): 20, ('T2_BiCM_EB', 'MN'): 20, ('T2_Simple_EB', 'MM'): 20, ('T2_Simple_EB', 'MN'): 20}
+--- correlation with training popularity, cap 150
+score_type    log_EB05                      log_EBGM                     
+category          4M1X     5M     MM     MN     4M1X     5M     MM     MN
+method_id                                                                
+A_BiCM_SG        0.634  0.553  0.408  0.475   -0.011 -0.007  0.008  0.052
+B_BiCM_MGPS      0.596  0.508  0.398  0.468   -0.047 -0.058  0.004  0.067
+C_Simple_SG      0.613  0.448  0.334  0.514   -0.086 -0.214 -0.111  0.128
+D_Simple_MGPS    0.569  0.387  0.322  0.509   -0.122 -0.257 -0.115  0.143
+{"added": "2026-11-20, at the user request, after the main run", "methods": {"BL_PaperCosine": "raw_cosine", "BL_BinaryCosine": "raw_cosine", "BL_Popularity": "log_popularity"}, "shape_cap": "none", "main_files_verified_before_run": {"train_files": 4, "ranking_files": 48, "future_files": 3}, "ranking_files": 6, "ranking_rows": {"4M1X": 33915, "5M": 15504}, "t2_rows": 48, "t2_not_ok": 0, "popularity_rows": 12, "affinity_seed_rows": 480, "affinity_seed_invalid": 0, "main_common_seed_lists_changed": 0}
+task       method_id     top_metals top_nonmetal  top_score_mean top_weakest_pair
+  5M  BL_PaperCosine Ni;Mo;Co;Fe;Cr                     0.220061            Mo-Cr
+  5M BL_BinaryCosine Ni;Mo;Co;Fe;Cu                     0.177388            Mo-Fe
+  5M   BL_Popularity Ni;Mo;Co;Fe;Pt                    14.373525            Fe-Pt
+4M1X  BL_PaperCosine    Ni;Mo;Co;Fe            P        0.266908            Mo-Fe
+4M1X BL_BinaryCosine    Ni;Mo;Co;Fe            P        0.258077            Mo-Fe
+4M1X   BL_Popularity    Ni;Mo;Co;Fe            S       14.879294             Fe-S

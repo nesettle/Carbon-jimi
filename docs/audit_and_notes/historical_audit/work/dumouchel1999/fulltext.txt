@@ -1,0 +1,941 @@
+
+===== PDF PAGE 1 =====
+   The American Statistician
+
+
+
+
+
+        ISSN: 0003-1305 (Print) 1537-2731 (Online) Journal homepage: www.tandfonline.com/journals/utas20
+
+Bayesian Data Mining in Large Frequency Tables,
+with an Application to the FDA Spontaneous
+Reporting System
+
+William Dumouchel
+
+
+To cite this article: William Dumouchel (1999) Bayesian Data Mining in Large Frequency Tables,
+with an Application to the FDA Spontaneous Reporting System, The American Statistician, 53:3,
+177-190, DOI: 10.1080/00031305.1999.10474456
+
+To link to this article: https://doi.org/10.1080/00031305.1999.10474456
+
+
+
+
+        Published online: 17 Feb 2012.
+
+
+
+       Submit your article to this journal
+
+
+         Article views: 1684
+
+
+
+       View related articles
+
+
+
+         Citing articles: 192 View citing articles
+
+
+
+
+
+                           Full Terms & Conditions of access and use can be found at
+             https://www.tandfonline.com/action/journalInformation?journalCode=utas20
+===== PDF PAGE 2 =====
+ Bayesian Data Mining in Large Frequency Tables, With an
+     Application to the FDA Spontaneous Reporting System
+
+William DUMOUCHEL
+
+                                                           applicable to alternative situations, however, in which the
+                                                             millions of cells might be determined by combinations of
+A common data mining task is the search for associations in  more variables, each having fewer categories. To be more
+large databases. Here we consider the search for “interest-   specific, suppose that A (having a levels, A = 1,. . . ,a)
+ingly large” counts in a large frequency table, having mil-  and B (having b levels, B = 1,.. . ) b) are two variables
+lions of cells, most of which have an observed frequency  of most interest, and that C(= 1,. . . c) is a third, strat-
+of 0 or 1. We first construct a baseline or null hypothe-   ification variable, of less direct interest, but that may be
+sis expected frequency for each cell, and then suggest and                                                           associated with A and/or B. That is, primary interest cen-
+compare screening criteria for ranking the cell deviations of                                                                   ters on the M = ab combinations of A and B, but all abc
+observed from expected count. A criterion based on the re-                                                        counts Ntjk, the frequencies in the data base of A = i,
+sults of fitting an empirical Bayes model to the cell counts                                    B = j , C = k ( i = 1)...,a ; j = l l . . . l b ; k = 1,...,d a r e
+is recommended. An example compares these criteria for                                                                 available.
+searching the FDA Spontaneous Reporting System database                                                         This setup is relevant to many data mining applications.
+maintained by the Division of Pharmacovigilance and Epi-                                              Hand (1998) discussed the relationship between data mining
+demiology. In the example, each cell count is the number                                                    and statistics. Consider the following three problems from
+of reports combining one of 1,398 drugs with one of 952                                                             quite different application areas.
+adverse events (total of cell counts = 4.9 million), and the
+                                                                            1. Construction of a lexicon of phrases for use in naturalproblem is to screen the drug-event combinations for pos-
+                                                     language programming. The goal is to find pairs of words
+sible further investigation.
+                                                                  that very often occur together in text databases. The appli-
+KEY WORDS:  Adverse  drug  reactions;  Association;  cation might be one of computer text or speech understand-
+Gamma-Poisson model; Mixture model; Shrinkage esti-   ing, or alternatively the construction of efficient document
+mate.                                                     search procedures within the World Wide Web. In this case
+                                                 (A,B ) are (Wordl, Word2) in tabulations of counts of con-
+                                                             secutive words within a corpus of text, and Nijk is the count
+  1. THE PROBLEM FINDING “INTERESTINGLY                                                                of (Word1 = i, Word2 = j ) in the lcth body of text.
+     LARGE” CELL COUNTS IN A LARGE                                                                   2. Marketing analyses of supermarket scanner data. The
+          FREQUENCY TABLE                                                          goal is to find pairs of products that are often purchased
+  Consider a large frequency table formed by consider-  together by shoppers. In this case N,k(i < j ) could be the
+ing combinations of categorical variables (attributes) from a  number of times any shopper bought both product  i and
+database. Here “large table” means one having very many   product j  at the kth store location.
+ cells, either because there are many variables or because      3. Screening reports of adverse drug reactions. We shall
+some of the variables have very many categories. This ar-  focus on this example. As described in more detail in Sec-
+ ticle focuses on the latter situation and considers the case   tion 4, the U. S. Food and Drug Administration (FDA)
+where two of the variables each have 1,000 or so categories  Spontaneous Reporting System (SRS) database consists of
+and the number of cells (Combinations of variable values) is   reports of medical events happening to patients taking var-
+in the millions. The methodology discussed here is directly  ious drugs. This article presents an analysis in which N t 3 k
+                                                            are the counts of the number of reports involving drug i
+                                                         (having a = 1398 levels) and event  j  (having b = 952
+  William DuMouchel is a Technology Consultant, AT&T Labs-Research,
+                                                                levels) stratified by c = 18 combinations of report dateFlorham Park, NJ (Email: dumouchel@research.att.com). The author thanks
+ David Fram, Ana Szarfman, and Jonathon Levine for introducing him to  and reported gender of the patient. (There were six five-
+ the SRS database; Sally Cassells and Barbara Snow for extracting and   year time period groupings and three gender report clas-
+ preparing the required data summaries from it; Ilya Yunus for extensive                                                                     sifications: male, female, and unreported gender.) Thus, programming assistance; and Colin Mallows and Robert ONeill for com-
+ ments on earlier drafts. The C program GPS was produced by Belmont M = 952 x 1398 = 1,330,896cells (combinations of event
+ Research, Inc., under a contract with the U.S. FDA Center for Drug Eval-  and drug) are of direct interest, although the cell counts are
+ uation and Research, with funding provided by a grant from the Office of   separately available for each time period-reported gender
+Women’s Health, Ana Szarfman, principal investigator. The algorithms in
+GPS are based on S-Plus programs written by William DuMouchel with   stratum. The goal is to screen all the drug-event combina-
+ support from Columbia University and AT&T Labs.                    tions for possible further investigation. The following de-
+
+
+@ 1999 American Statistical Association                                    The American Statistician, August 1999, Vol. 53, No. 3    177
+===== PDF PAGE 3 =====
+scription is a slightly abridged version of material posted  who do not report adverse events, as well as of those who
+at the Internet site http://www.fda.gov/cder/adr/.             do. In addition, the previously mentioned variations in re-
+                                                             porting rates and reporting styles across drug manufacturers
+BACKGROUND: The Spontaneous Reporting System (SRS) of the Di-                                                    and adverse event definitions, which is only to be expectedvision of Pharmacovigilance and Epidemiology (DPE) is a computerized
+database of adverse drug reactions (ADRs) primarily reported by health   in a system lacking expensive formal research-style proto-
+professionals. The present database contains over 1 million reports col-   cols, also make interpretation difficult. Rather than attempt
+lected since 1969. The system contains only adverse events detected and   to match up the reported frequencies (N,, for drug i andreported after marketing of the drug. The primary purpose for maintain-
+                                                          event j ) in the SRS with an external measure of exposure,ing the database is to serve as an early warning or signaling system for
+adverse drug reactions not detected during premarketing testing.          the methodology of this article uses an internally derived
+                                                        measure, namely baseline frequencies E,, . Using the base-The SRS depends on the detection of a new clinical event, the attribution
+of the clinical event to the administration of a drug, and the reporting of   line frequencies as a denominator, the relative report rates,
+that event to a drug company or the FDA.                           RR,, = N,,/E,,,  are the statistics of interest, since they
+                                                     measure how many times more frequently the combinationThe health professional may choose to report the adverse reaction to a
+drug firm, who must, by law, report the information to the FDA. Ninety   of drug i and event j has been reported than would be ex-
+percent of reports are received from drug manufacturers. DPE receives the   pected to occur if reports involving drug i are statistically
+remaining ten percent directly from other reporters (i.e. health profession-   independent of reports involving event j . Of course, RR is
+als and consumers).
+                                                           not always a valid detection statistic. To take an extreme
+Data from all reports are entered into the DPE adverse drug reaction   hypothetical, suppose a given drug i is so deleterious that
+database and the reports are scanned into an electronic filing system.      taking it magnifies the probability of every conceivable ad-
+LIMITATIONS:                                               verse event by a factor of 10, compared to background in-
+THERE ARE IMPORTANT THINGS TO REMEMBER WHEN RE-   cidences. Then RR,,  will still equal 1, not 10, for every j ,
+VIEWING OR ANALYZING DATA FROM THE SPONTANEOUS RE-
+                                                             since that drug will not be associated with any particularPORTING SYSTEM.
+1. For any given report, there is NO CERTAINTY that the suspected drug   adverse events, and the result is the same as if the usage of
+caused the reaction. Physicians are encouraged to report suspected reac-  an innocuous drug were 10 times as great. But usually drugs
+tions. The event may have been related to the underlying disease for which  cause at most a few types of adverse events, compared to
+the drug was given, to concomitant drugs being taken, or may have oc-
+                                                             the wide variety of all reported events, so that such causalitycurred by chance at the same time the suspected drug was taken.
+2. The number of reports is not equal to the number of people/patients.   will lead to increases in the corresponding RR,, .
+Multiple reports are often received for the same patient-event from the     Unfortunately, the converse inference is not so reliable,
+same or different sources.                                        since there are many possible causes of differential report-
+3. Accumulated case reports cannot be used to calculate true incidence or                                                          ing of adverse events by drug, so that a large value ofestimates of drug risk. Substantial under-reporting to the FDA occurs.
+4.Numbers from these data must be carefully interpreted as reporting rates   RR,,  is only a possible indicator of a medical cause and
+and not occurrence rates. True incidence rates cannot be determined from   effect relationship. The unreliability of RR comes from two
+these data. Comparisons of drugs should be made with caution because   quite different sources-unreliability   due to sampling vari-
+many factors may result in differential reporting of adverse events by                                                       ance and unreliability due to reporting biases. The empiri-drug.
+                                                                cal Bayes methodology developed in the following is quite
+                                                  good at minimizing the effect of sampling variance on the
+1.1  Searching for Unusually Frequent Drug-Event                                                                interpretation of RR, but does nothing to minimize report-
+    Combinations                                                          ing bias. Therefore the method should be thought of as a
+  The limitations of the SRS data raise many questions.  way of screening drug adverse event rates occurring in the
+Can drug-event combinations of potential interest be identi-  SRS, but combinations so identified still require the appli-
+fied from internal evidence alone? How can a rate be defined   cation of medical and epidemiological sophistication before
+without a denominator? Although the Spontaneous Report-   public health pronouncements are appropriate. As discussed
+ing System has served the valuable purpose of helping de-  by Hand (1998), many data mining problems involve a mix-
+tect serious adverse drug reactions not detected during pre-   ture of statistical modeling and more ad-hoc application of
+marketing testing, the full potential value of this warning   expert judgement, even when the sample size is large.
+system has not been realized because of the difficulty of in-    The recommended methodology for evaluating the cell
+terpreting the reported frequencies. Unlike a well-designed   counts N,,  in data mining applications like the ones de-
+clinical trial or epidemiology study, the SRS does not al-   scribed consists of two steps: the definition of a baseline
+low computation of incidence rates or dose-response curves  frequency Ez3 and the definition of a measure for compar-
+for a given combination of drug and adverse event. The   ing the N,, to the Ez3.
+problem of computing such a rate turns upon finding an
+                                                                   2.  DEFINING THE BASELINE FREQUENCIESappropriate denominator with which to compare the fre-
+quency of a reported combination. The information infras-    The following notation is useful:
+tructure is not in place to allow reliance on wholesale or
+retail sales data or on national counts of prescriptions for
+each drug. Even if such aggregate data were available, the
+usual biostatistical analyses would require data on the dis-                                            k
+tributions of age, sex, medical condition, and actual drug
+consumption patterns of the millions of drug consumers
+
+178     Statistical Practice
+===== PDF PAGE 4 =====
+               N.jk = C N i j k                           of these variables’ mutual association with C; that is, one
+                                           i                              wants to avoid being misled by the well-known Simpson’s
+                                                       (1951) paradox. If this is not true, and associations due to               N..k =        Nijk
+                                                     mutual association with C are of equal interest, then a non-       xxi   j
+                                                                    stratified definition (Eij = Ni..N,j./N,.,)may be preferable.
+               Eij = C Ni.kN.jk/N..lc.           (l)  Note that this article is neglecting the possibility that ab-
+                                   k                               normally small counts, in which Nij << Eij, are of primary
+                                                                    interest.
+  The quantity E,,  is denoted the baseline or null hypoth-
+                                                                       3. MEASURES COMPARING OBSERVED ANDesis frequency for cell ( A = 2, B = j ) . It is the expected
+                                                   BASELINE COUNTScount assuming that the variables A and B are independent,
+conditional on C [see, for example, Agresti (1990, chap. 6)],    Once a formula for baseline frequency is determined, step
+and is also the expected count used by the Cochran (1954)  two of the methodology consists of selecting a scalar func-
+and Mantel-Haenszel (1959) methods for combining mul-   tion of N and E and then ranking all the cells according to
+tiple two-way tables in a test for independence. However,   this function. That is, the choice of function defines a scale
+the purpose here is not to test for independence, since it is   for being “interesting.” Three conceptually different scales,
+taken for granted that A and B are associated, but to es-   labeled relative risk, statistical sign$cance, and empirical
+tablish a measure for comparing the M cell counts: Nz, is  Buyes are investigated and compared in this article.
+only “interestingly large” if it is large compared to E,, . The
+                                                           3.1  Relative Risk or Relative Report Ratedefinition of E,, may change from that in (1), depending on
+the application. For example, in the marketing analysis of     Perhaps the simplest criterion is based on the ratio
+product purchases mentioned earlier, the fact that only sets                                                                RR..23 -- N.23./E..1.3.                  (2)rather than ordered pairs of products are of interest (i.e.,
+only counts Nz, where  2. < j are tabulated) will cause cor-  The relative risk measure has the great advantage of being
+responding adjustments to the calculation of baseline fre-  easy to interpret. No statistical or probabilistic calculations
+quencies. Clearly, the definition of E must depend on the   are involved in computing these measures, and the ratio
+dimensionality of the frequency table, the meaning of the  measure is appealing: for example, if Nij/Eij = 1,000, then
+variables being studied, and the purpose of the data mining   cell (i, j ) occurred 1,000 times as frequently as the baseline
+project.                                                frequency predicts. Its biggest disadvantage is the extreme
+  Three general principles relate to computational, statis-  sampling variability of RR when baseline and observed fre-
+tical, and substantial considerations, respectively. Compu-  quencies are small. The values N = 1,E = .001 have a very
+tationally, the calculations to compute E should scale up   different statistical interpretation than N = 100, E = .1,
+manageably if the methodology is to apply to very large  even though both lead to RR = 1,000. A statistic equivalent
+databases. Often the fitted values from a graphical model   to RR, discussed by Church and Hanks (1991) is denoted by
+(see, e.g., Almond 1995; Edwards 1995a; Lauritzen 1996;  them as the mutual information statistic, Iij = log,(RRij).
+Pearl 1988) will be a sensible and computationally efficient   (Unfortunately, Dunning (1993) also used the term “mutual
+choice for E. Statistically, the main consideration in the  information” to denote a statistic more closely related to the
+choice of how to define the baseline frequencies is that the   significance test family discussed in the next subsection.)
+variances of the Ez, should be much less than those of the    Another measure similar in spirit to RR is the condi-
+Nz,, because the various methods for computing measures   tional probability measure used in Friedman et al. (1995)
+for comparing the Ns to the Es in step two of this screening  and discussed in DuMouchel et al. (1996), namely CPij =
+methodology ignore the sampling variance involved in com-  Nij/min(Ni., N,j), which is an estimate of the maximum of
+puting the Es and instead treat them as known constants.  P(A = i/B = j ) and P(B = jlA = i).
+In the specific example of Equation (1), the (relative) vari-
+                                                            3.2  Statistical Significanceances of the Ez3are approximately inversely proportional
+to the sizes of the one-dimensional marginal totals N,  and    Sampling variability can be explicitly addressed by using
+N ,. If both a and b are large, then the variances of the Ez,  a statistical test criterion for testing the null hypothesis that
+will be much less than that of the Nz3.              E [ Nij] = Eij . The measure LogP is defined as
+  As a substantial consideration, the baseline frequency                                                            LogP,, = -log,,  (Pr IX 2 Nij]) ,definition should be easily interpretable so that deviations
+                                                                         where X N Poisson(Eij).  (3)of the Ns from the Es are easily interpretable, and so that
+cells having NZ3approximately equal to Ez3are probably  Other measures can be derived by considering other test
+not “interesting,” while greater increases of NZ3above E,,    statistics. If Eij  is large, the normal approximation to
+make the cell “more interesting.” In the case of Equation  the Poisson distribution suggests the measure Chiij =
+(l), the derivation of the baseline frequencies as arising   (Nij - Eij)/JEij, which is closely related to the Cochran
+from assuming the conditional independence of A and B   (1954) and Mantel-Haenszel (1959) test statistics for test-
+given C, would usually satisfy this interpretation require-  ing independence in the c 2 x 2 tables formed by crossing
+ment. It is assumed that any association among categories   ( A = i , A # i) with (B = j , B # j) for each value of C.
+of A and B is not of interest if  it arises merely because  Test statistics for 2 x 2 independence ignoring C, such as
+
+                                                                       The American Statistician, August 1999, Vol. 53, No. 3   179
+===== PDF PAGE 5 =====
+the Pearson chi-squared or the likelihood ratio chi-squared,   of X can be fit using observed data. The density in (4) has
+would also be expected to behave similarly to (3). The latter,   five free parameters: 8 = ( ~ 1Pi,,  ~  2P2,, P). The family of
+sometimes called the mutual information or entropy mea-  gamma distributions are often used to model populations
+sure, was advocated for screening word collocation statis-   of Poisson rates because of the conjugate relationship be-
+tics by Dunning (1993) and compared to other measures  tween the Poisson and gamma distributions (Johnson and
+in that context by DuMouchel et al. (1996). [But note that  Kotz 1969; Bryck and Raudenbush 1992; O'Hagan 1994).
+Church and Hanks (1991) used the term "mutual informa-  The calculations are simplified in two respects: first, the
+tion" to refer to log,(RR).] Using the formula for Poisson  marginal distribution of each N is a mixture of negative bi-
+probabilities,                                          nomial distributions; and second, the posterior distribution
+                                                                of each X is a mixture of two gamma distributions with
+                                                       modified parameters. Assuming that 8 and E are known,
+                                                         then the distribution of N is
+                                             Pr(N = .)  = Pf(.;Ql,Pl,E) + (1 - P)f(n;aa,P2,E),
+To avoid underflow in situations where N >> E, the ap-                                                                           f ( n ;a, P, E ) = (1 + P / W n ( 1 + E/P)-"proximately equivalent quantity
+                                                                 X q Q + n)/qa)n!.                (5)
+                                                         Let Qn be the posterior probability that X came from the                        - Nlog,,(E)  -log,,           = E/log(lO)   ry                                                           first component of the mixture, given N = n. From Bayes        n=N
+                                                                   rule, the formula for Qn is    +log,,(N!) - log,, [1+ E / ( N + 1)
+                                        Qn = Pf(n;QI ,Pi , E )   + E ~ / ( N+ I)(N + 2) + E 3 / ( N + 1)(N + 2)(N + 3)]
+                                                                          / [Pf(n;QlP1,E ) + (1 - P)f(n;Q2, P2, E)].  (6)
+is used as a computational approximation when LogP be-
+comes large (LogP > 12).                           The posterior distribution of A, after observing N = n,can
+                                                    be represented as  The concept behind such a measure is not that the null
+hypothesis is taken seriously, but only that the test statis-                                                     X I N = 72 N  .(A;  Qi + 72, Pi + E, ~2 + n, P2 + E, Qn),(7)tic or its degree of significance might be a useful measure
+for ranking the degree of association among the differ-  where T ( ) is given by (4). Using well-known properties of
+ent cells. For example, if N,, = 100 and EzJ = 1, then  gamma distributions, the posterior expectations of X and of
+LogP,, = 158.4, but of course a probability of         has   log(X) are given by
+no meaning except as a possible value for ranking cells in                                             E[XIN = 721 = Q n ( ~+.)/(Pii    + E )the table.
+                                                                    +(I - Qn)(az+ n)/(P2 + E ) ,  (8)
+                                                    and
+3.3  Empirical Bayes
+                                                   E[log(X)IN = n] = Qn[*(al + n)  The empirical Bayes approach tries to achieve the best
+of both of the previous approaches-to   achieve the inter-              - log(Pi + E)]+ (1 - Qn)[Q(az+ 72)
+pretability of the relative risk measures but also to adjust              - bdP2 + Ell,                  (9)
+properly for sampling variation. Assume that each observed
+                                                  where Q(z) is the digamma function, the derivative ofcount Nz, is a draw from a Poisson distribution with un-
+known mean pzJ, and that interest centers on the ratios   log[r(z)]. The empirical Bayes measure used to rank cell
+                                                        counts in this article is denoted EBlog2 and is defined asA,  = pzJ/EzJ.But rather than treat the M values of  A,
+as unrelated constants, assume that each X is drawn from a                                                          EBlog22.7 = E[log2(Xz,)INt,l
+common prior distribution. This distribution is assumed be
+                                           = E[log(X)IN = NzJI/log(2),  (10)a mixture of two gamma distributions. The density function
+of a gamma distribution, having mean = Q/P and variance  where the second expectation above is given by (9). The
+= a/P2,is                                                 quantity EBlog2 is a Bayesian version of the information
+                                                                        statistic log,(RR), interpreted by Church and Hanks (1991)
+             g(x; a,p) = pv-le-px/qQ).              as the number of bits of information connecting row  i
+                                                   and column j  in the table of frequencies. Indeed, if EzJ
+The prior probability density of X is assumed to be                                                    and N,,/Ez,  are both large, then EBlog2,,  will approach
+                                                              log,(RR,,),  as can be seen by representing log,(RR) =.(A;  Ql,P1, Qz, P 2 , P )
+                                                       [log(N) - log(€?)]/log(2) and comparing this expression to        = Pg(X; Ql, Pi) + (1 - P)g(X;Q2, Pz).  (4)                                                        Equations (8-10). For large arguments, *(z)    log(z), and                                                        -
+Therefore the prior mean of X under this mixture model is  log(a+N)-log(P+E)  will approach log(N/E) = log(RR).
+Pal/Pl + (1 - P)a2/P2, and its prior variance is P(l -  However, when E or N / E are not large, then the effect of
+                                                         using EBlog2 is to "shrink" log,(RR) toward smaller val-P)(ai/Pi - ~ 2  / P 2 +) ~Pai/Pf + (1 - P)az/P$.The ex-
+act choice of prior distribution for X is not so important as   ues, which is exactly the desired effect when sampling vari-
+that it have several free parameters so that the distribution   ation makes the true degree of association between A = i
+
+I80     Statistical Practice
+===== PDF PAGE 6 =====
+and B = j uncertain. To obtain a quantity on the same scale  form a more focused analysis. The work for this example
+as RR, one can exponentiate EBlog2 to obtain                starts with a tabulation of all combinations of stratum, drug,
+                                                    and event, together with N2,k, a count of the number of re-
+                                                             ports in stratum k (based on 18 combinations of six time
+           EBGM2.7 -- 2EBlog2,,               (11)                                                          periods of about five years each and the three values of re-
+                                                         ported gender) that include drug i and event j . Originally,which is the geometric mean of the empirical Bayes poste-
+                                                             there were 7,695 drug codes and 1,234 event codes, withrior distribution of the “true” RR, and of course ranks the
+                                        NZJk= 4,922,802. Note that the sum of all the counts isfrequencies the same as Equation (10). Because of its easier C
+                                                        about 4.9 million, even though there are only about 1.2 mil-interpretation, we present (11) in numerical examples.
+  To evaluate Equations (10) or (111, estimates of   I9 =   lion separate reports. This shows that most reports involve
+(a1, PI, a2, P 2 , P ) are obtained by considering the marginal   multiple drugs and/or events, and that therefore the counts
+distribution of each Nzg,which is given in (5). The negative  represented by the Nz,k are clustered, a feature that was
+binomial distributions f() in (5) are derived as a mixture  not taken into account by any of the models and methods
+of Poisson distributions, where the Poisson means have a   of this article.
+gamma distribution (Johnson and Kotz 1969, p. 125). The    The data were slightly compressed to a total count of
+likelihood function for  I9 is the product of M mixtures of   4,864,480 as follows:
+two negative binomial densities:                                 1. Collapse the 7,695 drug codes into 3,830 generic drug
+                                                      codes by trying to identify different drug codes that refer
+                   Q1, P1, Ez,                               to the same chemical formulation. This is a difficult and-qQ) = K, {Pf(Nz, ;
+                       +(I - P)f(Nz,;a2,P2, Ez,),1 . (12)  time-consuming process with no guarantee that every such
+                                                         equivalence has been identified.  The maximum likelihood estimate of 0 is the vector
+                                                                      2. Retain only those 1,398 (generic) drugs involved in atthat maximizes (12). The maximization involves an itera-
+                                                                  least 100 reported combinations (i.e., Nz.. 2 100).tive search in the five-dimensional parameter space, where
+                                                                    3. Retain only those 952 events involved in at least 100each iteration involves computing log[L(0)] and its first-
+                                                          reported combinations (i.e., N.,. 2 100).and second-order derivatives. Since log[L(O)]is the sum of
+                                                        Thus, a = 1398,b = 952,c = 18, and there are M =M = several million terms, this computation must be ap-
+                                                      ab = 1,330,896 cells of interest. Using (l), E,,was com-proached delicately. In test runs using several datasets, the
+                                                        puted for the 385,734 drug-event combinations for whichmaximization typically takes between 5 and 15 iterations
+                                                           Nzll > 0. Thus, about 7 1% of the M cells are empty. In addi-from the starting point  I9 = (a1 = .2, PI = .l, a2 = 2, P2 =
+                                                                tion 137,051 other cells have Nz, = 1. At the other extreme,4, P = 1/3). A weak rationale for these starting values goes
+                                                             there are an 174 combinations having Nz, > 1000. (Theas follows:
+                                                                largest value is N = 7530 for drug = LEVONORGESTREL We assume that the majority of the cells (e.g., 1-P = 2/3
+                                                            [Norplant], event = METRORRHAGIA.)The 20 drugs hav-of them) have values of X clustered at or below the null                                                         ing the most reported adverse event combinations and thehypothesis value of X = 1. A corresponding gamma dis-
+                                                                 five least reported drugs among those included, togethertribution with parameters a2 = 2,P2 = 4 and having mean
+                                                        with their total counts N,  are shown in Table 1.= .5 and standard deviation = .35 is suggested for this com-
+                                                 The 20 most involved events and the five least involvedponent. The remaining P = 1/3 of the cells, in which the
+                                                             events, with their total counts N., are shown in Table 2.chief dependencies reside, are hypothesized to have a X-
+                                                     Note that some of the drugs and events have slightlydistribution with very high variance and a somewhat higher
+                                                      fewer than 100 reported combinations because the selec-mean, with suggested parameters a1 = .2,p2 = .1, having
+                                                                tion criterion for excluding rare drugs included counts formean = 2 and standard deviation = 4.5. Note that our start-
+                                                               rare events and vice-versa.ing values have the property that the formula for the mean
+of A, Pal/pl+ (1 - P)a2/32, equals 1, which is reasonable
+since the Es are computed to have the same marginal totals
+as the Ns. However, except in choosing the starting point   4.2  Example Calculation of Baseline Frequencies and
+of the iterative search, the estimation algorithm enforces no      Rankings for a Single Drug and Three Adverse
+such constraint.                                           Events
+                                                         Consider the most frequently reported drug in the SRS
+                                                          data base, FLUOXETINE [Prozac], and three different ad-
+                    4. EXAMPLE DATA                                                           verse events, chosen to include a very frequently reported
+                                                              event, HEADACHE, a moderately frequently reported
+4.1  Data Selection From the FDA Spontaneous                                                            event, AKATHISIA, and an infrequent event, POLYNEU-
+     Reporting System Database                                             RITE. Akathisia is a syndrome characterized by an inabil-
+  The objective of the analyses reported here is to show and   ity to remain in a sitting posture, with motor restlessness
+compare methods and not to draw substantive conclusions.  and a feeling of muscular quivering, that sometimes ap-
+In particular, this analysis is a “big picture” analysis, with  pears as a side effect of antipsychotic and neuroleptic med-
+no restriction of included categories, even though it may   ication. Polyneuritis is a neurological syndrome marked by
+make more sense scientifically and biostatistically to per-   paresthesia of the limbs and muscular weakness or a flaccid
+
+                                                                       The American Statistician, August 1999, Vol. 53, No, 3    181
+===== PDF PAGE 7 =====
+       Table  1. The 20 Drugs With the Most Reported Adverse Event Combinations and the Five Least Reported Drugs Together
+                                                    With Their Total Couns Ni..
+
+Drug (generic)      FLUOXETINE      DIGOXIN     FUROSEMIDE     LEVONORGESTREL      RANITIDINE      DILTIAZEM
+Example Brand          Prozac                                Lasix                 Norplant               Zantac          Cardizem
+Total Count            85304          62771          59364               52298                51 621           481 70
+
+Drug (generic)    PREDNISONE   ALBUTEROL    ESTROGENS    ASPIRIN   IBUPROFEN   NAPROXEN   LEVOTHYROXINE
+Example Brand                             Proventil         Premarin                         Advil         Naprosyn          Levothroid
+Total Count          45822          4541 4         45222        41 875        41 340        40654           40266
+
+Drug (generic)    CIMETIDINE   WARFARIN   NICOTINE   PHENYTOIN    ENALAPRIL    ALPRAZOLAM   ACETAMINOPHEN
+Example Brand      Tagamet      Coumadin                         Dilantin         Vasotec          Xanax                Tylenol
+Total Count         39992        39590       39203        3801 1         36703          36330            35654
+
+Drug (generic)     VITAMINS-WARON     FISH-OIL,_HYDROGENATED     CO-ADVIL     PHENlRAMlNE     DELADUMONE-OB
+Total Count                101                        101                    101             100               97
+
+
+paralysis, sometimes called Guillain-Barre syndrome. See   ble 3 suggests that 1.42 is a more accurate estimate of the
+PDR (1995). Table 3 shows statistics for these combinations   “true” RR for this combination, ranking it 142nd by that
+taken from the subset of the SRS data described earlier.     measure.
+  The first four rows of Table 3 report the cell counts and    The column of Table 3 for HEADACHE illustrates the
+marginal totals defining a 2 x 2 table for occurrence of a   opposite phenomenon of a fairly small value of RR = 1.23,
+FLUOXETINE report and each of the three events. The  ranking 173 out of 952, but sample sizes are so large that
+next row shows the “naive” baseline frequency, computed                                                                                       it ranks 64th based on the Poisson significance level. How-
+by the familiar formula, row total times column total over                                                                ever, in this case the empirical Bayes measure EBGM is
+grand total. For HEADACHE and AKATHISIA, this for-                                                                 virtually identical to the raw RR, and its ranking of 173
+mula, which expects about 1.8% (= 85,304/4,864,480) of                                                 on that measure is equal to that of RR. Finally, the column
+every event type to involve FLUOXETINE, does not differ                                                             for AKATHISIA in Table 3 provides an example in which
+much from the adjusted baseline formula (l), perhaps be-                                                        both the sample sizes and the value of RR = 6.44 are fairly
+cause, although the SRS database goes back about 30 years,                                                                 large. In this case all three methods tend to agree, with RR
+about three-quarters of  all reported drug-event combina-
+                                                   and EBGM each ranking it 13th and LogP ranking it 19th.
+tions came during the last 10 years, after PROZAC came
+                                                          In summary, the example calculations in Table 3 show that
+on the market. But this is not true of POLYNEURITIS,
+                                                                  relatively straightforward calculation of a relative rate orwhich has been reported less often (perhaps only less of-
+                                                       a Poisson significance test can provide some insight intoten by that name) within the last 10 years. As a result,
+                                                        drug-adverse event combinations in the SRS, even withoutthe stratified calculation of expected baseline frequency re-
+                                                                 reliable exposure data to use as a denominator, but that asults in a number, 1.06, less than one-fourth of the un-
+                                               more sophisticated methodology such as an empirical Bayesstratified result, 4.59, as shown in Table 3. Even though
+                                                      approach can help one negotiate the trade-off between beingthere were only three reports combining FLUOXETINE
+and POLYNEURITIS, the resulting relative report rate is  misled by sampling variation when sample sizes are small,
+RR = 3/1.06 = 2.84, which is the 53rd largest value of  and being misled by overreliance on significance probabili-
+RR among the 952 FLUOXETINE-event combinations. Al-   ties when sample sizes are large. This latter type of error is
+though large in absolute value, allowance for normal Pois-   especially likely when, as with the SRS, the data are subject
+son variation deflates the significance of this result. The   to many types of reporting biases not at all accounted for
+value of LogP from (3) is just 1.04, which ranks 163rd  by the significance probability calculation, so that values of
+among the 952 FLUOXETINE-event values of LogP, and  RR as high as two or even higher might often be ascribed
+the empirical Bayes estimate EBGM in the last row of Ta-   to such biases.
+
+                    Table 2. The 20 Most Involved Events and the Five Least Involved Events, With Their Total Counts N,j
+
+Adverse Event   RASH    NO-DRUG-EFFECT   PRURITUS   HEADACHE   DYSPNEA    URTICARIA   FEVER    DIZZINESS
+Total Count       145721         144756           85091         71 209       68340        68191      67141      64842
+
+Adverse Event   NAUSEA   ASTHENIA   HYPOTENS   REACTAGGRAV   PAINABDO    PAIN    DIARRHEA   LEUKOPENIA
+Total Count        61520      55277       54554           541 48          50731      47059      461 96        44007
+
+Adverse Event            LIVER-FUNCABNORM           CON VULS           SOMNOLENCE           CONFUS
+Total Count                      43734                      43434                   42382                  40523
+
+Adverse Event      DEAF- PERM- TOTAL      ANEMIA-FOLIC-DEFIC      PITACTIV-DEC      LYMPHANGITIS      LOW-BIRTH- WT
+Total Count                 101                    I00                 99               98               97
+
+
+I82     Statistical Practice
+===== PDF PAGE 8 =====
+                        Table 3. Example Calculations for SRS Data Involving FLUOXETINE [Prozac] and Three Events
+
+                    Event                          HEADACHE            A KATHISIA             POLYNEURITIS
+~ N... = total  ~ number of reported~  combinations         ~~~                                                                                                        ~     4,864,480                 4,864,480                    4,864,480
+Ni.. = total number involving FLUOXETINE                        85,304                    85,304                      85,304
+N,j. = total number involving this event                            71,209                    3,001                      262
+Nu = no. of reported FLUOXETINE-event combin.                   1,614                    328                        3
+Ni.. N.j./N... = naive baseline frequency                            1,249                      52.6                          4.59
+E..I! -- adjusted baseline frequency (Eq. (1))                         1,309                    51 .O                           1.06
+RRi = N i / f q [rank among 952 Events]                           1.23 [173]                  6.44 [13]                      2.84 [53]
+LogPg (Eq. (3))[rank]                                            15.9 [64]                  146.5 [19]                    1.04 [163]
+EBlog2~(eq. (lo)*)                                                  .301                       2.68                          .510
+EBGM-I  !  -- 2EB’0g2,i [Rank]                                       1.23 [173]                  6.42 [13]                    1.42 [142]
+* Estimated 0 is (a1= ,2041, PI = ,0582, a2 = 1.4150, p2 = 1.8380, P = ,0969)
+
+                        5.  RESULTS                    Note that the standard errors above are quite small, since
+                                                            the sample size is so large. The estimation results conform  The presentation of results first focuses on which com-
+                                                               to the general rationale for the mixture model for X pre-binations of drug-event are selected by all three criteria,
+                                                         sented at the end of Section 3: a majority component, hav-followed by a discussion of how these selections differ.
+                                                         ing mean .77 and standard deviation .65, is contaminatedEmphasis is on descriptive and statistical aspects of the
+                                                  by a distribution having mean 3.5 and standard deviationresults, rather than on possible medical or public health
+                                                           7.8 in approximately 10% of the drug-event combinations.implications. In view of the limitations on interpretation
+                                                        Figure 1 shows the estimated probability densities of X andof these data listed earlier, in this section the abbrevia-
+                                                              of log(X); the two mixture components are the dashed andtion “RR’ will be understood to stand for “Relative Report
+                                                          dotted curves in the figure.Rate” rather than “Relative Risk.” All results for the EBGM
+measure were computed using formulas (5)-(1 l), where the                                                            5.1  Combinations Chosen by all Criteria
+estimated hyperparameters (with estimated standard errors
+based on the inverse of the observed information matrix)    As a way of seeing what the different criteria have in
+are                                            common, Table 4 shows some statistics for the 65 combi-
+                                                            nations that ranked in the top 1,000 combinations (out of
+              a1    P1      a 2     P2    p      M = 1.3 million) by all three criteria. The fact that the in-
+      Estimate .2041 .05816 1.4150 1.8380 .0969         tersection of the three sets of 1,000 had only 65 elements
+       St.Error  .0034 .00094  .0097  .0132 .0018       shows that there are real differences among the selection
+
+
+
+
+
+          0                                   09
+                      0      1       2       3       4        5             0.001    0.01      0.1      1   3   10  30  100
+                                   Lamda                                            Lamda
+
+   Figure 1.  Estimatedprobability density functions of X (left graph) and of log(X) (right graph) for the SRS data. The solid curve is the total densitl:
+ while the dashed curve is that of component 1 (9.7% probability) and the doffed curve is that of component 2 (90.3% probability).
+
+                                                                       The American Statistician, August 1999, Vol. 53, No. 3    183
+===== PDF PAGE 9 =====
+criteria. (In fact, these 65 combinations are also the inter-   calculation reveals that in the extreme case that all SIDS
+section of the two sets of top 1,000 chosen by the RR and   reports and all POLIO VACCINE reports came from in-
+LogP criteria; every combination in their intersection was   fants, and if infants generate the proportion p of reported
+also in the EBGM top 1000. This feature also held true  combinations, then the pooled-ages relative report rate for
+when the subsets of top 10,000 and top 100,000 combina-  the POLIO VIRUS-SIDS combination would be RR = l/p
+tions were used instead.) Table 4 shows for each drug and  even if there were no association within infant reports.) Al-
+event the values of N , E, RR, EBGM, and LogP. Next to  though there is a field for age in the SRS database, difficul-
+each of the three criteria, in brackets, are the rankings of   ties with its format have so far delayed our ability to adjust
+that combination by the corresponding criterion. The raw   for age as we did for gender and year of report. Another
+relative rate, RR = N/E, varies from 95 up to 2,695 in  circumstance affecting the interpretation of this and other
+Table 4. The value of EBGM listed in the adjacent column   vaccine-related associations is the reporting requirement of
+is conceived as a “shrinkage” estimate of the “true” RR,   the National Childhood Vaccine Injury Act, which requires
+and is always less than RR when RR is large. In general,   that the manufacturer and lot number of vaccines adminis-
+the shrinkage formula for the empirical Bayes estimates,  tered to children be recorded by the health care provider in
+                                                            the vaccine recipient’s permanent record, and the reportingwith the expression (9) involving log(P + E), result in a
+large amount of shrinkage whenever E is much less than   of the occurrence, following immunization, of any event
+min(P1, Pz) = .0582, as discussed earlier in Section 3.        set forth in an official Vaccine Injury Table (which includes
+                                                              deaths). This law might result in a tendency for vaccine  Since the combinations in Table 4 were chosen to be
+                                                          providers to have a larger report ratio of serious events suchamong the most significant by all criteria, all of the Ns in
+                                                          as SIDS to nonserious events such as rash or headache thanthis table are quite large and Poisson variation does not play
+                                                  would providers of other medications.much of a role here. Because of this, the EBGM measure is
+                                                        Table 5 helps to further explore the association of POLIOreasonably close to RR except when E is very small. This
+                                        VACCINE and SIDS within our SRS methodology. Tableconservatism of EBGM could be viewed as being prop-
+                                                    5a shows the results from all drugs having EBGM > 9 inerly robust to unusually small baseline values that might
+                                                            association with SIDS, while Table 5b shows the resultsthemselves be unreliable. From the rankings in Table 4, it
+                                                  from all adverse events having EBGM > 9 in associationis quite striking how highly the empirical Bayes criterion
+                                                        with POLIO VACCINE. Considering Table 5a first, noteranks all the members of the intersection of the other two
+                                                                  that lines 1 4 and 9 all concern vaccines. (Lines 2-4  allcriterias’ top 1,000 combinations. The EBGM top 11 are
+                                                                refer to the same DTP vaccine; the fact that they show upall included, as are 51 out of the top 100, and all 65 are in
+                                                            separately in our analyses exposes a failure in our attemptthe top 181. The Bayesian criterion combines the require-
+                                                              to collapse results across all reports of the same drug by
+ments of practical significance and statistical significance
+                                                                 different names. On the other hand, the fact that the three
+in a single number.                                                          values of EBGM are quite similar, and are more similar than
+   It  is encouraging to note that most of the combina-                                                            are the three values of RR or the three values of LogP, pro-
+tions listed in Table 4 are medically unsurprising associ-                                                           vides some confirmation of the reliability of the SRS anal-
+ations. Most are already described in standard references                                                                ysis in general and of the Bayesian methodology in par-
+like PDR (1998), such as the dangers of infection from                                                                        ticular.) This is consistent with our earlier speculation that
+certain blood products, or of birth defects from certain                                                      vaccine-SIDS associations in general might be more likely
+drugs taken during pregnancy, or the discoloration of teeth                                                              to be reported. According to PDR (1998) there have been
+due to certain antibiotics. Occasionally causation is re-                                                             reports of SIDS following administration of DTP vaccine,
+versed and a drug is associated with the disease for which                                                        although a large case-control study in the United States.
+it is often prescribed. For example GEMCITABINE HY-                                                  (Hoffman et al. 1987) revealed no causal relationship be-
+DROCHLORIDE (Gemzar) is an antitumor agent used in                                                   tween receipt of DTP vaccine and SIDS. The fact that the
+cancer chemotherapy with no reported carcinogenic activ-                                             SIDS EBGM for polio vaccine is about twice as large as that
+ity. Its presence on line 25 of Table 4 in combination with   for DTP vaccine must be balanced against the fact that the
+CARCINOMA GI is presumably such a reversal, provid-  number of reported DTP-SIDS combinations is 251, ver-
+ing an example of the need for expert interpretation and   sus only 146 POLIO VACCINE-SIDS reports, even though
+follow-up of these analyses.                              both vaccines have roughly similar administration rates. Of
+  The presence in Table 4 of adverse events associated  the other drugs in Table 5a, SULFISOXAZOLE and PEDI-
+with several vaccines provides an interesting example of  AZOLE are antibiotic formulations with similar ingredients
+the need to interpret the results cautiously. For example,  and a total of 16 SIDS reports, while the other two drugs
+consider line 43, the association of POLIOVIRUS VAC-  have just 4 and 3 SIDS reports, respectively. Turning now
+CINE with SIDS, where N = 146, E = 1.038, RR = 140,  to Table 5b, which reports our analysis results about polio
+EBGM = 133, LogP = 252. One certain source of bias is   vaccine and various adverse events, the main thing to no-
+that the data are not adjusted for age of patient. The polio   tice is that five of the 13 most associated events concern
+vaccine is given primarily to infants, and of course SIDS  happenings at the injection site, even though polio vaccine
+(sudden infant death syndrome) can only happen to infants;   is administered orally! Presumably these reports occur be-
+these facts alone would produce a substantial statistical as-  cause the DTP vaccine or some other drug had been ad-
+sociation in an all-ages database. (A back-of-the-envelope  ministered via injection at about the same time as the polio
+
+184     Statistical Practice
+===== PDF PAGE 10 =====
+                           Table 4.  Combinations Appearing in the Top 1000 When Ranked by All Three Methods
+
+
+                  Drug                           Event          N      E       RR[Rank]    EBGMtRank]   LogP[Rank]
+
+ 1   IOPHENDYLATE                 ARACHNOlDlTlS           293      ,185    1583.73 [ 61    1203.74 [ I]     81 1.97 [ 741
+ 2   HEMOFIL                        HIV TEST POS            306      ,198    1543.39 [ 91    1192.20 [ 21     844.51 [ 691
+ 3   PERDIEM                   STENO ESOPH             65      ,024    2694.87 [ 31     786.44 [ 31    196.07 [491]
+ 4   INPERSOL W/DEXTROSE          PERITONITIS             387      ,542    714.05 [ 201      644.36 [ 41     938.25 [ 631
+ 5   PANALBA K.M.                 DISCOLOR TOOTH         289      ,425    680.75 [ 261     598.12 [ 51     695.04 [ 951
+ 6   DIANEAL                        PERITONITIS              150      ,228    658.94 [ 281     523.82 [ 61    359.27 [230]
+ 7   ETIDOCAINE                  TRISMUS                 82      .I05    780.57 [ 171     500.62 [ 71    202.97 [477]
+ 8   BERACTANT                HEM LUNG                 71      .089    797.58 [ 161     480.41 [ 81    176.55 [541]
+ 9   OPCON A                      MYDRlASlS               35 1      ,717    489.53 [ 481     452.43 [ 91     793.66 [ 801
+10   DIETHYLSTILBESTROL          ANOMALY CONGEN UG      60      ,093    647.58 [ 301    395.90 [ 101    143.95 [657]
+11   CHOLINE                     OPHTHALMITIS            58      ,098    594.08 [ 351    370.41 [ 111    137.02 [689]
+12   DURANEST W/EPINEPHRl NE      TRISMUS                  46      ,073    628.21 [ 331     347.88 [ 131    1 10.00 [936]
+13   DEMECLOCYCLINE             DISCOLOR TOOTH         257      ,742    346.17 [ 911    320.65 [ 161    542.91 [I271
+14   IMMUNE GLOBULIN, HUMAN        HEPATITIS C               21 8      ,645    337.74 [ 941    309.41 [ 171    458.40 [I641
+15   CORTISPORIN                    PAIN EAR                132      ,370    356.64 [ 811    307.52 [ 191    281.19 [319]
+16   BSS PLUS                  CORNEAL OPACITY         52      ,129    402.1 9 [ 651    275.84 [ 211    114.16 [897]
+17   DINOPROSTONE               UTER SPASM              56      ,147    381.61 [ 721    271.86 [ 221     121.59 [818]
+18   MlVACURlUM CHLORIDE          PARALYSIS FLACCID       104      ,329    315.65 [IOS]    267.53 [ 241    216.30 [446]
+19   MYSTECLIN F                 DISCOLOR TOOTH         134      ,458    292.78 [I301    259.20 [ 251    273.98 [337]
+20   OXYTOCIN                 HEM POSTPARTUM        103      .346    297.96 [I241    254.32 [ 261    21 1.66 [456]
+21   METHYSERGIDE                FlBRO RETROPERIT        87      ,290    300.36 [I 221    249.29 [ 271     179.26 [536]
+22   BSS                            KERATlTlS                 74      .243    305.12 [I181    245.13 [ 281     153.15 [620]
+23   CHOLINE                   CORNEAL OPACITY         77      .260    295.96 [I 291    240.97 [ 291     158.30 [603]
+24   NONOXYNOL                     BALANlTlS                  51       .I66    306.82 [I 161    225.98 [ 331    106.01 [987]
+25   GEMCITABINE HYDROCHLORIDE   CARCINOMA GI           225      ,952    236.39 [200]    222.49 [ 341    438.34 [I 771
+26   SODIUM HYALURONATE           KERATlTlS                 70      ,274    255.20 [I 671    209.67 [ 381    139.52 [681]
+27   DINOPROSTONE               LABOR ABNORM          23 1     1.052    219.50 [224]    207.74 [ 401    442.58 [I711
+28   TETRACYCLINE               ANOMALY TOOTH          380     1.776    213.96 [234]    207.02 [ 411     722.95 [ 891
+29   BOTULINUM TOXIN A             PTOSIS                   60      ,238    252.56 [I731    201.89 [ 441    119.47 [839]
+30   DINOPROSTONE                FETAL DIS                167      .810    206.1 0 [252]    191.96 [ 491    31 5.79 [271]
+31    TlCE BCG                  GRANULOMA              55      .230    239.1 5 [I 921     189.86 [ 501    108.31 [956]
+32    RlFABUTlN                       UVElTlS                  134      ,665    201.45 [265]    184.84 [ 521     252.31 [371]
+33   MlVACURlUM CHLORIDE          INCREASED EFFECT       31 9     1.865    171.02 [356]    165.70 [ 601    576.26 [I201
+34   BENDECTIN                  ANOMALY CONGEN       1106     6.785    163.00 [378]    161.57 [ 621    1971.21 [ 191
+35   DORNASE ALFA                HEMOPTYSIS              64      ,336    190.37 [301]    161.55 [ 631    119.55 [838]
+36   DIETHYLSTILBESTROL          ANOMALY CONGEN       281 1    17.749    158.37 [398]    157.84 [ 651     4972.33 [ 41
+37   FLUNISOLIDE                 NASAL SEPTUM DIS        75      ,431    174.04 [344]    152.74 [ 691     137.00 [690]
+38   CHOLINE                        KERATlTlS               116      ,703    164.99 [372]    152.00 [ 701    208.58 [464]
+39   METFORMIN                    ACIDOSIS LACTIC         309     2.074    149.02 [437]    144.82 [ 751    539.88 [I291
+40   BENDECTIN                   ECTROMELIA              111      ,721    154.02 [415]    142.14 [ 771    196.35 [490]
+41   GONADOTROPIN, CHORlONlC     OVAR DIS                 86      ,567    151.69 [423]    137.11 [ 80 ]     151.82 [627]
+42   TETRACYCLINE                DISCOLOR TOOTH        1437    10.485    137.05 [510]    136.27 [ 811    2453.16 [ 151
+43   POLIOVIRUS VACCINE, LIVE,       SlDS                    146     1.038    140.60 [484]    132.87 [ 841    252.13 [373]
+44   SELENIUM SULFIDE              HAIR DISCOLOR           301     2.236    134.64 [526]    131.09 [ 871    512.76 [I411
+45   NONOXYNOL                   CERVIX DIS              1074     8.161    131.61 [552]    130.64 [ 891    1815.13 [ 221
+46   TlCE BCG                       CYSTITIS                 69      ,475    145.35 [457]    128.93 [ 941     120.76 [827]
+47   OPCON A                        PAIN EYE                267     2.01 5    132.49 [547]    128.63 [ 951    453.15 [I661
+48   CEFOXlTlN ENTEROCOL        PSEUDOMEM             138     1.016    135.79 [517]    128.16 [ 961    236.31 [397]
+49   TETRAHYDROZOLINE             PAIN EYE                 187     1.430    130.77 [557]    125.46 [ 981    316.73 [269]
+50   MENOTROPINS               OVAR DIS                 151     1.175    128.48 [583]    122.19 [ 991    254.85 [366]
+51   INFLUENZA VIRUS VACCINE        GUlLLAlN BARRE SYND     62      ,451    137.47 [507]    121.19 [IOO]    107.13 [975]
+52    PILOCARPIN E                   MlOSlS                  103      ,812    126.83 [601]   118.02 [I 051     173.66 [544]
+53   PHENFORMIN                   ACIDOSIS LACTIC         390     3.302    118.11 [681]    115.98 [I091    641.95 [I031
+54   OXYTOC IN                     FETAL DIS                95      ,759    125.14 [617]    115.88 [I 101    159.71 [598]
+55   DIPHTHERIA-TETANUS TOXOID    SCREAMING SYND         147     1.220    120.47 [654]    114.76 [I 121    244.06 [385]
+56   OXYTETRACYCLINE             DISCOLOR TOOTH          74      ,599    123.49 [633]    112.11 [I181    124.23 [793]
+57   MlTOMYClN                   UREMIA                   21 8     1.995    109.29 [785]    106.05 [I 281    352.17 [242]
+58   POLIOVIRUS VACCINE, LIVE,      SCREAMING SYND        344     3.280    104.89 [831]    102.97 [I 351    548.82 [I251
+59   DTP VACCINE                SCREAMING SYND        966     9.643    100.18 [897]     99.55 [I 451    1519.28 [ 291
+60   HAEMOPHILUS B POLYSACCHAR   MENINGITIS              176     1.711    102.86 [851]     99.31 [I471    279.98 [324]
+61   COPPER                    UTER DIS               4457    46.398     96.06 [975]     95.93 [I541     6922.91 [ 21
+62   OXYTOC IN                   LABOR ABNORM           105     1.043    100.68 [887]     95.09 [I611    166.56 [571]
+63   RUBELLA VIRUS VACCINE, LI      LYMPHADENO            115     1.162     98.97 [925]     94.01 [I651    181.47 [527]
+64   ATRACURIUM BESYLATE          PARALYSIS FLACCID       100     1.051     95.13 [988]     89.88 [I 781    156.25 [61I]
+65   PROPYLHEXEDRINE           DRUGDEPEND            72      ,749     96.19 [968]     88.89 [I811    113.16 [909]
+
+
+
+                                                                      The American Statistician, August 1999, Vol. 53, No. 3    185
+===== PDF PAGE 11 =====
+                                 Table 5.  Selected Results of Associations with POLIO VACCINE and SlDS
+
+                             N           E            RR          EBGM           LogP
+
+                                           a) Drugs having EBGM > 9 in association with SlDS
+                      Drug
+ 1           POLIOVIRUS VACCINE,             146              1.038             140.60             132.87             252.1 3
+ 2          TRI-IMMUNOL                     24                ,258              93.03              74.99              38.02
+ 3           DlPHTHER1A:TETANUS T            20                ,272              73.44               59.63               29.80
+ 4          DTP VACCINE                     207              3.495              59.23               58.1 7             280.08
+ 5         SU LFISOXAZOLE                   11               ,134       '           81.86              55.62              17.24
+ 6         RONDEC                           3                .031              98.35              28.89                5.33
+ 7          HYOSCYAMINE                      4                ,073              54.77              27.86                5.95
+ 8          PEDIAZOLE                         5                             . 123              40.70              25.88                6.68
+ 9         BCG VACCINE                       2                ,019             104.31              13.50                3.74
+                                  b) Adverse events having EBGM > 9 in association with POLIO VACCINE
+                   Adverse Event
+ 1           SlDS                            146              1.038             140.60             132.87             252.13
+ 2         SCREAMING SYND                344              3.280             104.89             102.97            548.82
+ 3          HYPOTONIA                      116              2.130              54.47              52.89             153.36
+ 4          PALLOR                           85              3.094              27.47                  26'.87              88.08
+ 5            INFLAM, INJECT SITE               88              4.833               18.21              17.93               76.1 3
+ 6         EDEMA INJECT SITE               77              4.971              15.49              15.25              61.67
+ 7         MASS INJECT SITE                 21              1.473              14.25              13.52              16.78
+ 8          FEVER                           751             63.973              11.74             1 1.72             506.73
+ 9           MYELITIS                           8                ,607              13.19             1 1.33                6.58
+10         ABSCESS INJECT SITE              15              1.244              12.06              11.27             11.20
+11         OCULOGYRIC CRISIS               18              1.542             11.67              11.05              13.05
+12           AGITATION                       182             16.958      .        10.73              10.68            117.40
+13           INJECT SITE REACT               138             14.81 0               9.32                9.26              81.69
+
+
+vaccine. This shows how hard it can be to distinguish the  from among these sets. The combinations preferred by the
+effects of vaccines given in infancy based on a nonrandom-  empirical Bayes criterion represent a sensible tradeoff be-'
+ized study. More generally, this discussion points out the  tween large but extremely unreliable ratios, and extremely
+need for expert interpretation and followup of any associ-   reliable but relatively small ratios.
+ations discovered while data mining, and of adjusting for    To further illustrate the effect of the empirical Bayes
+variables like age that are known to have a strong effect on   estimation, Figure 2 shows, for the combinations used in
+the responses of interest.                                Table 6, the observed values of RR with their associated
+                                                 99.9% nonsimultaneous confidence intervals, based on the
+                                                      assumption of independent Poisson distributions for each
+5.2  Combinations Uniquely Chosen by Each Criteria   N . Also plotted as open circles are the corresponding val-
+                                                       ues of EBGM, showing how these estimates shrink towards  To help us focus on how each criterion differs from the
+                                                           smaller values of RR, with the degree of shrinkage depend-others, Table 6 lists combinations that are uniquely selected
+                                                         ing on the accuracy of the corresponding statistic, as re-within the top 1,000 by each criterion. For example, the first
+                                                                flected by the widths of the confidence bars. Figure 2 shows10 rows in Table 6 show combinations that are ranked in
+                                                              clearly that the middle group of drug-event combinations istop 29 by the RR criterion, but that were all ranked worse
+                                                         estimated to have the largest set of As, and that the first andthan 1,000 by each of the other two criteria. Note that all
+                                                                  third groups are estimated to be about the same on aver-of these combinations had N 5 2 and E < .0031, defin-
+                                                           age, even though the first group has values of RR that areing a region of  ( N , E ) that the RR criterion exclusively
+                                                      hundreds of times greater.values. Moving down to the next block of rows in Table
+6, the combinations exclusively chosen by EBGM, rank-
+ing between 205 and 246 by that criterion, but worse than                         6.  DISCUSSION
+1,000 by the other methods, have quite a different distribu-    This article argues that a new empirical Bayes screening
+tion of ( N ,E). In this case N  is moderate and E is small   criterion, a further development of the one presented in Du-
+but not tiny, 2 8 < E < .63. Finally, the third block of rows  Mouchel et al. (1996), can be generally useful for the data
+in Table 6 shows 10 combinations ranked in the top 20 by  mining task of screening very large, sparse frequency tables
+the LogP criterion, but ranked worse than 1,000 by RR and   for cells showing association. Measures based on raw ratios
+EBGM. Here we see a preponderance of huge counts N ,   of observed to expected seem too ready to select cells with
+with large Es, E > 193, and relatively low values of N/E.  very small counts. One way to reduce the sampling vari-
+The sizes of the uniquely chosen subsets from the sets of   ation in RR would be to require a minimum value of N ,
+top 1,000 are 628, 504, and 811 for combinations chosen  such as at least 5 observations in a cell, before including it
+by RR, EBGM, and LogP, respectively. Table 6 presents   in the ranking according to RR. But one needs a rationale
+the ten most highly ranked uniquely chosen combinations   for choosing the cutoff value. And even after choosing 5,
+
+I86      Statistical Practice
+===== PDF PAGE 12 =====
+       Table 6. The Ten Most Highly Ranked Uniquely Chosen Combinations for Each Method, Based on Choosing Each Method’s
+                                                   Top 1,000 Combinations
+
+Method:Rank                  Drug                             Event          N       E       RR   EBGM   LogP
+
+RR:I          NlSOLDlPlNE                          HEPATITIS NONSPECIFIC      1        .00028   3561.9       2.4        3.6
+RR:2        ACARBOSE                           HEPATITIS NONSPECIFIC      1        ,00036   281 7.0       2.4        3.4
+RR:5        ORTHO-NOVUM 1/80               CARCINOMA LIVER           1        ,00054   1840.0      2.4        3.3
+RR:I 0        PLATELET CONCENTRATE, HUMAN      LIVER DAMAGE AGGRAV      1        .00076   1320.9      2.4        3.1
+RR:I 1       URSODIOL                           LIVER DAMAGE AGGRAV      1        ,00084   1 187.5      2.4        3.1
+RR:12       EMLA                             HYPALGESIA                1        .00090   1 1 14.1      2.4        3.0
+RR:I 9       ORTHO-NOVUM SQ                CARCINOMA LARYNX         1        ,00139     720.7       2.4        2.9
+RR:22       COLFOSCERIL PALMITATE             INTEST SMALL PER          2        ,00286     699.1     19.7       5.4
+RR:23       AVC                                 BALANlTlS                  1        ,00144     694.6       2.4        2.8
+RR:29       HYDROCORTISONE-NEOMYCIN-POLYM   OTITIS EXT                  2        ,00308     649.0     19.6       5.3
+EBGM:205    GANCICLOVIR                         RETINITIS                 57        .62521      91.2     83.0      88.5
+EBGM:214     GLYClNE                       HYPONATREM              44        ,47895      91.9     81.4      68.7
+EBGM:216    SELENIUM SULFIDE               SEBORRHEA                43        ,46996      91.5     80.9      67.1
+EBGM:220    SUPROFEN                          PAIN KIDNEY               37        ,40002      92.5     80.1      58.0
+EBGM:226    NONOXYNOL                       PENIS DIS                 44        ,49613      88.7     78.8      68.0
+EBGM:232     MlNlZlDE                       HYPOKALEM               33        ,35936      91.8     78.3      51.8
+EBGM:234     PRlLOCAlNE                     METHEMOGLOBIN           44        .50304      87.5     77.9      67.8
+EBGM:236    FENFLURAMINE                  HYPERTENS PULM          27        ,28538      94.6     77.7      42.9
+EBGM:240    PENTAZOCINE                      FlBRO INJECT SITE          36        ,40419      89.1     77.2      55.9
+EBGM:246    TROPICAMIDE                      MYDRlASlS                27        .29057      92.9     76.6      42.6
+LogP:3       LEVONORGESTREL                METRORRHAGIA          7530    524.28003      14.4     14.4   5673.7
+LogP:5       LEVONORGESTREL                REACT UNEVAL           5043    259.501 01      19.4     19.4   4422.9
+LogP:6       WARFARIN                       PROTHROMBIN DEC       4355    193.60800      22.5     22.5   4083.2
+LogP:8      NICOT1N E                          APPLICAT SITE REACT     5085    358.59900      14.2     14.2   3805.9
+LogP:9        DlATRlZOlC ACID                     URTICARIA               5404    442.64801      12.2     12.2   3719.8
+L0gP:IO       MlNOXlDlL                        ALOPECIA               4479    262.60800      17.1     17.0   3688.6
+L0gP:I 1      PERMETHRIN                  NO DRUG EFFECT        4029    249.04201      16.2     16.2   3231.3
+LogP:14       INSULIN HUMAN                 NO DRUG EFFECT         61 94   1003.65002        6.2      6.2   2643.8
+LogP:16      ESTRADIOL                         APPLICAT SITE REACT     3664    325.30600     11.3     11.3   2405.5
+LogP:20      IOTHALAMIC ACID                    URTICARIA               2924    248.90401     11.8     11.7   1968.8
+
+
+say, as the threshold, the high values of RR are likely to  gamma distributions allows, at least if we assume that the
+cluster at N = 5, and the even higher values of RR left  Ez3 are estimated without error. In view of this lack of fit
+out having N = 4 will always be tempting. At the oppo-   to the model, it is best not to overinterpret the meaning of
+                                                         our two-component prior distribution. Rather than identify-site extreme, measures based on significance testing focuses
+                                                           ing two distinct populations of drug-event combinations, thetoo heavily on cells with very large counts, even if the ac-
+                                                        mixture distribution is more likely just a somewhat arbitrarytual ratio of N / E is not very impressive. Besides avoiding
+                                                            five-parameter distribution useful in locating the largest As
+these problems, the EBGM measure has two positive ad-
+                                                              for screening purposes. But the gamma mixture model fits
+vantages. First, the estimation of the hyperparameters al-                                                         very much better than a single gamma distribution-the   es-
+lows the ranking of cells to adapt to the specific popula-                                                            timate of (al,P1) is over 100 standard errors away from
+tion of interest. With the other measures, if (Nl , E l ) ranks                                                                  that of (a2,p2) in both dimensions.
+higher than (N2,E2) in one database, it ranks higher in all    More complex procedures for dealing with the prior dis-
+databases. With the empirical Bayes measures, the ranking   tribution  r ( X ) include using more than two gamma mix-
+may reverse depending on the distribution of the M ob-   ture components, using a nonparametric estimate for r(X),
+served ( N ,E ) pairs. Second, because of the term log(P+E)   or using methods specifically oriented toward ranking the
+in (9), EBGM is robust to the accidental presence of very  unknown As, such as the methods described by Laird and
+tiny values of E that can inflate the other criteria.          Louis (1989), or Shen and Louis (1998). But note that our
+                                                            setup differs from that of those two articles in the ex-  Although the empirical Bayes estimation procedure can
+                                                                     tra complication of differing baseline frequencies, makingalways  fit the distribution of X at a gross level, so that
+                                                             the marginal distributions of the observed frequencies non-the estimated mean and variance of X are approximately
+                                                                     identical. As a less complex procedure, one might just as-
+right, there is evidence in these data that the true distri-                                               sume that the prior distribution is the exponential distri-
+bution of X is not exactly as assumed. For example, the                                                               bution,  -.(A)  =  e-’,   which is the simplest gamma dis-
+fitted mixture model parameters lead to a calculation that                                                                  tribution having expectation  1, and equivalent to taking
+P(X > 200) = 2.6 x lo-’,  so that the expected number  P = a1 =  = 1 in (4). This leads to the simple pos-
+of times that X > 200 out of M = 1,330,896 drug-event   terior expectation E(X,, INz3)= (NZ3+ 1)/(Ez3+ l),which,
+combinations is about .03. But actually 44 combinations   as a data mining criterion, has lower variance than RR and
+have the estimator EBGM > 200. The true distribution of  more validity than  LogP, especially for larger values of
+X seems to have even more outliers than the mixture of   E,, . Making such an extreme unchecked assumption would
+
+                                                                        The American Statistician, August 1999, Vol 53, No 3    187
+===== PDF PAGE 13 =====
+prompt howls of outrage from many readers of this jour-  program to calculate posterior distribution percentiles for
+nal, but the resulting estimates might work well for the   our mixture model would not be a big project, we have so
+purpose of screening drug-event combinations. After the   far relied on the quick-and-dirty approximate 95% posterior
+present article was submitted, the author was made aware   probability interval
+of the publication of “A Bayesian Neural Network Method
+for Adverse Drug Reaction Signal Generation,” (Bate et al.
+1998) which presents a method very similar in spirit to
+the above suggestion of using a simple exponential prior
+distribution fixed in advance without empirical Bayes es-
+timation of hyperparameters. Bate et al. (1998) use sep-  Equation (13) is based on a log-normal approximation and
+                                                                1) as the posterior coefficient of variation ofarate beta-binomial Bayesian estimates for P(drug = i),   uses l/J(N,, +
+P(event = j ) , and P(drug = i, event = j ) . Their choices of    A, which is what results from use of the simple exponential
+                                                                prior distribution for X discussed earlier.beta hyperparameters are chosen to shrink the estimated
+                                                               In the previous work, a cursory examination of theprobabilities toward the baseline hypothesis of indepen-
+                                                          uniquely chosen word pairs clearly showed that those cho-dence of drug and event, and the strength of the shrink-
+                                                         sen by the empirical Bayes method were more “interesting”age is approximately that which would result from the use
+                                                 from a substantial point of view. For the analysis of theof n(X) = e-’   in the gamma-Poisson model. Using nor-
+                                          SRS database, work is ongoing with medical collaboratorsmal and delta approximations to their beta posterior distri-
+                                                                in which preliminary results are showing new and poten-butions, they estimate the posterior mean and variance of
+                                                                         tially important relationships. Some features of the SRSIC = log,[P(drug = i,event = j)/P(drug = i)P(event =
+                                                            data base as currently available hinder making best use ofj ) ] , which are somewhat complicated formulas but can be
+                                                                                             it. For example, as discussed above, stratifying on age of pa-shown to be approximately equal to log,[(N,, +l)/(Et,+l)]
+                                                                      tient would certainly make sense, but the age variable in theand 10g,(e)~/(N,, + l), at least when E,,  is not too small                                          SRS data is not available in a consistent format and needsand the unstratified (c = 1) definition of baseline frequency
+                                                                further preprocessing before it can be useful. Another prob-is used. Bate et al. (1998) analyze the World Health Or-
+                                                  lem is the fact that the names of drugs and adverse eventsganization database of adverse drug reactions held by the
+                                                              are not fully standardized, and our attempt to collapse over
+Uppsala Monitoring Centre in Sweden, rather than the U.S.                                                        drugs having multiple names was not completely success-
+FDA SRS database. They do not compare the results from                                                                         ful.
+their method, which they call a Bayesian confidence prop-                                           An implementation question is how many categories of
+agation neural network (BCPNN) to other measures, nor                                       A and B to include in the overall analysis. One could re-
+do they examine the goodness of fit of their prior distribu-                                                    duce a and/or b either by restricting attention to a subset
+tion assumptions. The description in Bate et al. (1998) does                                                             of categories or by pooling categories. Assuming that the
+not explain why their Bayesian calculations are described                                                                larger value of M = ab does not present a computational
+as a neural network. Their analyses of the WHO database                                                        problem, are there statistical or substantial advantages to
+claim to find several previously unreported adverse drug                                                        lowering the number of cells? Because of the statistical re-
+reactions.                                                        quirement discussed earlier that the marginal totals N,.. and
+  The results of the present  article echo those in Du-                                     N ,  should all be large, it can often help to pool substan-
+Mouchel et al. (1996), in which an empirical Bayes measure                                                                         tially related rare categories, assuming no violence is be-
+compared favorably, applied to the natural language pro-                                                           ing done thereby to interpretational objectives. Dropping
+cessing domain, to two other commonly used measures, the                                                              categories and analyzing only a subset of the database is
+mutual information measure advocated by Dunning (1993)                                                          obviously appropriate if  it is desired to narrow the objec-
+and a conditional probability measure used by Freidman   tive of the data mining project. For example, in the anal-
+et  al. (1995). The methodology presented here advances   ysis of adverse event-drug reports, one might only be in-
+that in DuMouchel et  al. (1996) in two respects. First,   terested in psycho-active drugs and/or  in adverse events
+a more general multidimensional framework is presented   involving a particular system like the cardiovascular or ner-
+here, whereas the earlier work was restricted to analysis of   vous system. Within such a reduced and more homogeneous
+a two-way table. The notation and example of this paper fo-   database, the baseline frequencies will usually better fit the
+cuses on the situation where a third dimension is used only  raw counts, so that comparisons of N,, to E,,require dif-
+for stratification but is not of primary interest; however the   ferent interpretations-perhaps   a lower threshold for being
+extension to more general situations should be clear. Sec-   “interesting .”
+ond, this article achieves a better  fit to the data by intro-    The empirical Bayes model used here specifically as-
+ducing a five-parameter mixture of gammas as the prior  sumes that the ratio X = p/E, where p = E[N],is of pri-
+distribution for A, whereas the previous work used a two-  mary interest. Although this is often true, in some domains
+parameter gamma distribution. One disadvantage of the use   the difference p - E may be more important to estimate
+of a gamma mixture instead of a single gamma is that pos-   accurately-for   example, if the difference corresponds to
+terior percentiles for X no longer have a simple formula in   a number of lives lost or a potential dollar profit. In such
+terms of the percentiles of a chi-squared distribution, as was   situations an empirical Bayes model for the difference can
+provided in DuMouchel et al. (1996). Although a computer  be constructed, as was done by DuMouchel (1983), which
+
+188     Statistical Practice
+===== PDF PAGE 14 =====
+                                                                     Relative Risk
+                               0.3    1    3    10   30   100  300  1000       10000      100000
+                                                                                                       I              I                   I              I             I              I                   I              I                    I              I
+
+  NlSOLDlPlNE           HEPATINONSPECI
+  ACARBOSE            HEPATINONSPECI
+  ORTHO-NOWMlIB       CARCINOMALIVER
+  PIATECONCENTRH     LIVEDAMAGAGGRA
+  URSODIOL          LIMDAMAGAGGRA
+  EMLA                     HYPALGESIA
+  ORTHO-NOWMSQ    CARCINOWRYN
+  COLFOSCEPALMlT      IMESTSMALLPER
+  AVC                          BAIANlTlS
+  HYDROCORTISONE          OTrWZXT
+  GANCICLOVIR                   RETINITIS
+  GLYCINE               HYPONATREM
+  SELENIUMSULFID          SEBORRHEA
+  SUPROFEN                 PAINKIDNEY
+  NONOXYNOL                  PENlSDlS
+   MlNlZlDE                HYPOKALEM
+  PRILOCAINE          METHEMOGLOBIN
+  FENFLURAMINE        HYPERTENSPULM
+  PEMAZOCINE            FlBROlNJECTSlT
+  TROPICAMIDE               MYORIASIS
+  LEVONORGESTREL      METRORRHAGIA
+  LEVONORGESTREL       REACTUNEVAL
+  WARFARIN          PROTHROMBINDEC
+  NICOTINE              APPLICASITREAC
+   DIATRIZOICACID              URTICARIA
+   MlNOXlDlL                   ALOPECIA
+  PERMETHRIN          NODRUGEFFECT
+  INSULINHUMAN         NODRUGEFFECT
+  ESTRADIOL             APPLICASITREAC
+  IOTHALAMICACID             URTICARIA
+
+                                                                          I                            I              I             I              I             I              I                   I              I             I                     I
+                            0.3    1    3     10   30   100  300  1000       10000      100000
+
+              0 Empirical Bayes Geometric Mean of RR                             -1-    Observed RR with 99.9% Classical Conf. Int.
+
+   Figure 2.  Observed Relative Report Rates with 99.9% Confidence Limits and Bayesian Estimates. (Data from Table 4, top ten combinations
+chosen exclusively by each criterion).
+
+estimated claims frequencies in the context of setting auto-   area estimation problems, as in Devine, Halloran, and Louis
+mobile insurance rates.                                                 ( 1994).
+  The use of Bayes or empirical Bayes methods to estimate    Future work will present examples and extensions geared
+cell probabilities in a frequency table has a long history. See,   to search for “interesting” cells in higher dimensional ta-
+for example, Bishop, Fienberg, and Holland (1975, chap.   bles. Two such extensions in the context of analyses of
+12) for an extensive discussion and many references. The   the SRS database are the identification of gender differ-
+original contribution of the present work is the focus on a  ences in adverse drug reactions and the identification of
+data mining goal with the ability to scale up to examples  adverse reactions due to the interaction of two or more
+with millions of cells, and the comparison to classical meth-   drugs. A program named GPS (Gamma-Poisson Shrinker)
+                                                             for performing the likelihood function maximization andods for ranking deviations of cells from a baseline model.
+                                                   computing the empirical Bayes criteria is available. A com-Much of the previous work uses a Dirichlet-multinomial
+                                                          pressed Winzip file containing the program and help files,model rather than the gamma-Poisson model. The gamma-
+                                                  which run on a PC under the Microsoft Windows oper-Poisson formulation is practically equivalent and involves
+                                                             ating system, may be obtained from the Internet locationsimpler calculations. This research also has much in com-
+                                                                 ftp://ftp.research.att.com/dist/gps/.mon with work oriented towards defining residuals for mod-
+els involving categorical data. See, for example, Edwards
+                                                                                        [Received July 1998. Revised April 1999.1(1995b) or Agresti (1990). But model criticism is not really
+an issue here, since it is taken for granted that the baseline
+model is false. Rather, the focus is on pragmatic ways to               REFERENCES
+rank cell deviations because the deviations themselves are   Agresti, A. (19901, Categorical Data Analysis, New York Wiley.
+of interest, at least the ones where N >> €3. And unlike   Almond, R. G. (1995), Graphical Belief Modeling, New York: Chapman
+the typical scenario where residuals are tested for signifi-     and Hall.
+cance, estimation of X is the real goal. Work similar in spirit   Bate, A., Lindquist, M., Edwards, I. R., Olsson, S., Orre, R., Lansner, A,,
+                                                                    and DeFreitas, R. M. (1998), “A Bayesian Neural Network Method for
+to the present article is also described in the literature on     Adverse Drug Reaction Signal Generation:’ European Journal Clinical
+empirical Bayes adjustment of disease rates or other small-     Pharmacology, 54, 315-321.
+
+                                                                      The American Statistician, August 1999, Vol. 53, No. 3   189
+===== PDF PAGE 15 =====
+Bishop, Y. M. M., Fienberg, S. E., and Holland, P. W. (1975), Discrete      Belle, G., and Hasselmeyer, E. G. (19871, “Diptheria-Tetanus-Pertussis
+  Multivariate Analysis, Cambridge, M A MIT Press.                      Immunization and Sudden Infant Death; Results of the National Institute
+Bryck, A,, and Raudenbush, S. (1992), Hierarchical Linear Models, New-      of Child Health and Human Development Cooperative Study of Sudden
+  bury Park, CA: Sage Publications.                                           Infant Death Syndrome Risk Factors,” Pediatrics , 79, 598411.
+Church, K., and Hanks, P. (19911, “Word Association Norms, Mutual In-   Johnson, N., and Kotz, S. (1969), Discrete Distributions, Houghton Mifflin,
+  formation, and Lexicography,” Computational Linguistics, 16, 22-29.      now distributed by New York John Wiley.
+Cochran, W. G. (1954), “Some Methods of Strengthening the Common x2   Laird, N. M., and Louis, T. A. (1989), “Empirical Bayes Ranking Meth-
+  Tests,” Biometrics, 10, 417451.                                            ods,” Journal of Educational Statistics, 14, 2946.
+Devine, 0. J., Halloran, M. E., and Louis, T. A. (1994), “Empirical Bayes   Lauritzen, S. L. (1996), Graphical Models, Oxford: Oxford University
+  Methods for Stabilizing Incidence Rates Prior to Mapping,” Epidemiol-      Press.
+  ogy, 5,622-630.                                                      Mantel, N., and Haenszel, W. (1959), “Statistical Aspects of the Analysis
+DuMouchel, W. (1983), “The 1982 Massachusetts Automobile Insurance      of Data From Retrospective Studies of Disease,” Journal of the National
+  Classification Scheme,” The Statistician, 32, 69-8 1.                     Cancer Institute, 22, 719-748.
+DuMouchel, W., Friedman, C., Hripcsak, G., Johnson, S., and Clayton, P.   Miller, R. G. (1966), Simultaneous Statistical Inference, New York Mc-
+  (1996), “Two Applications of Statistical Modeling to Natural Language    Graw Hill.
+  Processing,” AI and Statistics V, eds. D. Fisher and H. Lenz, Springer-   O’Hagan, A. (1994), Kendull’s Advanced Theory of Statistics, vol. 2B,
+  Verlag.                                                             Bayesian Inference, New York Halstead Press (Wiley).
+Dunning, T. (1993), “Accurate Methods for the Statistics of Surprise and  PDR (1995), PDR Medical Dictionary (1st ed.), Montvale, NJ: Medical
+  Coincidence,” Computational Linguistics, 19, 61-74.                      Economics.
+Edwards, D. (1995a), Introduction to Graphical Modeling, New York:           (1998), Physicians’ Desk Reference (52nd ed.), Montvale, NJ: Med-
+  Springer-Verlag.                                                                    ical Economics.
+       (199Sb), “Residual Analysis in Undirected Graphical Models,” in    Pearl, J. (1988), Probabilistic Reasoning in Intelligent Systems: Networks
+  Bulletin of the International Statistical Institute, Proceedings of the 50th      of Plausible Inference, San Mateo, C A Morgan Kaufmann.
+  Session, Book 1, pp 431440.                                         Shen, W., and Louis, T.A. (1998), “Triple-Goal Estimates in Two-Stage
+Friedman, C., Hripcsak, G., DuMouchel, W., Johnson, S., and Clayton, P.      Hierarchical Models,” Journal of the Royal Statistical Society, Ser. B,
+  (1993, “Natural Language Processing in an Operational Clinical Infor-     60,455471.
+  mation System,” Natural Language Engineering, 1, 1-28.               Simpson, E. H. (1951), “The Interpretation of Interaction in Contingency
+Hand, D. J. (19981, “Data Mining: Statistics and More?” The American      Tables,” Journal of the Royal Statistical Society, Ser. B., 13, 238-241.
+   Statistician, 52, 112-1 18.                                                        Statistical Sciences (1995), S-Plus Guide to Statistical and Mathematical
+Hoffman, H. J., Hunter, J. C., Damus, K., Pakter, J., Peterson, D. R., van      Analysis, (ver. 3.3), Seattle, WA StatSci, a Division of Mathsoft.
+
+                                                Discussion
+
+Robert T. O’NEILLand Ana SZARFMAN
+
+ We congratulate William DuMouchel for developing   to the problem of alerting for drug-event associations; some
+an innovative and exciting methodological approach for   desirable features the model should account for; the role of
+screening a large database of adverse event reports that   visual graphics in helping to interpret the empirical Bayes
+spans 30 years of cumulative information. DuMouchel’s  scores; some related work on signal generation; and finally
+                                               some ideas for future developments and refinements to en-analysis of a large frequency table by means of a statistical
+                                                     hance the utility of the methods.model employing Bayesian shrinkage estimators provides
+                                                Hand (1998) described data mining as “a new discipline,an efficient way to systematically screen a large structured
+                                                           lying at the interface of statistics, database technology, pat-database and enhance its use for identification and surveil-
+                                                               tern recognition, and machine learning, and concerned withlance of both known and unknown drug-adverse event as-
+                                                            the secondary analysis of large databases in order to find
+sociations. In this commentary, we acknowledge that Du-
+                                                           previously unsuspected relationships which are of interest
+Mouchel’s work was carried out in response to a need iden-                                                           or value to the database owners.” In this sense, the problem
+tified by the Food and Drug Administration (FDA) and sup-                                                        addressed by DuMouchel is motivated by the need to de-
+ported under a grant from FDA’s Office of Women’s Health.                                                        velop an exploratory approach to screen a large database of
+Our commentary on DuMouchel’s article will cover a range  adverse event reports that is fast and efficient, that is able to
+of issues including the structure and content of the FDA   evaluate all drugs and adverse events in the database, and
+database, the relevance of DuMouchel’s model formulation   that is capable of examining any portion of the database
+                                                         using successively more detailed follow-up queries to ex-
+                                                           plore the strength of signals. The goal is to both describe
+   Robert T. O’Neill is Director, and Ana Szarfman is Medical Officer, Of-                                                            the database in a big picture manner and to be able to pro-fice of Biostatistics, Food and Drug Administration, Center for Drug Eval-
+uation and Research, 5600 Fishers Lane, 15B-45, Rockville, MD 20857  ceed from this big picture down to the particulars in a logi-
+(Email: oneill@cder.fda.gov). Ana Szarfman is the principal investigator at   cal manner that would facilitate medical understanding and
+FDA for this grant. Disclaimer: The opinion expressed in this article are the
+professional views of the authors and do not necessarily reflect the official   insight into the drug-event associations in the database. Du-
+position,of the United States Food and Drug Administration. The authors  Mouchel formulated an approach to meet this goal by sta-
+thank the following members of the CrossGraphs team for their support   tistical modeling of a large database with sparse cells and
+of our data mining and data visualization activities: David Fram, currently                                            we have further combined these methods with visual graph-affiliated with Lincoln Technologies, Inc.; Jeremy Pool, Ava-Robin Cohen,
+and Ilya Yunus from Belmont Research; and Jay Levine of FDA.          ics and pattern recognition strategies to serve as a tool for
+
+190     Statistical Practice

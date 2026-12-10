@@ -1,0 +1,11 @@
+﻿method,top1,top20_in_target_top20,median_target_rank_of_top20,top20_score_min,top20_score_max
+A_BiCM_SG log_EBGM,Ni-Fe-Pt-Mn-Cr,4,96.500000,0.148553,0.234412
+A_BiCM_SG log_EB05,Ni-Co-Fe-Pt-Cr,3,251.500000,-0.147628,-0.028062
+B_BiCM_MGPS log_EBGM,Ni-Fe-Pt-Mn-Cr,4,78.500000,0.182700,0.269397
+B_BiCM_MGPS log_EB05,Ni-Co-Fe-Pt-Cr,3,164.500000,-0.148723,0.009870
+C_Simple_SG log_EBGM,Cu-Pd-Mn-Zn-Sn,2,386.500000,-0.090859,0.018050
+C_Simple_SG log_EB05,Ni-Co-Fe-Pt-Cr,2,409.000000,-0.440543,-0.339462
+D_Simple_MGPS log_EBGM,Cu-Pd-Mn-Zn-Sn,2,386.500000,-0.051245,0.060398
+D_Simple_MGPS log_EB05,Ni-Co-Fe-Pt-Cr,4,95.500000,-0.413820,-0.290008
+BL_Popularity,Ni-Mo-Co-Fe-Pt,0,264.500000,13.770136,14.373525
+BL_PaperCosine,Ni-Mo-Co-Fe-Ru,4,116.500000,0.184274,0.197642

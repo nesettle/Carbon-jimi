@@ -1,0 +1,14 @@
+{
+ "scope": "5M only; four methods at shape cap 150 (log_EBGM, log_EB05) and three baselines; four T2 targets rebuilt on each evaluation part",
+ "random_split": "DOI clusters (null DOI = own cluster) shuffled; clusters taken until 20% of records are in validation; 100 repetitions; all years pooled",
+ "rolling": [
+  2016,
+  2018,
+  2020,
+  2022,
+  2024
+ ],
+ "rolling_eval": "two years after the cut; the last window is 2025 and later (main split)",
+ "reproduction_max_abs_diff_cut2024": 4.938827125045009e-13,
+ "main_results_modified": false
+}

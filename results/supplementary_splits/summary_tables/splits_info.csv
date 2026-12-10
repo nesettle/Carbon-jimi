@@ -1,0 +1,7 @@
+﻿n_train,n_eval,n_candidates,n_hit_candidates_in_eval,n_eval_records_with_5plus_metals,split,fold
+6235,1655,15504,25,30,time,
+6312,1578,15504,10,10,cv5,0.0
+6312,1578,15504,11,11,cv5,1.0
+6312,1578,15504,14,15,cv5,2.0
+6312,1578,15504,12,12,cv5,3.0
+6312,1578,15504,14,15,cv5,4.0

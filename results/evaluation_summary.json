@@ -1,0 +1,41 @@
+{
+ "window": "future_2025plus_incl2027",
+ "prediction_files_verified": {
+  "train_files": 4,
+  "ranking_files": 48,
+  "future_files": 3
+ },
+ "masks": {
+  "common_pairs": {
+   "n": 351,
+   "sha256": "24e23a8e8a199de11bd01d5c8b78345f5da5b947efb665450bfd6dc39452a67a",
+   "MM": 190,
+   "MN": 140,
+   "NN": 21
+  },
+  "candidates": {
+   "5M": {
+    "n_total": 15504,
+    "n_common": 15504,
+    "sha256": "3e8a5b112add1d767941a22a63e2a3fdd3736e4f808f587418fa9110a6d557ad",
+    "n_train_scoreable": 15504
+   },
+   "4M1X": {
+    "n_total": 33915,
+    "n_common": 33915,
+    "sha256": "2a15f167c2e342d7b8b64247ff2f5cd60fc9243267df3678425f5ddcad7b8245",
+    "n_train_scoreable": 33915
+   }
+  },
+  "affinity_min_partners": 4,
+  "seed_lists_below_min_partners": {}
+ },
+ "t2_rows": 384,
+ "t2_rows_not_ok": 0,
+ "popularity_rows": 96,
+ "popularity_rows_not_ok": 0,
+ "affinity_seed_rows": 3840,
+ "affinity_seed_rows_invalid": 0,
+ "affinity_summary_rows": 192,
+ "sensitivity_rows": 930
+}

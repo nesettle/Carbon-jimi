@@ -1,0 +1,201 @@
+﻿任务,榜单,排名,候选,分数,在T2目标中的名次,是否在T2目标前10
+5M,主线（BiCM+单Gamma）+EBGM,1,Pt-Pd-Rh-Au-Ag,0.4514,93,
+5M,主线（BiCM+单Gamma）+EBGM,2,Ni-Co-Fe-Mn-Cr,0.4278,1,是
+5M,主线（BiCM+单Gamma）+EBGM,3,Pt-Pd-Rh-Au-Ir,0.4242,222,
+5M,主线（BiCM+单Gamma）+EBGM,4,Pt-Cu-Pd-Au-Ag,0.4076,465,
+5M,主线（BiCM+单Gamma）+EBGM,5,Pt-Ti-Pd-Au-Ag,0.3865,74,
+5M,主线（BiCM+单Gamma）+EBGM,6,Pt-Pd-Au-Ag-Ir,0.3842,219,
+5M,主线（BiCM+单Gamma）+EBGM,7,Pt-Ti-Pd-Rh-Au,0.3841,111,
+5M,主线（BiCM+单Gamma）+EBGM,8,Pt-Ti-Pd-Au-Ir,0.3317,127,
+5M,主线（BiCM+单Gamma）+EBGM,9,Pt-Cu-Pd-Rh-Au,0.3253,233,
+5M,主线（BiCM+单Gamma）+EBGM,10,Ru-Pt-Pd-Rh-Au,0.3212,520,
+5M,主线（BiCM+单Gamma）+EB05,1,Ni-Co-Fe-Mn-Cr,0.2065,1,是
+5M,主线（BiCM+单Gamma）+EB05,2,Ni-Co-Fe-Cu-Mn,0.0814,5,是
+5M,主线（BiCM+单Gamma）+EB05,3,Ni-Co-Fe-Cu-Cr,0.0741,2,是
+5M,主线（BiCM+单Gamma）+EB05,4,Ni-Co-Fe-Mn-Zn,0.0593,25,
+5M,主线（BiCM+单Gamma）+EB05,5,Ni-Co-Fe-V-Cr,0.0312,15,
+5M,主线（BiCM+单Gamma）+EB05,6,Ni-Fe-Cu-Mn-Cr,0.0282,3,是
+5M,主线（BiCM+单Gamma）+EB05,7,Ni-Co-Fe-Cu-Zn,0.0207,20,
+5M,主线（BiCM+单Gamma）+EB05,8,Pt-Cu-Pd-Au-Ag,0.0193,465,
+5M,主线（BiCM+单Gamma）+EB05,9,Ni-Mo-Co-Fe-Cr,0.0171,30,
+5M,主线（BiCM+单Gamma）+EB05,10,Ni-Co-Cu-Mn-Zn,0.0119,87,
+5M,原论文余弦（简化）,1,Ni-Mo-Co-Fe-Mn,0.2185,63,
+5M,原论文余弦（简化）,2,Ni-Mo-Co-Fe-Cr,0.2159,30,
+5M,原论文余弦（简化）,3,Ni-Mo-Co-Fe-V,0.2149,641,
+5M,原论文余弦（简化）,4,Ni-Mo-Co-Fe-Zn,0.2127,165,
+5M,原论文余弦（简化）,5,Ni-Co-Fe-Mn-Cr,0.2122,1,是
+5M,原论文余弦（简化）,6,Ni-Mo-Co-Fe-Cu,0.211,69,
+5M,原论文余弦（简化）,7,Ni-Co-Fe-Mn-Zn,0.2069,25,
+5M,原论文余弦（简化）,8,Ni-Mo-Co-Mn-V,0.2067,206,
+5M,原论文余弦（简化）,9,Ni-Co-Fe-Mn-V,0.2062,28,
+5M,原论文余弦（简化）,10,Ni-Mo-Co-Mn-Cr,0.2057,76,
+5M,热度排序,1,Ni-Mo-Co-Fe-Ru,14.4932,1380,
+5M,热度排序,2,Ni-Mo-Co-Fe-Pt,14.4695,2279,
+5M,热度排序,3,Ni-Mo-Co-Fe-Cu,14.4465,69,
+5M,热度排序,4,Ni-Mo-Co-Fe-W,14.4135,1605,
+5M,热度排序,5,Ni-Mo-Co-Ru-Pt,14.3471,6103,
+5M,热度排序,6,Ni-Mo-Co-Ru-Cu,14.3241,958,
+5M,热度排序,7,Ni-Mo-Co-Pt-Cu,14.3005,716,
+5M,热度排序,8,Ni-Mo-Co-Ru-W,14.2911,9305,
+5M,热度排序,9,Ni-Mo-Co-Pt-W,14.2674,8327,
+5M,热度排序,10,Ni-Mo-Co-Fe-Ti,14.2565,675,
+5M,T2-BiCM-EB（评价折目标）,1,Ni-Co-Fe-Mn-Cr,0.2765,1,是
+5M,T2-BiCM-EB（评价折目标）,2,Ni-Co-Fe-Cu-Cr,0.2418,2,是
+5M,T2-BiCM-EB（评价折目标）,3,Ni-Fe-Cu-Mn-Cr,0.207,3,是
+5M,T2-BiCM-EB（评价折目标）,4,Ni-Fe-Cu-Cr-Sn,0.1971,4,是
+5M,T2-BiCM-EB（评价折目标）,5,Ni-Co-Fe-Cu-Mn,0.1961,5,是
+5M,T2-BiCM-EB（评价折目标）,6,Ni-Co-Fe-Ce-Cr,0.1877,6,是
+5M,T2-BiCM-EB（评价折目标）,7,Ni-Fe-Mn-Cr-Sn,0.1821,7,是
+5M,T2-BiCM-EB（评价折目标）,8,Ni-Fe-Cu-Zn-Cr,0.173,8,是
+5M,T2-BiCM-EB（评价折目标）,9,Ni-Fe-Cu-Ti-Cr,0.1721,9,是
+5M,T2-BiCM-EB（评价折目标）,10,Ni-Co-Fe-Zn-Cr,0.1702,10,是
+4金属+1非金属,主线（BiCM+单Gamma）+EBGM,1,Pt-Pd-Rh-Au + N,0.3651,391,
+4金属+1非金属,主线（BiCM+单Gamma）+EBGM,2,Ni-Co-Fe-Mn + P,0.3535,2,是
+4金属+1非金属,主线（BiCM+单Gamma）+EBGM,3,Ni-Co-Fe-Cr + P,0.3511,1,是
+4金属+1非金属,主线（BiCM+单Gamma）+EBGM,4,Pt-Pd-Rh-Au + Te,0.3356,191,
+4金属+1非金属,主线（BiCM+单Gamma）+EBGM,5,Pt-Pd-Au-Ag + N,0.3319,612,
+4金属+1非金属,主线（BiCM+单Gamma）+EBGM,6,Ni-Fe-Mn-Cr + P,0.3304,3,是
+4金属+1非金属,主线（BiCM+单Gamma）+EBGM,7,Pt-Pd-Rh-Au + B,0.329,852,
+4金属+1非金属,主线（BiCM+单Gamma）+EBGM,8,Pt-Pd-Au-Ag + Te,0.3172,357,
+4金属+1非金属,主线（BiCM+单Gamma）+EBGM,9,Pt-Pd-Au-Ag + B,0.3125,1179,
+4金属+1非金属,主线（BiCM+单Gamma）+EBGM,10,Pt-Ti-Pd-Au + F,0.3049,92,
+4金属+1非金属,主线（BiCM+单Gamma）+EB05,1,Ni-Co-Fe-Mn + P,0.2204,2,是
+4金属+1非金属,主线（BiCM+单Gamma）+EB05,2,Ni-Co-Fe-Cr + P,0.1791,1,是
+4金属+1非金属,主线（BiCM+单Gamma）+EB05,3,Ni-Co-Fe-Cu + P,0.1186,5,是
+4金属+1非金属,主线（BiCM+单Gamma）+EB05,4,Ni-Mo-Co-Fe + P,0.0994,39,
+4金属+1非金属,主线（BiCM+单Gamma）+EB05,5,Ni-Co-Fe-Zn + P,0.0978,30,
+4金属+1非金属,主线（BiCM+单Gamma）+EB05,6,Ni-Fe-Mn-Cr + P,0.0918,3,是
+4金属+1非金属,主线（BiCM+单Gamma）+EB05,7,Ni-Co-Fe-V + P,0.0742,34,
+4金属+1非金属,主线（BiCM+单Gamma）+EB05,8,Ni-Co-Mn-Cr + P,0.0673,7,是
+4金属+1非金属,主线（BiCM+单Gamma）+EB05,9,Ni-Co-Fe-Mn + Se,0.0625,6,是
+4金属+1非金属,主线（BiCM+单Gamma）+EB05,10,Ni-Co-Fe-Cr + N,0.0558,20,
+4金属+1非金属,原论文余弦（简化）,1,Ni-Mo-Co-Fe + P,0.2648,39,
+4金属+1非金属,原论文余弦（简化）,2,Ni-Co-Fe-Mn + P,0.2611,2,是
+4金属+1非金属,原论文余弦（简化）,3,Ni-Mo-Co-Fe + S,0.2564,60,
+4金属+1非金属,原论文余弦（简化）,4,Ni-Co-Fe-Cr + P,0.2562,1,是
+4金属+1非金属,原论文余弦（简化）,5,Ni-Mo-Co-V + S,0.2521,180,
+4金属+1非金属,原论文余弦（简化）,6,Ni-Co-Fe-Zn + P,0.2517,30,
+4金属+1非金属,原论文余弦（简化）,7,Ni-Mo-Co-Mn + P,0.2513,50,
+4金属+1非金属,原论文余弦（简化）,8,Ni-Co-Fe-V + P,0.2513,34,
+4金属+1非金属,原论文余弦（简化）,9,Ni-Mo-Co-Mn + S,0.2502,84,
+4金属+1非金属,原论文余弦（简化）,10,Ni-Co-Fe-Cu + P,0.2484,5,是
+4金属+1非金属,热度排序,1,Ni-Mo-Co-Fe + S,14.9402,60,
+4金属+1非金属,热度排序,2,Ni-Mo-Co-Fe + N,14.9007,409,
+4金属+1非金属,热度排序,3,Ni-Mo-Co-Fe + P,14.8872,39,
+4金属+1非金属,热度排序,4,Ni-Mo-Co-Ru + S,14.8178,5849,
+4金属+1非金属,热度排序,5,Ni-Mo-Co-Pt + S,14.7941,2802,
+4金属+1非金属,热度排序,6,Ni-Mo-Co-Ru + N,14.7783,1290,
+4金属+1非金属,热度排序,7,Ni-Mo-Co-Cu + S,14.7712,27,
+4金属+1非金属,热度排序,8,Ni-Mo-Co-Ru + P,14.7648,804,
+4金属+1非金属,热度排序,9,Ni-Mo-Co-Pt + N,14.7546,2991,
+4金属+1非金属,热度排序,10,Ni-Mo-Co-Pt + P,14.7411,5511,
+4金属+1非金属,T2-BiCM-EB（评价折目标）,1,Ni-Co-Fe-Cr + P,0.2959,1,是
+4金属+1非金属,T2-BiCM-EB（评价折目标）,2,Ni-Co-Fe-Mn + P,0.2739,2,是
+4金属+1非金属,T2-BiCM-EB（评价折目标）,3,Ni-Fe-Mn-Cr + P,0.2391,3,是
+4金属+1非金属,T2-BiCM-EB（评价折目标）,4,Co-Fe-Mn-Cr + P,0.2023,4,是
+4金属+1非金属,T2-BiCM-EB（评价折目标）,5,Ni-Co-Fe-Cu + P,0.1997,5,是
+4金属+1非金属,T2-BiCM-EB（评价折目标）,6,Ni-Co-Fe-Mn + Se,0.1969,6,是
+4金属+1非金属,T2-BiCM-EB（评价折目标）,7,Ni-Co-Mn-Cr + P,0.1956,7,是
+4金属+1非金属,T2-BiCM-EB（评价折目标）,8,Ni-Fe-Cu-Cr + P,0.1924,8,是
+4金属+1非金属,T2-BiCM-EB（评价折目标）,9,Ni-Co-Fe-Cr + Se,0.1888,9,是
+4金属+1非金属,T2-BiCM-EB（评价折目标）,10,Ni-Co-Fe-Ce + P,0.1774,10,是
+4非贵金属+1贵金属,主线（BiCM+单Gamma）+EBGM,1,Ni-Cu-Zn-Ag-Sn,0.2005,128,
+4非贵金属+1贵金属,主线（BiCM+单Gamma）+EBGM,2,Ni-Fe-Pt-Mn-Cr,0.1948,4,是
+4非贵金属+1贵金属,主线（BiCM+单Gamma）+EBGM,3,Ni-Fe-Mn-Ag-Cr,0.1869,18,
+4非贵金属+1贵金属,主线（BiCM+单Gamma）+EBGM,4,Ni-Co-Fe-Pt-Cr,0.1819,13,
+4非贵金属+1贵金属,主线（BiCM+单Gamma）+EBGM,5,Cu-Pd-Mn-Zn-Sn,0.1816,520,
+4非贵金属+1贵金属,主线（BiCM+单Gamma）+EBGM,6,Ni-Fe-Pd-Mn-Cr,0.1815,7,是
+4非贵金属+1贵金属,主线（BiCM+单Gamma）+EBGM,7,Ni-Cu-Pd-Zn-Sn,0.1702,88,
+4非贵金属+1贵金属,主线（BiCM+单Gamma）+EBGM,8,Ni-Fe-Cu-Ag-Cr,0.1646,20,
+4非贵金属+1贵金属,主线（BiCM+单Gamma）+EBGM,9,Ni-Co-Fe-Ru-Cr,0.1604,2,是
+4非贵金属+1贵金属,主线（BiCM+单Gamma）+EBGM,10,Ni-Cu-Zn-Ir-Sn,0.1531,256,
+4非贵金属+1贵金属,主线（BiCM+单Gamma）+EB05,1,Ni-Co-Fe-Pt-Cr,-0.0359,13,
+4非贵金属+1贵金属,主线（BiCM+单Gamma）+EB05,2,Ni-Co-Fe-Ru-Cr,-0.0599,2,是
+4非贵金属+1贵金属,主线（BiCM+单Gamma）+EB05,3,Ni-Co-Fe-Pt-Mn,-0.0776,8,是
+4非贵金属+1贵金属,主线（BiCM+单Gamma）+EB05,4,Ni-Co-Fe-Pt-Cu,-0.0813,36,
+4非贵金属+1贵金属,主线（BiCM+单Gamma）+EB05,5,Ni-Fe-Pt-Mn-Cr,-0.1038,4,是
+4非贵金属+1贵金属,主线（BiCM+单Gamma）+EB05,6,Ni-Co-Fe-Ru-Mn,-0.1102,17,
+4非贵金属+1贵金属,主线（BiCM+单Gamma）+EB05,7,Ni-Co-Fe-Ru-Cu,-0.1232,25,
+4非贵金属+1贵金属,主线（BiCM+单Gamma）+EB05,8,Ni-Co-Fe-Pd-Mn,-0.1235,29,
+4非贵金属+1贵金属,主线（BiCM+单Gamma）+EB05,9,Ni-Fe-Pt-Cu-Cr,-0.131,12,
+4非贵金属+1贵金属,主线（BiCM+单Gamma）+EB05,10,Ni-Co-Ru-Ti-Ce,-0.132,1150,
+4非贵金属+1贵金属,原论文余弦（简化）,1,Ni-Mo-Co-Fe-Ru,0.2003,523,
+4非贵金属+1贵金属,原论文余弦（简化）,2,Ni-Mo-Co-Fe-Ag,0.194,1207,
+4非贵金属+1贵金属,原论文余弦（简化）,3,Ni-Co-Fe-Ru-Mn,0.1926,17,
+4非贵金属+1贵金属,原论文余弦（简化）,4,Ni-Co-Fe-Ru-Cr,0.1919,2,是
+4非贵金属+1贵金属,原论文余弦（简化）,5,Ni-Mo-Co-Fe-Pt,0.1912,848,
+4非贵金属+1贵金属,原论文余弦（简化）,6,Ni-Mo-Co-Ru-Mn,0.1909,552,
+4非贵金属+1贵金属,原论文余弦（简化）,7,Ni-Mo-Co-Ru-V,0.1899,682,
+4非贵金属+1贵金属,原论文余弦（简化）,8,Ni-Mo-Co-Ru-Cr,0.1876,573,
+4非贵金属+1贵金属,原论文余弦（简化）,9,Ni-Co-Fe-Ru-V,0.1872,153,
+4非贵金属+1贵金属,原论文余弦（简化）,10,Ni-Mo-Co-Ru-Zn,0.187,394,
+4非贵金属+1贵金属,热度排序,1,Ni-Mo-Co-Fe-Ru,14.4932,523,
+4非贵金属+1贵金属,热度排序,2,Ni-Mo-Co-Fe-Pt,14.4695,848,
+4非贵金属+1贵金属,热度排序,3,Ni-Mo-Co-Ru-Cu,14.3241,364,
+4非贵金属+1贵金属,热度排序,4,Ni-Mo-Co-Pt-Cu,14.3005,262,
+4非贵金属+1贵金属,热度排序,5,Ni-Mo-Co-Ru-W,14.2911,3099,
+4非贵金属+1贵金属,热度排序,6,Ni-Mo-Co-Pt-W,14.2674,2793,
+4非贵金属+1贵金属,热度排序,7,Ni-Mo-Co-Ru-Ti,14.1341,1696,
+4非贵金属+1贵金属,热度排序,8,Ni-Mo-Co-Pt-Ti,14.1104,595,
+4非贵金属+1贵金属,热度排序,9,Ni-Mo-Co-Fe-Pd,14.0557,1233,
+4非贵金属+1贵金属,热度排序,10,Ni-Co-Fe-Ru-Cu,13.9685,25,
+4非贵金属+1贵金属,T2-BiCM-EB（评价折目标）,1,Ni-Fe-Cu-Rh-Cr,0.1352,1,是
+4非贵金属+1贵金属,T2-BiCM-EB（评价折目标）,2,Ni-Co-Fe-Ru-Cr,0.1253,2,是
+4非贵金属+1贵金属,T2-BiCM-EB（评价折目标）,3,Ni-Fe-Cu-Pd-Cr,0.1242,3,是
+4非贵金属+1贵金属,T2-BiCM-EB（评价折目标）,4,Ni-Fe-Pt-Mn-Cr,0.1214,4,是
+4非贵金属+1贵金属,T2-BiCM-EB（评价折目标）,5,Ni-Fe-Ru-Cu-Cr,0.1199,5,是
+4非贵金属+1贵金属,T2-BiCM-EB（评价折目标）,6,Ni-Fe-Mn-Rh-Cr,0.1196,6,是
+4非贵金属+1贵金属,T2-BiCM-EB（评价折目标）,7,Ni-Fe-Pd-Mn-Cr,0.1181,7,是
+4非贵金属+1贵金属,T2-BiCM-EB（评价折目标）,8,Ni-Co-Fe-Pt-Mn,0.112,8,是
+4非贵金属+1贵金属,T2-BiCM-EB（评价折目标）,9,Ni-Co-Fe-Cr-Ir,0.1118,9,是
+4非贵金属+1贵金属,T2-BiCM-EB（评价折目标）,10,Ni-Fe-Ru-Ce-Cr,0.108,10,是
+Pt基五元金属,主线（BiCM+单Gamma）+EBGM,1,Pt-Pd-Rh-Au-Ag,0.4514,10,是
+Pt基五元金属,主线（BiCM+单Gamma）+EBGM,2,Pt-Pd-Rh-Au-Ir,0.4242,41,
+Pt基五元金属,主线（BiCM+单Gamma）+EBGM,3,Pt-Cu-Pd-Au-Ag,0.4076,124,
+Pt基五元金属,主线（BiCM+单Gamma）+EBGM,4,Pt-Ti-Pd-Au-Ag,0.3865,7,是
+Pt基五元金属,主线（BiCM+单Gamma）+EBGM,5,Pt-Pd-Au-Ag-Ir,0.3842,40,
+Pt基五元金属,主线（BiCM+单Gamma）+EBGM,6,Pt-Ti-Pd-Rh-Au,0.3841,13,
+Pt基五元金属,主线（BiCM+单Gamma）+EBGM,7,Pt-Ti-Pd-Au-Ir,0.3317,18,
+Pt基五元金属,主线（BiCM+单Gamma）+EBGM,8,Pt-Cu-Pd-Rh-Au,0.3253,45,
+Pt基五元金属,主线（BiCM+单Gamma）+EBGM,9,Ru-Pt-Pd-Rh-Au,0.3212,149,
+Pt基五元金属,主线（BiCM+单Gamma）+EBGM,10,Pt-Pd-Rh-Ag-Ir,0.3195,190,
+Pt基五元金属,主线（BiCM+单Gamma）+EB05,1,Pt-Cu-Pd-Au-Ag,0.0193,124,
+Pt基五元金属,主线（BiCM+单Gamma）+EB05,2,Pt-Pd-Rh-Au-Ag,-0.0063,10,是
+Pt基五元金属,主线（BiCM+单Gamma）+EB05,3,Ni-Co-Fe-Pt-Cr,-0.0359,4,是
+Pt基五元金属,主线（BiCM+单Gamma）+EB05,4,Pt-Ti-Pd-Rh-Au,-0.0376,13,
+Pt基五元金属,主线（BiCM+单Gamma）+EB05,5,Pt-Ti-Pd-Au-Ag,-0.0376,7,是
+Pt基五元金属,主线（BiCM+单Gamma）+EB05,6,Ru-Pt-Ti-Pd-Au,-0.0515,97,
+Pt基五元金属,主线（BiCM+单Gamma）+EB05,7,Pt-Pd-Rh-Au-Ir,-0.0521,41,
+Pt基五元金属,主线（BiCM+单Gamma）+EB05,8,Ru-Pt-Pd-Rh-Au,-0.0775,149,
+Pt基五元金属,主线（BiCM+单Gamma）+EB05,9,Ni-Co-Fe-Pt-Mn,-0.0776,2,是
+Pt基五元金属,主线（BiCM+单Gamma）+EB05,10,Pt-Cu-Pd-Rh-Au,-0.0805,45,
+Pt基五元金属,原论文余弦（简化）,1,Ni-Mo-Co-Fe-Pt,0.1912,849,
+Pt基五元金属,原论文余弦（简化）,2,Ni-Co-Fe-Pt-Mn,0.184,2,是
+Pt基五元金属,原论文余弦（简化）,3,Ni-Co-Fe-Pt-Cr,0.1837,4,是
+Pt基五元金属,原论文余弦（简化）,4,Ni-Mo-Co-Pt-Mn,0.1824,179,
+Pt基五元金属,原论文余弦（简化）,5,Ni-Mo-Co-Pt-V,0.1814,1328,
+Pt基五元金属,原论文余弦（简化）,6,Ni-Mo-Co-Pt-Zn,0.1796,584,
+Pt基五元金属,原论文余弦（简化）,7,Ni-Mo-Co-Pt-Cr,0.1794,510,
+Pt基五元金属,原论文余弦（简化）,8,Ni-Co-Fe-Pt-Zn,0.1791,256,
+Pt基五元金属,原论文余弦（简化）,9,Ni-Mo-Co-Pt-Cu,0.1788,223,
+Pt基五元金属,原论文余弦（简化）,10,Ni-Co-Fe-Pt-V,0.1786,618,
+Pt基五元金属,热度排序,1,Ni-Mo-Co-Fe-Pt,14.4695,849,
+Pt基五元金属,热度排序,2,Ni-Mo-Co-Ru-Pt,14.3471,2058,
+Pt基五元金属,热度排序,3,Ni-Mo-Co-Pt-Cu,14.3005,223,
+Pt基五元金属,热度排序,4,Ni-Mo-Co-Pt-W,14.2674,2589,
+Pt基五元金属,热度排序,5,Ni-Mo-Co-Pt-Ti,14.1104,571,
+Pt基五元金属,热度排序,6,Ni-Co-Fe-Ru-Pt,13.9914,482,
+Pt基五元金属,热度排序,7,Ni-Mo-Fe-Ru-Pt,13.9759,3014,
+Pt基五元金属,热度排序,8,Ni-Co-Fe-Pt-Cu,13.9448,21,
+Pt基五元金属,热度排序,9,Ni-Mo-Fe-Pt-Cu,13.9292,907,
+Pt基五元金属,热度排序,10,Ni-Co-Fe-Pt-W,13.9118,466,
+Pt基五元金属,T2-BiCM-EB（评价折目标）,1,Ni-Fe-Pt-Mn-Cr,0.1214,1,是
+Pt基五元金属,T2-BiCM-EB（评价折目标）,2,Ni-Co-Fe-Pt-Mn,0.112,2,是
+Pt基五元金属,T2-BiCM-EB（评价折目标）,3,Ni-Fe-Pt-Cu-Cr,0.1041,3,是
+Pt基五元金属,T2-BiCM-EB（评价折目标）,4,Ni-Co-Fe-Pt-Cr,0.1027,4,是
+Pt基五元金属,T2-BiCM-EB（评价折目标）,5,Ni-Fe-Pt-Ce-Cr,0.1002,5,是
+Pt基五元金属,T2-BiCM-EB（评价折目标）,6,Ni-Fe-Pt-Ti-Cr,0.0976,6,是
+Pt基五元金属,T2-BiCM-EB（评价折目标）,7,Pt-Ti-Pd-Au-Ag,0.0912,7,是
+Pt基五元金属,T2-BiCM-EB（评价折目标）,8,Ni-Co-Pt-Mn-Cr,0.087,8,是
+Pt基五元金属,T2-BiCM-EB（评价折目标）,9,Ni-Pt-Cu-Ti-Cr,0.0826,9,是
+Pt基五元金属,T2-BiCM-EB（评价折目标）,10,Pt-Pd-Rh-Au-Ag,0.0822,10,是

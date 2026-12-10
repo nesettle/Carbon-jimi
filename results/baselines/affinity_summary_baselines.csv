@@ -1,0 +1,25 @@
+﻿window,target_id,method_id,shape_cap,score_type,category,affinity_macro,n_common_lists,n_valid_own,n_excluded_lists,note
+future_2025plus_incl2027,T2_BiCM_EB,BL_BinaryCosine,none,raw_cosine,MM,0.30769609521,20,20,0,equal-weight macro average over seeds valid for every configuration of this target and category
+future_2025plus_incl2027,T2_BiCM_EB,BL_BinaryCosine,none,raw_cosine,MN,0.243507531787,20,20,0,equal-weight macro average over seeds valid for every configuration of this target and category
+future_2025plus_incl2027,T2_BiCM_EB,BL_PaperCosine,none,raw_cosine,MM,0.149210526316,20,20,0,equal-weight macro average over seeds valid for every configuration of this target and category
+future_2025plus_incl2027,T2_BiCM_EB,BL_PaperCosine,none,raw_cosine,MN,0.208928571429,20,20,0,equal-weight macro average over seeds valid for every configuration of this target and category
+future_2025plus_incl2027,T2_BiCM_EB,BL_Popularity,none,log_popularity,MM,-0.0114912280702,20,20,0,equal-weight macro average over seeds valid for every configuration of this target and category
+future_2025plus_incl2027,T2_BiCM_EB,BL_Popularity,none,log_popularity,MN,-0.0232142857143,20,20,0,equal-weight macro average over seeds valid for every configuration of this target and category
+future_2025plus_incl2027,T2_BiCM_c05,BL_BinaryCosine,none,raw_cosine,MM,0.348082966427,20,20,0,equal-weight macro average over seeds valid for every configuration of this target and category
+future_2025plus_incl2027,T2_BiCM_c05,BL_BinaryCosine,none,raw_cosine,MN,0.230497654168,20,20,0,equal-weight macro average over seeds valid for every configuration of this target and category
+future_2025plus_incl2027,T2_BiCM_c05,BL_PaperCosine,none,raw_cosine,MM,0.188157894737,20,20,0,equal-weight macro average over seeds valid for every configuration of this target and category
+future_2025plus_incl2027,T2_BiCM_c05,BL_PaperCosine,none,raw_cosine,MN,0.205357142857,20,20,0,equal-weight macro average over seeds valid for every configuration of this target and category
+future_2025plus_incl2027,T2_BiCM_c05,BL_Popularity,none,log_popularity,MM,0.0938596491228,20,20,0,equal-weight macro average over seeds valid for every configuration of this target and category
+future_2025plus_incl2027,T2_BiCM_c05,BL_Popularity,none,log_popularity,MN,-0.0160714285714,20,20,0,equal-weight macro average over seeds valid for every configuration of this target and category
+future_2025plus_incl2027,T2_Simple_EB,BL_BinaryCosine,none,raw_cosine,MM,0.269994143932,20,20,0,equal-weight macro average over seeds valid for every configuration of this target and category
+future_2025plus_incl2027,T2_Simple_EB,BL_BinaryCosine,none,raw_cosine,MN,0.256007531787,20,20,0,equal-weight macro average over seeds valid for every configuration of this target and category
+future_2025plus_incl2027,T2_Simple_EB,BL_PaperCosine,none,raw_cosine,MM,0.114385964912,20,20,0,equal-weight macro average over seeds valid for every configuration of this target and category
+future_2025plus_incl2027,T2_Simple_EB,BL_PaperCosine,none,raw_cosine,MN,0.221428571429,20,20,0,equal-weight macro average over seeds valid for every configuration of this target and category
+future_2025plus_incl2027,T2_Simple_EB,BL_Popularity,none,log_popularity,MM,-0.0533333333333,20,20,0,equal-weight macro average over seeds valid for every configuration of this target and category
+future_2025plus_incl2027,T2_Simple_EB,BL_Popularity,none,log_popularity,MN,-0.00714285714286,20,20,0,equal-weight macro average over seeds valid for every configuration of this target and category
+future_2025plus_incl2027,T2_Simple_c05,BL_BinaryCosine,none,raw_cosine,MM,0.302224635762,20,20,0,equal-weight macro average over seeds valid for every configuration of this target and category
+future_2025plus_incl2027,T2_Simple_c05,BL_BinaryCosine,none,raw_cosine,MN,0.219783368453,20,20,0,equal-weight macro average over seeds valid for every configuration of this target and category
+future_2025plus_incl2027,T2_Simple_c05,BL_PaperCosine,none,raw_cosine,MM,0.129385964912,20,20,0,equal-weight macro average over seeds valid for every configuration of this target and category
+future_2025plus_incl2027,T2_Simple_c05,BL_PaperCosine,none,raw_cosine,MN,0.205357142857,20,20,0,equal-weight macro average over seeds valid for every configuration of this target and category
+future_2025plus_incl2027,T2_Simple_c05,BL_Popularity,none,log_popularity,MM,0.0166666666667,20,20,0,equal-weight macro average over seeds valid for every configuration of this target and category
+future_2025plus_incl2027,T2_Simple_c05,BL_Popularity,none,log_popularity,MN,-0.0267857142857,20,20,0,equal-weight macro average over seeds valid for every configuration of this target and category

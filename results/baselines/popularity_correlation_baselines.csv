@@ -1,0 +1,13 @@
+﻿method_id,shape_cap,score_type,category,popularity_definition,n,rho,status
+BL_Popularity,none,log_popularity,MM,log n_i + log n_j from training counts only; mean over ten edges for candidates,190,1,ok
+BL_Popularity,none,log_popularity,MN,log n_i + log n_j from training counts only; mean over ten edges for candidates,140,1,ok
+BL_Popularity,none,log_popularity,5M,log n_i + log n_j from training counts only; mean over ten edges for candidates,15504,1,ok
+BL_Popularity,none,log_popularity,4M1X,log n_i + log n_j from training counts only; mean over ten edges for candidates,33915,1,ok
+BL_PaperCosine,none,raw_cosine,MM,log n_i + log n_j from training counts only; mean over ten edges for candidates,190,0.648617179948,ok
+BL_PaperCosine,none,raw_cosine,MN,log n_i + log n_j from training counts only; mean over ten edges for candidates,140,0.732920775841,ok
+BL_PaperCosine,none,raw_cosine,5M,log n_i + log n_j from training counts only; mean over ten edges for candidates,15504,0.732891788732,ok
+BL_PaperCosine,none,raw_cosine,4M1X,log n_i + log n_j from training counts only; mean over ten edges for candidates,33915,0.790754703016,ok
+BL_BinaryCosine,none,raw_cosine,MM,log n_i + log n_j from training counts only; mean over ten edges for candidates,190,0.699303760489,ok
+BL_BinaryCosine,none,raw_cosine,MN,log n_i + log n_j from training counts only; mean over ten edges for candidates,140,0.816170048532,ok
+BL_BinaryCosine,none,raw_cosine,5M,log n_i + log n_j from training counts only; mean over ten edges for candidates,15504,0.855787145232,ok
+BL_BinaryCosine,none,raw_cosine,4M1X,log n_i + log n_j from training counts only; mean over ten edges for candidates,33915,0.927096914049,ok

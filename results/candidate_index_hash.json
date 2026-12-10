@@ -1,0 +1,28 @@
+{
+ "5M": {
+  "n": 15504,
+  "index_sha256": "22a0a3bfceb177f73439698659200be8891279edd45012d21aae46377e10d6ad",
+  "checks": {
+   "count": true,
+   "width": true,
+   "five_distinct": true,
+   "no_duplicate_candidates": true,
+   "ten_distinct_edges": true,
+   "edges_inside_candidate": true,
+   "edge_kinds": true
+  }
+ },
+ "4M1X": {
+  "n": 33915,
+  "index_sha256": "977ba266bab23eb37724fe05bdb07c484bc5e30a9c15ea75eeecc20400a45633",
+  "checks": {
+   "count": true,
+   "width": true,
+   "five_distinct": true,
+   "no_duplicate_candidates": true,
+   "ten_distinct_edges": true,
+   "edges_inside_candidate": true,
+   "edge_kinds": true
+  }
+ }
+}

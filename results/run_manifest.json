@@ -1,0 +1,152 @@
+{
+ "experiment_id": "her_integration_7890_20261112",
+ "started": "2026-11-20T17:40:57",
+ "finished": "2026-11-20T17:41:27",
+ "command": "python -m src.validation_report config/experiment.yaml",
+ "python": "3.12.10",
+ "platform": "Windows-10-10.0.19045-SP0",
+ "packages": {
+  "numpy": "2.5.1",
+  "pandas": "3.1.1",
+  "scipy": "1.18.1",
+  "openpyxl": "3.1.5",
+  "pyyaml": "6.0.3",
+  "pytest": "9.2.0"
+ },
+ "seeds": {
+  "optimizer_base_seed": 20261112,
+  "note": "optimiser starts are seeded; EB05 root finding uses no random numbers"
+ },
+ "input": {
+  "path": "C:/Users/lbwnb/Downloads/opus_pkg/原始附件/元素分析数据表.xlsx",
+  "sha256": "2aa47afc0d6ecb027dafa301a5f21438115e4111ffe33fadde56b22651430cfe"
+ },
+ "config_sha256": "aa952f5e5226108447005a3623acaab30fea5978df42ea23494affddc6d96d97",
+ "pytest": "16 passed, 1 warning in 2.31s",
+ "stage_status": {
+  "audit": {
+   "started": "2026-11-20T17:40:25",
+   "command": "run_integration.py --config config/experiment.yaml --stage all",
+   "status": "ok",
+   "finished": "2026-11-20T17:40:27",
+   "elapsed_seconds": 1.7
+  },
+  "predict": {
+   "started": "2026-11-20T17:40:27",
+   "command": "run_integration.py --config config/experiment.yaml --stage all",
+   "status": "ok",
+   "finished": "2026-11-20T17:40:46",
+   "elapsed_seconds": 18.9
+  },
+  "evaluate": {
+   "started": "2026-11-20T17:40:46",
+   "command": "run_integration.py --config config/experiment.yaml --stage all",
+   "status": "ok",
+   "finished": "2026-11-20T17:40:51",
+   "elapsed_seconds": 5.5
+  },
+  "baselines": {
+   "started": "2026-11-20T17:40:51",
+   "command": "run_integration.py --config config/experiment.yaml --stage all",
+   "status": "ok",
+   "finished": "2026-11-20T17:40:55",
+   "elapsed_seconds": 3.8
+  }
+ },
+ "checks": {
+  "total": 48,
+  "failed": 0
+ },
+ "sources": {
+  "D1": {
+   "path": "C:/Users/lbwnb/Desktop/审核/pkg2/项目文件/工作整理_完整步骤_公式_指标_20261110.md",
+   "sha256": "4b02d4a7409dfb30727df0c96891bc9614357d4a9b17e54c6a400da9a61c6731"
+  },
+  "D2": {
+   "path": "C:/Users/lbwnb/Downloads/opus_pkg/分析成果/元素相容性与MGPS计算流程说明.md",
+   "sha256": "b6cd9eee1a4db0f0a0ab09ae3c350672a532727905ded316ac68abf683ace143"
+  },
+  "C1": {
+   "path": "C:/Users/lbwnb/Desktop/审核/pkg2/项目文件/实验_零模型与时间窗稳健性_20261109/run_robustness.py",
+   "sha256": "9fd06a56581f1a3128a439ac71a6c9e02a291bab47984d9664934cb527b2ae43"
+  },
+  "C2": {
+   "path": "C:/Users/lbwnb/Desktop/审核/pkg2/项目文件/实验_零模型与时间窗稳健性_20261109/run_mgps.py",
+   "sha256": "6e22c787a1dc6f7c9005639890a30993c7bf5aecd4589e17192fc0a58a5c6f5b"
+  },
+  "C3": {
+   "path": "C:/Users/lbwnb/Desktop/审核/pkg2/项目文件/falsification_test/falsification_test.py",
+   "sha256": "e5daa52fc74a38c52870257392500c9a4c1ffa6890b682b62fbf6faea1403e80"
+  },
+  "C4": {
+   "path": "C:/Users/lbwnb/Downloads/opus_pkg/分析成果/rolling_validation.py",
+   "sha256": "abe5ba81af214dc951acaec36c2c47ee389763b7ad1cb1a8be4c5afdff57a795"
+  },
+  "C5": {
+   "path": "C:/Users/lbwnb/Downloads/opus_pkg/分析成果/rolling_validation2.py",
+   "sha256": "ccdcccb67ed7ba66aadae9bf594b55baa8be4b709cae3fde1375b0d44435a61c"
+  },
+  "C6": {
+   "path": "C:/Users/lbwnb/Downloads/opus_pkg/分析成果/mgps_prior_fix.py",
+   "sha256": "a079da191924bff513332e59e53afa1d22448f7cdf9a10c14c1f69e89e6ac2da"
+  },
+  "C7": {
+   "path": "C:/Users/lbwnb/Downloads/opus_pkg/分析成果/robustness_checks.py",
+   "sha256": "ceaefc80ae27697e1b3514f560d577f5387a0beb652826d08ac3922ef94235c7"
+  }
+ },
+ "new_code_sha256": {
+  "src/__init__.py": "9ff67e7fab178af3e25335b5ae8a2191c6f1570baddfd0f86c9f193ad110ddb5",
+  "src/affinity.py": "800f7e4637f8d6f7e1104f914f7f6f1b40f5df6bc65f133bc1b627d1cae7ccfa",
+  "src/backgrounds.py": "23ba6c94f85178144be6b1673592cc7fe5b72c71e8ff33df3003c51e28cb2750",
+  "src/baselines.py": "26819880b3dcb4846f8a43961c9932c622cfe826766b73dbfc008018d04c0786",
+  "src/candidates.py": "df01a6ff23d174b98455ac118558cdfba331743a4ab1de43eaeeb36e2c79c7a4",
+  "src/data_io.py": "d0a60a9f56c21e5cd881b319e7107623df32844f7aaac16d75a48a1fe65a90e8",
+  "src/evaluation.py": "bb701bbf569cc612b2fdd19c02282d4e7adedc3c6cb93cf1d2937d9ab0b4c126",
+  "src/future_targets.py": "7c8e274dfc946a1d110275124d5bc92c4b68582211d4f782c0501d6c79a7cdb7",
+  "src/gamma_models.py": "a481119cb0210b0dea51770df418f73026c8e28f2ebe87dfd8c47c1dfb831089",
+  "src/posterior_scores.py": "4fcfc6a9edc97b9af024aaaca42a26a21eca78a2f1c3495ced79751d5e52e301",
+  "src/rankings.py": "73fccb99864f1f661c83f63fda839a58b478049952ebeef93af76ccbce983d8b",
+  "src/run_evaluation.py": "b37079b82ad78c20ba2d0cd74fce7b99da74ef7790813f47005c285d467668be",
+  "src/train_fit.py": "54fa135cfbc767368f963360f1a52c5149424476938b8bee35395aadd59df399",
+  "src/train_scores.py": "dea21552c1ab300d843e0bdedf9e5b37c6110fd9dcb347a97135deed51316a1b",
+  "src/validation_baselines.py": "5ebf0a2e675aeacd528e08707576e7873cea77eac98ca19490ef59dc62211115",
+  "src/validation_core.py": "0265a826d643167dbfe7459532a3e30513594e505ebadba3daa9b8feb8641d1c",
+  "src/validation_eval.py": "3b66afefc2f99de262d051085a20c1274c790106fa1f3876cdd4f3b109a7eeff",
+  "src/validation_rank.py": "5134a0ab98e63460f940647fe562c9f254b73cfb58bfd0a3c8be8f50450496b5",
+  "src/validation_report.py": "9e4ab6414ddafd3847f3c6fad78491c28e8f26ebaa9a187e747fb8eca18a92c9",
+  "tests/conftest.py": "8659c4f6af34a32f61ecc29774fd873cf628e7e0828ce9ff04773418357a6cc6",
+  "tests/test_baselines.py": "8f8b60f2e36c184f6bcb66004119f8a2176177acfb687342f7ec553081fbbbb9",
+  "tests/test_core_numerics.py": "d7aebe0bf60889c88dfb759c650aef16a5786677dd60bf4acceeff16a7d95fc9",
+  "tests/test_evaluation.py": "62f2bf4e33ec85c030c4dfd64a197d341edc80a6b27cd0bad54c8a0f630e46d0",
+  "run_integration.py": "6198ccdbfc3103d0b29321ba14f824df7d758ff32f77c0bc25faea1250ff8cf6"
+ },
+ "results_sha256": {
+  "affinity_per_seed.csv": "5ebe4f1d73d638a4d30454ebc5d0681c6a488b6e085ad88ef6c8935b3972bf5c",
+  "affinity_summary.csv": "7e09613f0f0cd7b124f0c98770d1a0b63164f7bf58349a7f4c301bd2dfb8602e",
+  "background_diagnostics.csv": "6c8a14b6afae97f621c7af009a99d7ed9b0dc810aaca04eda9b60ac3c79dfd0d",
+  "candidate_index_hash.json": "eeda72d1f5153b56c02d8ace5df69208b8368778a457954f71233cc6b04dbe35",
+  "candidate_targets_future_long.csv": "67c2b4d7e253971a93ed4d78aabe76323112b2f90908ff6b46911e20e9050562",
+  "candidates_4M1X.csv": "45c00b8448e806018fb7018028253721e90000006b076a34e9f0d8cd20221e01",
+  "candidates_5M.csv": "9b6f52511d133a0c876d94792daf743723cd66dc2ab4cf65c131babc8336a824",
+  "data_audit.json": "4e5eda85413d3024c07dbc7c4cda849c65d8ea13768f8ec5531786e76817e5ac",
+  "element_frequency.csv": "296c0afd15035357774763fe978599d6136e75c3b6f0f159cf1da19224dd8981",
+  "evaluation_summary.json": "11d3d49963916f053cdd6f0dc367417cadc66134d7c739f9d210402de1c3d8f8",
+  "fit_diagnostics.csv": "1d7e8b62fb7da3c272bba0e09ed57a38b6ed701430ae0ceb3795b952bfa27eda",
+  "fit_summary_future.csv": "57df4822bbd93996bc6e119f7882ef4139a879d99c081356d0fc1baf78db3f3d",
+  "fit_summary_train.csv": "4847d846231f2d416457cd3b249eb7931314a51aa2dad2bed107af99b7bf6340",
+  "future_output_hashes.json": "fd405dbc41e3ce9d224419ae6fba098cec6ab4e2cfa9cda4fe86c858f98a9ac4",
+  "metrics_t2_spearman.csv": "b7402e24fecd8417ae61c7fd9bf14235f6e1407ce4e96b8da852ab80b74aa36a",
+  "pair_index.csv": "ad82294bc1027cfac84855c3e8c46c511906878e65850ef1b9fe8fc505217ee3",
+  "pair_scores_train_long.csv": "d7cf3687e74e3ef54411e610dcf7ba33984e62ad15a3b3b43782d7a2083a3649",
+  "pair_targets_future_long.csv": "73f0b5cd7453400a5543df13c510ecc2e4fea1580e5159e0d7f6bb75b98100ed",
+  "popularity_correlation.csv": "c41cf2b53a3a6720f75b773c317a7fccb2ad0a4486cda474b94f1bae4a042287",
+  "quantile_diagnostics.csv": "af12955d0c4be820bd6969432b2c665a027218c5e33b9120867db82ee0fa185e",
+  "shape_cap_sensitivity.csv": "f0450ae04c9f92e086fd0aa7064e5fb543fbbb9e89060f289b66c2078d812728",
+  "split_records.csv": "b6263bdcfb8a9cce11df9f8540bd73e937eda9648e9f87e524e3f763bb459ca3",
+  "stage_status.json": "417a88265f48517c3a3c2fddd4d3d44e782616b8396313dee0b343cf1a2e8c7c",
+  "train_output_hashes.json": "729f27f9b65a07d0ba9e5073a39c2aedb59bcc059a23fcea7edade5e3a372c78",
+  "year_2027_records.csv": "d64e0fc57952302107549d52db44b215be97e72f064ca0ac707cdb1f3f32ba1d"
+ },
+ "ranking_manifest_sha256": "647284425a8fb61eaca370de561477ab8e82c0946a67ad1509b0b8f8dd5f7dd2"
+}

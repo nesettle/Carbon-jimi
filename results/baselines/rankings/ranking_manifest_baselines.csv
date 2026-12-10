@@ -1,0 +1,7 @@
+﻿task,method_id,score_type,file,n_rows,n_valid,top_metals,top_nonmetal,top_score_mean,top_weakest_pair,weight_check_max_abs,sha256
+5M,BL_PaperCosine,raw_cosine,baselines/rankings/5M/BL_PaperCosine.csv,15504,15504,Ni;Mo;Co;Fe;Cr,,0.22006069384521462,Mo-Cr,0.0,88747cc567096339276d98c80203b62cdbb23991932c34f222ad80a0b205f100
+5M,BL_BinaryCosine,raw_cosine,baselines/rankings/5M/BL_BinaryCosine.csv,15504,15504,Ni;Mo;Co;Fe;Cu,,0.17738822933771256,Mo-Fe,0.0,74943e5ed994dee42131855e4b8306ae40d6a8fe2811f7c9b859b7eceff6762a
+5M,BL_Popularity,log_popularity,baselines/rankings/5M/BL_Popularity.csv,15504,15504,Ni;Mo;Co;Fe;Pt,,14.373524881421606,Fe-Pt,0.0,914ab2987f718fdbfb888e1ec7479116a9fb97bd5eb67dee8d23e829a9cb12e9
+4M1X,BL_PaperCosine,raw_cosine,baselines/rankings/4M1X/BL_PaperCosine.csv,33915,33915,Ni;Mo;Co;Fe,P,0.266907827884626,Mo-Fe,8.326672684688674e-17,d9506f130ecb85e4c05cbac110ab987b81984587bbfdfeaaa50ec89e65679324
+4M1X,BL_BinaryCosine,raw_cosine,baselines/rankings/4M1X/BL_BinaryCosine.csv,33915,33915,Ni;Mo;Co;Fe,P,0.2580768063698278,Mo-Fe,5.551115123125783e-17,76b7a856519f21b3f9d537c631be6b32798aa72e42e81da0966bc30ba34c402f
+4M1X,BL_Popularity,log_popularity,baselines/rankings/4M1X/BL_Popularity.csv,33915,33915,Ni;Mo;Co;Fe,S,14.879293608661232,Fe-S,5.329070518200751e-15,dcea72a06104676171ed7654037bb346c1d4b18688065603b0f67cbf9c7a990f

@@ -1,0 +1,25 @@
+{
+ "added": "2026-11-20, at the user request, after the main run",
+ "methods": {
+  "BL_PaperCosine": "raw_cosine",
+  "BL_BinaryCosine": "raw_cosine",
+  "BL_Popularity": "log_popularity"
+ },
+ "shape_cap": "none",
+ "main_files_verified_before_run": {
+  "train_files": 4,
+  "ranking_files": 48,
+  "future_files": 3
+ },
+ "ranking_files": 6,
+ "ranking_rows": {
+  "4M1X": 33915,
+  "5M": 15504
+ },
+ "t2_rows": 48,
+ "t2_not_ok": 0,
+ "popularity_rows": 12,
+ "affinity_seed_rows": 480,
+ "affinity_seed_invalid": 0,
+ "main_common_seed_lists_changed": 0
+}

@@ -1,0 +1,21 @@
+{
+ "input": "C:\\Users\\lbwnb\\Desktop\\7890中仅含酸性的数据.xlsx",
+ "input_sha256": "0c24ea9a240931e78aa461351ff48ffc3dd2388df6471234c33b705af75c0116",
+ "n_records": 4758,
+ "year_column": "年份",
+ "methods": "BiCM x {single Gamma, MGPS}, cap 150, log_EBGM and log_EB05",
+ "baselines": [
+  "BL_Popularity",
+  "BL_PaperCosine (reduced, no carbon channel)"
+ ],
+ "task": "5M only",
+ "metrics": [
+  "T2 Spearman vs T2_BiCM_EB rebuilt on the evaluation part",
+  "Spearman with training popularity"
+ ],
+ "validations": [
+  "time split <=2024 / >=2025",
+  "DOI-grouped 10-fold CV (seed base+9000)"
+ ],
+ "main_results_modified": false
+}

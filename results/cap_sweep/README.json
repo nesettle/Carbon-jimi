@@ -1,0 +1,17 @@
+{
+ "purpose": "wider shape-cap sensitivity for the two-Gamma methods B and D (training window, ascending caps, warm starts)",
+ "caps": [
+  "50",
+  "150",
+  "500",
+  "1000",
+  "5000",
+  "10000",
+  "100000",
+  "1000000",
+  "none(1e9)"
+ ],
+ "reference_cap": 150,
+ "note": "none(1e9) uses a cap of 1e9 as an effectively unbounded shape; single-Gamma methods are not refitted because their shape never reaches a bound",
+ "main_results_modified": false
+}

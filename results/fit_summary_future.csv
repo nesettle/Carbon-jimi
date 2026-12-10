@@ -1,0 +1,3 @@
+﻿kind,amax,a,b,mean,cv,nll,n_pairs,best_start,second_best_gap,n_starts,n_success,a_at_lo,a_at_hi,b_at_lo,b_at_hi,window,background,prior_kind,shape_cap,x_log
+single,150.0,9.966316997242004,11.035111189488942,0.9031460423103869,0.31676169024466533,823.9640167266471,351,2,,7,5,False,False,False,False,future,bicm,single,150,"[2.299211107224315, 2.4010821157330557]"
+single,150.0,10.68258423380446,14.087049514321832,0.7583265908836222,0.30595801667234923,821.7286350262626,351,6,,7,4,False,False,False,False,future,simple,single,150,"[2.3686147737195076, 2.6452559011667063]"

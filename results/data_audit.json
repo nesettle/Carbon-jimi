@@ -1,0 +1,318 @@
+{
+ "experiment_id": "her_integration_7890_20261112",
+ "input_path": "C:\\Users\\lbwnb\\Downloads\\opus_pkg\\原始附件\\元素分析数据表.xlsx",
+ "input_sha256": "2aa47afc0d6ecb027dafa301a5f21438115e4111ffe33fadde56b22651430cfe",
+ "sheet": "Sheet1",
+ "rows": 7890,
+ "n_columns": 40,
+ "columns": [
+  "筛后记录ID",
+  "文献编号",
+  "年份",
+  "数据分组",
+  "DOI",
+  "期刊",
+  "建模元素合集",
+  "建模金属数",
+  "建模非金属数",
+  "建模元素总数",
+  "完整抽取元素_含词表外",
+  "词表外元素_不入X",
+  "文献标题",
+  "元素_Ni",
+  "元素_Mo",
+  "元素_Co",
+  "元素_Fe",
+  "元素_Ru",
+  "元素_Pt",
+  "元素_Cu",
+  "元素_W",
+  "元素_Ti",
+  "元素_Pd",
+  "元素_Mn",
+  "元素_V",
+  "元素_Zn",
+  "元素_Rh",
+  "元素_Au",
+  "元素_Ce",
+  "元素_Ag",
+  "元素_Cr",
+  "元素_Ir",
+  "元素_Sn",
+  "元素_S",
+  "元素_N",
+  "元素_P",
+  "元素_Se",
+  "元素_B",
+  "元素_Te",
+  "元素_F"
+ ],
+ "row_unit": "extracted_element_set",
+ "element_order": [
+  "Ni",
+  "Mo",
+  "Co",
+  "Fe",
+  "Ru",
+  "Pt",
+  "Cu",
+  "W",
+  "Ti",
+  "Pd",
+  "Mn",
+  "V",
+  "Zn",
+  "Rh",
+  "Au",
+  "Ce",
+  "Ag",
+  "Cr",
+  "Ir",
+  "Sn",
+  "S",
+  "N",
+  "P",
+  "Se",
+  "B",
+  "Te",
+  "F"
+ ],
+ "matrix_shape": [
+  7890,
+  27
+ ],
+ "matrix_dtype": "int64",
+ "year_min": 2010,
+ "year_max": 2027,
+ "year_counts": {
+  "2010": 4,
+  "2011": 1,
+  "2012": 11,
+  "2013": 23,
+  "2014": 56,
+  "2015": 143,
+  "2016": 225,
+  "2017": 381,
+  "2018": 543,
+  "2019": 705,
+  "2020": 708,
+  "2021": 758,
+  "2022": 879,
+  "2023": 881,
+  "2024": 917,
+  "2025": 910,
+  "2026": 724,
+  "2027": 21
+ },
+ "train_rows": 6235,
+ "future_rows": 1655,
+ "future_rows_year_2027": 21,
+ "doi_unique_nonnull": 7464,
+ "doi_null_rows": 5,
+ "doi_with_multiple_records": 285,
+ "records_in_multi_record_dois": 706,
+ "doi_handling": "null DOIs are not grouped; no DOI union, no extra deduplication, no row deletion",
+ "elements": [
+  {
+   "element": "Ni",
+   "kind": "metal",
+   "n_all": 3211,
+   "n_train": 2408,
+   "n_future": 803
+  },
+  {
+   "element": "Mo",
+   "kind": "metal",
+   "n_all": 2533,
+   "n_train": 2029,
+   "n_future": 504
+  },
+  {
+   "element": "Co",
+   "kind": "metal",
+   "n_all": 2624,
+   "n_train": 2071,
+   "n_future": 553
+  },
+  {
+   "element": "Fe",
+   "kind": "metal",
+   "n_all": 1033,
+   "n_train": 744,
+   "n_future": 289
+  },
+  {
+   "element": "Ru",
+   "kind": "metal",
+   "n_all": 751,
+   "n_train": 510,
+   "n_future": 241
+  },
+  {
+   "element": "Pt",
+   "kind": "metal",
+   "n_all": 721,
+   "n_train": 536,
+   "n_future": 185
+  },
+  {
+   "element": "Cu",
+   "kind": "metal",
+   "n_all": 686,
+   "n_train": 530,
+   "n_future": 156
+  },
+  {
+   "element": "W",
+   "kind": "metal",
+   "n_all": 601,
+   "n_train": 466,
+   "n_future": 135
+  },
+  {
+   "element": "Ti",
+   "kind": "metal",
+   "n_all": 441,
+   "n_train": 330,
+   "n_future": 111
+  },
+  {
+   "element": "Pd",
+   "kind": "metal",
+   "n_all": 261,
+   "n_train": 210,
+   "n_future": 51
+  },
+  {
+   "element": "Mn",
+   "kind": "metal",
+   "n_all": 242,
+   "n_train": 165,
+   "n_future": 77
+  },
+  {
+   "element": "V",
+   "kind": "metal",
+   "n_all": 229,
+   "n_train": 173,
+   "n_future": 56
+  },
+  {
+   "element": "Zn",
+   "kind": "metal",
+   "n_all": 173,
+   "n_train": 115,
+   "n_future": 58
+  },
+  {
+   "element": "Rh",
+   "kind": "metal",
+   "n_all": 134,
+   "n_train": 113,
+   "n_future": 21
+  },
+  {
+   "element": "Au",
+   "kind": "metal",
+   "n_all": 120,
+   "n_train": 106,
+   "n_future": 14
+  },
+  {
+   "element": "Ce",
+   "kind": "metal",
+   "n_all": 123,
+   "n_train": 80,
+   "n_future": 43
+  },
+  {
+   "element": "Ag",
+   "kind": "metal",
+   "n_all": 119,
+   "n_train": 92,
+   "n_future": 27
+  },
+  {
+   "element": "Cr",
+   "kind": "metal",
+   "n_all": 105,
+   "n_train": 71,
+   "n_future": 34
+  },
+  {
+   "element": "Ir",
+   "kind": "metal",
+   "n_all": 99,
+   "n_train": 76,
+   "n_future": 23
+  },
+  {
+   "element": "Sn",
+   "kind": "metal",
+   "n_all": 109,
+   "n_train": 83,
+   "n_future": 26
+  },
+  {
+   "element": "S",
+   "kind": "nonmetal",
+   "n_all": 2326,
+   "n_train": 1898,
+   "n_future": 428
+  },
+  {
+   "element": "N",
+   "kind": "nonmetal",
+   "n_all": 2129,
+   "n_train": 1702,
+   "n_future": 427
+  },
+  {
+   "element": "P",
+   "kind": "nonmetal",
+   "n_all": 2044,
+   "n_train": 1720,
+   "n_future": 324
+  },
+  {
+   "element": "Se",
+   "kind": "nonmetal",
+   "n_all": 649,
+   "n_train": 531,
+   "n_future": 118
+  },
+  {
+   "element": "B",
+   "kind": "nonmetal",
+   "n_all": 228,
+   "n_train": 157,
+   "n_future": 71
+  },
+  {
+   "element": "Te",
+   "kind": "nonmetal",
+   "n_all": 98,
+   "n_train": 81,
+   "n_future": 17
+  },
+  {
+   "element": "F",
+   "kind": "nonmetal",
+   "n_all": 91,
+   "n_train": 62,
+   "n_future": 29
+  }
+ ],
+ "checks": {
+  "rows": true,
+  "matrix_shape": true,
+  "train_rows": true,
+  "future_rows": true,
+  "year_2027_all_in_future": true,
+  "train_all_elements_present": true,
+  "future_all_elements_present": true,
+  "binary_no_missing": true,
+  "legacy_8815_npz_not_used": true
+ },
+ "all_checks_pass": true
+}

@@ -1,0 +1,6 @@
+{
+ "scope": "5M only; four methods at shape cap 150 (log_EBGM, log_EB05) and three baselines; four T2 targets rebuilt on each validation fold",
+ "folds": "DOI-grouped 10-fold CV over all 7,890 records (all years pooled); groups assigned greedily to the smallest fold after a seeded shuffle",
+ "seed": 20270112,
+ "main_results_modified": false
+}

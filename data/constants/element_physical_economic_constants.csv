@@ -1,0 +1,28 @@
+﻿element,Z,group_kind,r_metallic_A,r_takeuchi_A,VEC,molar_mass_g_mol,price_usd_kg,price_source
+Ti,22,non_noble_metal,1.462,1.47,4.0,47.867,13.0,USGS MCS 2025 Ti sponge ($13/kg)
+V,23,non_noble_metal,1.316,1.32,5.0,50.942,28.31,USGS MCS 2025 US FeV ($12.84/lb V)
+Cr,24,non_noble_metal,1.249,1.25,6.0,51.996,12.35,USGS MCS 2025 Cr metal ($5.60/lb)
+Mn,25,non_noble_metal,1.35,1.35,7.0,54.938,2.1,Electrolytic Mn metal benchmark (~$2.10/kg; USGS ore $0.58/kg Mn)
+Fe,26,non_noble_metal,1.241,1.24,8.0,55.845,0.45,USGS MCS 2025 pig iron / melting steel benchmark ($0.45/kg)
+Co,27,non_noble_metal,1.251,1.25,9.0,58.933,37.48,USGS MCS 2025 US spot cathode ($17.00/lb)
+Ni,28,non_noble_metal,1.246,1.25,10.0,58.693,17.0,"USGS MCS 2025 LME cash ($17,000/t)"
+Cu,29,non_noble_metal,1.278,1.28,11.0,63.546,9.26,USGS MCS 2025 COMEX high-grade ($4.20/lb)
+Zn,30,non_noble_metal,1.395,1.33,12.0,65.38,2.78,USGS MCS 2025 LME cash SHG ($1.26/lb)
+Mo,42,non_noble_metal,1.363,1.36,6.0,95.95,47.0,USGS MCS 2025 Mo content in MoO3 ($47/kg)
+Ru,44,noble_metal,1.338,1.33,8.0,101.07,14146.33,USGS MCS 2025 Engelhard ($440/troy oz)
+Rh,45,noble_metal,1.345,1.34,9.0,102.906,147893.44,"USGS MCS 2025 Engelhard ($4,600/troy oz)"
+Pd,46,noble_metal,1.375,1.37,10.0,106.42,31507.73,USGS MCS 2025 Engelhard ($980/troy oz)
+Ag,47,noble_metal,1.445,1.44,11.0,107.868,890.58,USGS MCS 2025 bullion ($27.70/troy oz)
+Sn,50,non_noble_metal,1.545,1.51,4.0,118.71,30.86,USGS MCS 2025 LME cash refined ($14.00/lb)
+Ce,58,non_noble_metal,1.825,1.83,3.0,140.116,5.0,USGS MCS 2025 Ce/La mischmetal ($5.00/kg)
+W,74,non_noble_metal,1.371,1.37,6.0,183.84,31.53,USGS MCS 2025 WO3 Rotterdam ($250/mtu / 7.93 kg W)
+Ir,77,noble_metal,1.357,1.35,9.0,192.217,154323.62,"USGS MCS 2025 Engelhard ($4,800/troy oz)"
+Pt,78,noble_metal,1.387,1.39,10.0,195.084,30543.21,USGS MCS 2025 Engelhard ($950/troy oz)
+Au,79,noble_metal,1.442,1.44,11.0,196.967,77161.81,"USGS MCS 2025 Engelhard ($2,400/troy oz)"
+B,5,nonmetal,,,,10.81,5.0,USGS MCS 2025 borates/boric precursor eq.
+N,7,nonmetal,,,,14.007,0.59,USGS MCS 2025 fixed N in NH3 ($440/short ton)
+F,9,nonmetal,,,,18.998,1.8,USGS MCS 2025 anhydrous HF / acid-grade CaF2 eq.
+P,15,nonmetal,,,,30.974,3.8,Industrial yellow phosphorus benchmark
+S,16,nonmetal,,,,32.06,0.05,USGS MCS 2025 elemental sulfur ($50/t)
+Se,34,nonmetal,,,,78.971,24.0,USGS MCS 2025 refined Se ($24/kg)
+Te,52,nonmetal,,,,127.6,75.0,USGS MCS 2025 refined Te ($75/kg)

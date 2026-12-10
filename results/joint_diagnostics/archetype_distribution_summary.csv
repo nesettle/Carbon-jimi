@@ -1,0 +1,17 @@
+﻿task,N_total,archetype,count_full,pct_full,count_top100,pct_top100
+5M (All 5-Metal),15504,I_Dual_SS,315,2.031733746130031,37,37.0
+5M (All 5-Metal),15504,II_Segregation_SS,5119,33.017285861713106,11,11.0
+5M (All 5-Metal),15504,III_Intermetallic_Hetero,7968,51.39318885448916,43,43.0
+5M (All 5-Metal),15504,IV_Immiscible_Warn,2102,13.557791537667699,9,9.0
+0PM (Earth-Abundant 5M),1287,I_Dual_SS,84,6.526806526806527,42,42.0
+0PM (Earth-Abundant 5M),1287,II_Segregation_SS,298,23.154623154623156,6,6.0
+0PM (Earth-Abundant 5M),1287,III_Intermetallic_Hetero,502,39.00543900543901,46,46.0
+0PM (Earth-Abundant 5M),1287,IV_Immiscible_Warn,403,31.31313131313131,6,6.0
+4N1P (4 Non-noble + 1 Noble),5005,I_Dual_SS,27,0.5394605394605395,7,7.0
+4N1P (4 Non-noble + 1 Noble),5005,II_Segregation_SS,1366,27.29270729270729,28,28.0
+4N1P (4 Non-noble + 1 Noble),5005,III_Intermetallic_Hetero,2926,58.46153846153846,52,52.0
+4N1P (4 Non-noble + 1 Noble),5005,IV_Immiscible_Warn,686,13.706293706293707,13,13.0
+4NPt (4 Non-noble + Pt),715,I_Dual_SS,9,1.2587412587412588,7,7.0
+4NPt (4 Non-noble + Pt),715,II_Segregation_SS,143,20.0,15,15.0
+4NPt (4 Non-noble + Pt),715,III_Intermetallic_Hetero,562,78.6013986013986,78,78.0
+4NPt (4 Non-noble + Pt),715,IV_Immiscible_Warn,1,0.13986013986013987,0,0.0
